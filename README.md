@@ -27,11 +27,16 @@ Het Client ID (309915) is openbaar en staat in `public/index.html`. Heb je een a
 
 Hartslag koppelen werkt in Chrome of Edge op computer of Android (Web Bluetooth), bijvoorbeeld met een Apple Watch via een relay-app zoals HeartCast.
 
+## Materiaal
+
+Op de startpagina kies je wat je hebt (halters, kettlebell, elastiek). De app voegt er 10 extra oefeningen mee toe aan de training; zonder keuze blijft het lichaamsgewicht. In de animatie tekent Claire het materiaal mee.
+
 ## Talen
 
 NL, EN, FR en DE. Alle teksten staan in `public/index.html` (objecten `TEXT`, `UI`, `WT`, `HT`, `ST`, `PANEL`, `INFO`).
 
 ## Nog te doen
 
-- Filter op beschikbaar materiaal (elastiek, halters, kettlebell) zodra er meer oefeningen zijn.
+- Programma's kiezen (leg day, arm day, full body, ...).
+- Controleren of Strava alle nieuwe oefennamen herkent (halters, kettlebell, elastiek); onbekende namen tonen daar als 'Unknown'.
 - Eigen stem van Claire in plaats van de spraaksynthese van de browser.
