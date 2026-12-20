@@ -549,10 +549,10 @@ document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT"||e.target
 
 // ---------- Strava: koppelen en FIT uploaden (via /api/strava/* op dezelfde site) ----------
 const STRAVA_ID="309915",SK_KEY="lab160.strava";
-const ST={nl:{connect:"Verbind met Strava",disc:"Ontkoppel Strava",upl:"Upload naar Strava",busy:"Bezig met uploaden…",done:"Geüpload naar Strava",open:"Open activiteit",err:"Upload mislukt",connected:"Verbonden met Strava",only:"Strava werkt alleen in de gepubliceerde app (niet in deze voorbeeldweergave).",needc:"Verbind eerst met Strava.",dup:"Deze training staat al op Strava.",proc:"Strava verwerkt het bestand…"},
- en:{connect:"Connect to Strava",disc:"Disconnect Strava",upl:"Upload to Strava",busy:"Uploading…",done:"Uploaded to Strava",open:"Open activity",err:"Upload failed",connected:"Connected to Strava",only:"Strava only works in the published app (not in this preview).",needc:"Connect to Strava first.",dup:"This workout is already on Strava.",proc:"Strava is processing the file…"},
- fr:{connect:"Connecter Strava",disc:"Déconnecter Strava",upl:"Envoyer vers Strava",busy:"Envoi en cours…",done:"Envoyé vers Strava",open:"Ouvrir l'activité",err:"Échec de l'envoi",connected:"Connecté à Strava",only:"Strava ne fonctionne que dans l'app publiée (pas dans cet aperçu).",needc:"Connecte d'abord Strava.",dup:"Cet entraînement est déjà sur Strava.",proc:"Strava traite le fichier…"},
- de:{connect:"Mit Strava verbinden",disc:"Strava trennen",upl:"Zu Strava hochladen",busy:"Lade hoch…",done:"Zu Strava hochgeladen",open:"Aktivität öffnen",err:"Upload fehlgeschlagen",connected:"Mit Strava verbunden",only:"Strava funktioniert nur in der veröffentlichten App (nicht in dieser Vorschau).",needc:"Bitte zuerst mit Strava verbinden.",dup:"Dieses Training ist bereits bei Strava.",proc:"Strava verarbeitet die Datei…"}};
+const ST={nl:{noperm:"Je hebt bij Strava het recht om activiteiten te uploaden niet aangevinkt. Klik op Ontkoppel Strava, verbind opnieuw en laat alle vinkjes aan.",connect:"Verbind met Strava",disc:"Ontkoppel Strava",upl:"Upload naar Strava",busy:"Bezig met uploaden…",done:"Geüpload naar Strava",open:"Open activiteit",err:"Upload mislukt",connected:"Verbonden met Strava",only:"Strava werkt alleen in de gepubliceerde app (niet in deze voorbeeldweergave).",needc:"Verbind eerst met Strava.",dup:"Deze training staat al op Strava.",proc:"Strava verwerkt het bestand…"},
+ en:{noperm:"You didn't allow uploading activities on Strava's permission screen. Disconnect Strava, connect again and keep all boxes ticked.",connect:"Connect to Strava",disc:"Disconnect Strava",upl:"Upload to Strava",busy:"Uploading…",done:"Uploaded to Strava",open:"Open activity",err:"Upload failed",connected:"Connected to Strava",only:"Strava only works in the published app (not in this preview).",needc:"Connect to Strava first.",dup:"This workout is already on Strava.",proc:"Strava is processing the file…"},
+ fr:{noperm:"Tu n'as pas autorisé l'envoi d'activités sur l'écran de Strava. Déconnecte Strava, reconnecte-toi et garde toutes les cases cochées.",connect:"Connecter Strava",disc:"Déconnecter Strava",upl:"Envoyer vers Strava",busy:"Envoi en cours…",done:"Envoyé vers Strava",open:"Ouvrir l'activité",err:"Échec de l'envoi",connected:"Connecté à Strava",only:"Strava ne fonctionne que dans l'app publiée (pas dans cet aperçu).",needc:"Connecte d'abord Strava.",dup:"Cet entraînement est déjà sur Strava.",proc:"Strava traite le fichier…"},
+ de:{noperm:"Du hast das Hochladen von Aktivitäten im Strava-Berechtigungsdialog nicht erlaubt. Strava trennen, neu verbinden und alle Häkchen gesetzt lassen.",connect:"Mit Strava verbinden",disc:"Strava trennen",upl:"Zu Strava hochladen",busy:"Lade hoch…",done:"Zu Strava hochgeladen",open:"Aktivität öffnen",err:"Upload fehlgeschlagen",connected:"Mit Strava verbunden",only:"Strava funktioniert nur in der veröffentlichten App (nicht in dieser Vorschau).",needc:"Bitte zuerst mit Strava verbinden.",dup:"Dieses Training ist bereits bei Strava.",proc:"Strava verarbeitet die Datei…"}};
 const SV={tok:null,msg:"",link:null};
 const stravaOk=()=>/(^|\.)pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)||window.LAB160_STRAVA===true;
 function sLoad(){try{SV.tok=JSON.parse(localStorage.getItem(SK_KEY))}catch(e){SV.tok=null}}
@@ -565,7 +565,7 @@ function sUi(){const x=ST[lang],ok=stravaOk();
 function sConnect(){if(!stravaOk()){SV.msg=ST[lang].only;sUi();return}
  const u=new URL("https://www.strava.com/oauth/authorize");u.search=new URLSearchParams({client_id:STRAVA_ID,redirect_uri:location.origin+location.pathname,response_type:"code",approval_prompt:"auto",scope:"read,activity:write"});location.href=u.toString()}
 async function sToken(code){try{const r=await fetch("/api/strava/token",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code})});const j=await r.json();
- if(j.access_token){sSave({a:j.access_token,r:j.refresh_token,e:j.expires_at,name:j.athlete?((j.athlete.firstname||"")+" "+(j.athlete.lastname||"")).trim():""});SV.msg=""}else SV.msg=ST[lang].err}catch(e){SV.msg=ST[lang].err}sUi()}
+ if(j.access_token){sSave({a:j.access_token,r:j.refresh_token,e:j.expires_at,name:j.athlete?((j.athlete.firstname||"")+" "+(j.athlete.lastname||"")).trim():""});SV.msg=SV.noWrite?ST[lang].noperm:""}else SV.msg=ST[lang].err+": "+(j.error||j.message||("HTTP "+r.status))}catch(e){SV.msg=ST[lang].err+": "+e.message}sUi()}
 async function sFresh(){const t=SV.tok;if(!t)return null;if(t.e>Date.now()/1000+60)return t.a;
  const r=await fetch("/api/strava/refresh",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({refresh_token:t.r})});const j=await r.json();
  if(!j.access_token){sSave(null);return null}sSave({a:j.access_token,r:j.refresh_token,e:j.expires_at,name:t.name});return j.access_token}
@@ -575,17 +575,17 @@ async function sUpload(){const x=ST[lang];if(!W.fit)return;if(!SV.tok){SV.msg=x.
   const fd=new FormData();fd.append("file",new Blob([W.fit],{type:"application/octet-stream"}),"workout.fit");fd.append("data_type","fit");fd.append("name","LAB160 Viking Workout");fd.append("description","Gedaan met LAB160 Viking Workout · "+W.laps.length+" oefeningen");fd.append("external_id","lab160-"+W.startMs);
   let r=await fetch("/api/strava/upload",{method:"POST",headers:{Authorization:"Bearer "+tk},body:fd}),j=await r.json();
   if(j.error&&/duplicate/i.test(j.error)){SV.msg=x.dup;return}
-  if(!j.id_str&&!j.id){SV.msg=x.err+(j.message?": "+j.message:"");return}
+  if(!j.id_str&&!j.id){const er=(j.errors&&j.errors[0])?" ("+j.errors[0].field+": "+j.errors[0].code+")":"";SV.msg=x.err+(j.message||j.error?": "+(j.message||j.error):"")+er+(/Authorization/i.test(j.message||"")?" · "+x.noperm:"");return}
   SV.msg=x.proc;sUi();
   for(let i=0;i<20;i++){await new Promise(z=>setTimeout(z,2000));r=await fetch("/api/strava/status?id="+(j.id_str||j.id),{headers:{Authorization:"Bearer "+tk}});const s=await r.json();
    if(s.error&&/duplicate/i.test(s.error)){SV.msg=x.dup;return}
    if(s.activity_id){SV.msg=x.done;SV.link="https://www.strava.com/activities/"+s.activity_id;return}
    if(s.error){SV.msg=x.err+": "+s.error;return}}
   SV.msg=x.proc}
- catch(e){SV.msg=x.err}finally{$("supl").disabled=false;sUi()}}
+ catch(e){SV.msg=x.err+": "+e.message}finally{$("supl").disabled=false;sUi()}}
 $("sbtn").onclick=()=>{if(SV.tok){sSave(null);SV.msg="";sUi()}else sConnect()};$("sbtn2").onclick=sConnect;$("supl").onclick=sUpload;
 sLoad();
-(()=>{const p=new URLSearchParams(location.search),c=p.get("code");if(c&&p.get("scope")&&stravaOk()){history.replaceState(null,"",location.pathname);sToken(c)}})();
+(()=>{const p=new URLSearchParams(location.search),c=p.get("code");if(c&&p.get("scope")&&stravaOk()){SV.noWrite=!/activity:write/.test(p.get("scope"));history.replaceState(null,"",location.pathname);sToken(c)}})();
 
 setLang("nl");requestAnimationFrame(tick);
 </script>
