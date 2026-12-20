@@ -132,6 +132,7 @@ footer#foot{margin-top:48px;color:#ffffff80;font-size:13px}footer#foot a{color:#
    <h2><span class="n">1</span><span id="t1"></span></h2>
    <div class="row"><div class="lab" id="ldur"></div><div class="seg" id="segdur"></div></div>
    <div class="row" id="rowlvl"><div class="lab" id="llvl"></div><div class="seg" id="seglvl"></div><p class="desc" id="lvld"></p></div>
+   <div class="row" id="rowprog"><div class="lab" id="lprog"></div><div class="seg" id="segprog"></div><p class="desc" id="progd"></p></div>
    <div class="row" id="roweq"><div class="lab" id="leq"></div><div class="seg" id="segeq"></div><p class="desc" id="eqd"></p></div>
    <div class="row"><div class="lab" id="lmode"></div><div class="seg" id="segmode"></div><p class="desc" id="moded"></p></div>
    <p class="plan" id="plan"></p>
@@ -662,12 +663,27 @@ const UI={
  de:{hero:"Beweg dich mit.",sub:"Ein Workout für zu Hause. Cast es auf deinen Fernseher und trainiert zusammen.",t1:"Wähle dein Workout",ldur:"Dauer",llvl:"Stufe",lmode:"Art des Trainings",lvl:["Leicht","Mittel","Stark"],lvld:["30 s Belastung, 30 s Pause, ohne Sprünge.","40 s Belastung, 20 s Pause.","45 s Belastung, 15 s Pause, schnelleres Tempo."],mode:["Intervalle","Zone 2"],moded:["Belastung und Pause wechseln sich ab. Ein Brustgurt ist optional.","Ruhiges Cardio zur Fettverbrennung mit leichten Übungen. Mit deinem Puls coacht dich die App in Zone 2 (60 bis 70 % deines Maximums)."],plan:"{n} Übungen, {r} {rr} · {w} s Belastung, {s} s Pause · etwa {m} Min.",round1:"Runde",roundN:"Runden",startfs:"Auf dem großen Bildschirm starten",tip:"TV-Tipp: Caste diesen Tab mit Chrome (Menü ⋮, Speichern und teilen, Streamen), wähle deinen Fernseher und klicke auf Auf dem großen Bildschirm starten.",t2:"Puls und Strava verbinden",t2o:"(optional)",lhr:"Herzfrequenz",libt:"Übungen ansehen",libs:"Wähle eine Übung, um Animation und Anleitung zu sehen."}};
 const LV=[{w:30,r:30,sp:1.15,nojump:true},{w:40,r:20,sp:1},{w:45,r:15,sp:.88}];
 const EASY=["squat","stepjack","revlunge","sidelunge","kickback","crunch","calf"];
-const CFG={min:20,lvl:1,mode:"int",eq:[]};
+const CFG={min:20,lvl:1,mode:"int",eq:[],prog:"mix"};
 try{const c=JSON.parse(localStorage.getItem("lab160.cfg")||"{}");if([10,20,30,45,60].includes(c.min))CFG.min=c.min;if([0,1,2].includes(c.lvl))CFG.lvl=c.lvl;if(c.mode==="int"||c.mode==="z2")CFG.mode=c.mode;if(Array.isArray(c.eq))CFG.eq=c.eq.filter(k=>EQ[k])}catch(e){}
 function plan(){const z=CFG.mode==="z2",L=LV[CFG.lvl],pool=z?EASY:mixPool(L),w=z?50:L.w,r=z?10:L.r,sp=z?1.2:L.sp,slot=w+r,rounds=Math.max(1,Math.round(CFG.min*60/(pool.length*slot)));
  return{pool,w,r,sp,rounds,total:READY+rounds*pool.length*slot-r}}
 function pickN(a,n){if(a.length<=n)return a;const r=[];for(let k=0;k<n;k++)r.push(a[Math.round(k*(a.length-1)/Math.max(1,n-1))]);return r}
-function mixPool(L){let b=BASE.filter(i=>!(L.nojump&&i==="jack")),x=[];for(const k of CFG.eq)for(const e of EQ[k])x.push(e);
+const PROG={mix:{b:BASE,x:IDS.filter(e=>!BASE.includes(e))},
+ legs:{b:["squat","revlunge","sidelunge","kickback","calf","stepjack"],x:["kbgoblet","dbrdl","kbswing"]},
+ arms:{b:["boxing","stepjack","jack"],x:["dbcurl","dbpress","dblat","dbrow","bandpull","bandrow","bandcurl"]},
+ core:{b:["crunch","knee","boxing","kickback","stepjack","calf"],x:["kbswing","dbrdl","dbrow","bandrow"]},
+ cardio:{b:["jack","knee","stepjack","boxing","squat","sidelunge","revlunge"],x:["kbswing","kbgoblet"]}};
+const PRN={nl:{l:"Programma",n:{mix:"Hele lichaam",legs:"Benen",arms:"Armen en schouders",core:"Buik en core",cardio:"Cardio"},d:{mix:"Een mix van alles: benen, armen, buik en cardio.",legs:"Quadriceps, bilspieren, hamstrings en kuiten.",arms:"Schouders, armen en rug. Met halters of elastiek krijg je veel meer variatie.",core:"Buikspieren en romp, met rustige en explosieve oefeningen.",cardio:"Hoge hartslag, veel beweging, weinig rust voor je spieren."}},
+ en:{l:"Programme",n:{mix:"Full body",legs:"Legs",arms:"Arms and shoulders",core:"Abs and core",cardio:"Cardio"},d:{mix:"A mix of everything: legs, arms, abs and cardio.",legs:"Quads, glutes, hamstrings and calves.",arms:"Shoulders, arms and back. Dumbbells or a band give much more variety.",core:"Abs and trunk, with calm and explosive moves.",cardio:"High heart rate and lots of movement."}},
+ fr:{l:"Programme",n:{mix:"Corps entier",legs:"Jambes",arms:"Bras et épaules",core:"Abdos et gainage",cardio:"Cardio"},d:{mix:"Un mélange de tout : jambes, bras, abdos et cardio.",legs:"Quadriceps, fessiers, ischio-jambiers et mollets.",arms:"Épaules, bras et dos. Avec des haltères ou un élastique, il y a bien plus de variété.",core:"Abdos et tronc, avec des mouvements calmes et explosifs.",cardio:"Fréquence cardiaque élevée et beaucoup de mouvement."}},
+ de:{l:"Programm",n:{mix:"Ganzkörper",legs:"Beine",arms:"Arme und Schultern",core:"Bauch und Rumpf",cardio:"Cardio"},d:{mix:"Ein Mix aus allem: Beine, Arme, Bauch und Cardio.",legs:"Quadrizeps, Gesäß, Beinbeuger und Waden.",arms:"Schultern, Arme und Rücken. Mit Hanteln oder Band gibt es deutlich mehr Abwechslung.",core:"Bauch und Rumpf, mit ruhigen und explosiven Übungen.",cardio:"Hoher Puls und viel Bewegung."}}};
+try{const c=JSON.parse(localStorage.getItem("lab160.cfg")||"{}");if(PROG[c.prog])CFG.prog=c.prog}catch(e){}
+function progUi(){const q=PRN[lang],c=$("segprog");c.innerHTML="";$("lprog").textContent=q.l;$("progd").textContent=q.d[CFG.prog];$("rowprog").hidden=CFG.mode==="z2";
+ for(const k in PROG){const b=document.createElement("button");b.type="button";b.textContent=q.n[k];if(CFG.prog===k)b.className="on";
+  b.onclick=()=>{CFG.prog=k;try{localStorage.setItem("lab160.cfg",JSON.stringify(CFG))}catch(e){}setupUi()};c.appendChild(b)}}
+function pickN(a,n){if(a.length<=n)return a;const r=[];for(let k=0;k<n;k++)r.push(a[Math.round(k*(a.length-1)/Math.max(1,n-1))]);return r}
+function mixPool(L){const P=PROG[CFG.prog]||PROG.mix;let b=P.b.filter(i=>!(L.nojump&&i==="jack")),x=P.x.filter(e=>CFG.eq.some(k=>EQ[k].includes(e)));
+ if(b.length+x.length<4)b=b.concat(BASE.filter(e=>!b.includes(e)&&!(L.nojump&&e==="jack")).slice(0,4-b.length-x.length));
  if(!x.length)return b;const mx=Math.max(5,Math.floor(CFG.min*60/(L.w+L.r)));
  if(b.length+x.length>mx){x=pickN(x,Math.min(x.length,Math.ceil(mx/2)));b=pickN(b,mx-x.length)}
  const out=[],ratio=Math.max(1,Math.round(b.length/x.length));let i=0,j=0;
@@ -683,7 +699,7 @@ function setupUi(){const u=UI[lang],w=WT[lang],p=plan();
  segBuild("segdur",[10,20,30,45,60].map(v=>({v,label:v+" "+w.min})),"min");segBuild("seglvl",u.lvl.map((n,i)=>({v:i,label:n})),"lvl");segBuild("segmode",u.mode.map((n,i)=>({v:i?"z2":"int",label:n})),"mode");
  $("rowlvl").hidden=CFG.mode==="z2";$("lvld").textContent=u.lvld[CFG.lvl];$("moded").textContent=u.moded[CFG.mode==="z2"?1:0];
  $("plan").textContent=u.plan.replace("{n}",p.pool.length).replace("{r}",p.rounds).replace("{rr}",p.rounds===1?u.round1:u.roundN).replace("{w}",p.w).replace("{s}",p.r).replace("{m}",Math.round(p.total/60));
- eqUi();$("tip").textContent=u.tip;$("t2").textContent=u.t2;$("t2o").textContent=u.t2o;$("lhr").textContent=u.lhr;$("libt").textContent=u.libt;$("libs").textContent=u.libs}
+ progUi();eqUi();$("tip").textContent=u.tip;$("t2").textContent=u.t2;$("t2o").textContent=u.t2o;$("lhr").textContent=u.lhr;$("libt").textContent=u.libt;$("libs").textContent=u.libs}
 
 const W={on:false,segs:[],i:0,el:0,total:0,startMs:0,laps:[],records:[],recAcc:0,mute:false,lastSec:99,half:false,ten:false,fit:null};
 let AC=null;

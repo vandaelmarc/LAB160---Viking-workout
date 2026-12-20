@@ -31,12 +31,16 @@ Hartslag koppelen werkt in Chrome of Edge op computer of Android (Web Bluetooth)
 
 Op de startpagina kies je wat je hebt (halters, kettlebell, elastiek). De app voegt er 10 extra oefeningen mee toe aan de training; zonder keuze blijft het lichaamsgewicht. In de animatie tekent Claire het materiaal mee.
 
+## Programma's
+
+Kies hele lichaam, benen, armen en schouders, buik en core of cardio. De app combineert het programma met je niveau, je duur en het materiaal dat je hebt.
+
 ## Talen
 
 NL, EN, FR en DE. Alle teksten staan in `public/index.html` (objecten `TEXT`, `UI`, `WT`, `HT`, `ST`, `PANEL`, `INFO`).
 
 ## Nog te doen
 
-- Programma's kiezen (leg day, arm day, full body, ...).
+- Meer programma's (bijvoorbeeld rug en houding, stretch) en eigen programma's samenstellen.
 - Controleren of Strava alle nieuwe oefennamen herkent (halters, kettlebell, elastiek); onbekende namen tonen daar als 'Unknown'.
 - Eigen stem van Claire in plaats van de spraaksynthese van de browser.
