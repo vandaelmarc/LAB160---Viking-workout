@@ -62,7 +62,7 @@ function clipList() {
     const add = (file, text) => clips.push({ lang: l, file, text });
     for (const k in names[l]) { add(`name_${k}.mp3`, names[l][k]); m.name[k] = `name_${k}.mp3`; }
     for (const k in S[l].tips) { add(`tip_${k}.mp3`, S[l].tips[k]); m.tips[k] = `tip_${k}.mp3`; }
-    for (const g of ["go", "next", "first", "half", "last", "slower", "faster", "done", "jokes", "fun"]) {
+    for (const g of Object.keys(S[l]).filter((k) => Array.isArray(S[l][k]))) {
       m[g] = S[l][g].map((t, i) => { const f = `${g}_${i + 1}.mp3`; add(f, t); return f; });
     }
   }

@@ -657,14 +657,14 @@ const PER={squat:4,jack:2,knee:1.5,stepjack:3,revlunge:5,sidelunge:5,kickback:5,
 Object.assign(PER,{dbcurl:4,dbpress:4,dbrow:4,dblat:4,dbrdl:5,kbswing:3,kbgoblet:4,bandpull:3,bandrow:3.5,bandcurl:4});
 const WORK=40,REST=20,READY=10;
 const UI={
- nl:{hero:"Beweeg mee.",sub:"Een workout voor thuis. Cast hem naar je tv en train samen.",t1:"Kies je workout",ldur:"Duur",llvl:"Niveau",lmode:"Soort training",lvl:["Rustig","Gemiddeld","Stevig"],lvld:["30 s werk, 30 s rust, zonder sprongen.","40 s werk, 20 s rust.","45 s werk, 15 s rust, sneller tempo."],mode:["Intervallen","Zone 2"],moded:["Werk en rust wisselen af. Een hartslagmeter is optioneel.","Rustige cardio voor vetverbranding, met lichte oefeningen. Met je hartslag coacht de app je in zone 2 (60 tot 70% van je maximum)."],plan:"{n} oefeningen, {r} {rr} · {w} s werk, {s} s rust · ongeveer {m} min",round1:"ronde",roundN:"rondes",startfs:"Start op groot scherm",tip:"Tip voor de tv: cast dit tabblad met Chrome (menu ⋮, Opslaan, delen en casten, Casten), kies je tv en klik op Start op groot scherm.",t2:"Koppel je hartslag en Strava",t2o:"(optioneel)",lhr:"Hartslag",libt:"Oefeningen bekijken",libs:"Kies een oefening om de animatie en de uitleg te zien."},
- en:{hero:"Move with me.",sub:"A home workout. Cast it to your TV and train together.",t1:"Pick your workout",ldur:"Duration",llvl:"Level",lmode:"Type of training",lvl:["Easy","Medium","Strong"],lvld:["30 s work, 30 s rest, no jumping.","40 s work, 20 s rest.","45 s work, 15 s rest, faster tempo."],mode:["Intervals","Zone 2"],moded:["Work and rest alternate. A heart-rate monitor is optional.","Easy cardio for fat burning, with light exercises. With your heart rate the app coaches you to stay in zone 2 (60 to 70% of your maximum)."],plan:"{n} exercises, {r} {rr} · {w} s work, {s} s rest · about {m} min",round1:"round",roundN:"rounds",startfs:"Start on big screen",tip:"TV tip: cast this tab with Chrome (menu ⋮, Save and share, Cast), pick your TV and click Start on big screen.",t2:"Connect your heart rate and Strava",t2o:"(optional)",lhr:"Heart rate",libt:"Browse the exercises",libs:"Pick an exercise to see the animation and the guide."},
- fr:{hero:"Bouge avec moi.",sub:"Un entraînement à la maison. Diffuse-le sur ta télé et entraînez-vous ensemble.",t1:"Choisis ton entraînement",ldur:"Durée",llvl:"Niveau",lmode:"Type d'entraînement",lvl:["Facile","Moyen","Costaud"],lvld:["30 s d'effort, 30 s de repos, sans sauts.","40 s d'effort, 20 s de repos.","45 s d'effort, 15 s de repos, rythme plus rapide."],mode:["Intervalles","Zone 2"],moded:["L'effort et le repos alternent. Un cardiofréquencemètre est facultatif.","Cardio tranquille pour brûler les graisses, avec des exercices légers. Avec ta fréquence cardiaque, l'app te guide pour rester en zone 2 (60 à 70 % de ton maximum)."],plan:"{n} exercices, {r} {rr} · {w} s d'effort, {s} s de repos · environ {m} min",round1:"tour",roundN:"tours",startfs:"Démarrer en grand écran",tip:"Astuce télé : diffuse cet onglet avec Chrome (menu ⋮, Enregistrer et partager, Caster), choisis ta télé et clique sur Démarrer en grand écran.",t2:"Connecte ta fréquence cardiaque et Strava",t2o:"(facultatif)",lhr:"Fréquence cardiaque",libt:"Voir les exercices",libs:"Choisis un exercice pour voir l'animation et l'explication."},
- de:{hero:"Beweg dich mit.",sub:"Ein Workout für zu Hause. Cast es auf deinen Fernseher und trainiert zusammen.",t1:"Wähle dein Workout",ldur:"Dauer",llvl:"Stufe",lmode:"Art des Trainings",lvl:["Leicht","Mittel","Stark"],lvld:["30 s Belastung, 30 s Pause, ohne Sprünge.","40 s Belastung, 20 s Pause.","45 s Belastung, 15 s Pause, schnelleres Tempo."],mode:["Intervalle","Zone 2"],moded:["Belastung und Pause wechseln sich ab. Ein Brustgurt ist optional.","Ruhiges Cardio zur Fettverbrennung mit leichten Übungen. Mit deinem Puls coacht dich die App in Zone 2 (60 bis 70 % deines Maximums)."],plan:"{n} Übungen, {r} {rr} · {w} s Belastung, {s} s Pause · etwa {m} Min.",round1:"Runde",roundN:"Runden",startfs:"Auf dem großen Bildschirm starten",tip:"TV-Tipp: Caste diesen Tab mit Chrome (Menü ⋮, Speichern und teilen, Streamen), wähle deinen Fernseher und klicke auf Auf dem großen Bildschirm starten.",t2:"Puls und Strava verbinden",t2o:"(optional)",lhr:"Herzfrequenz",libt:"Übungen ansehen",libs:"Wähle eine Übung, um Animation und Anleitung zu sehen."}};
-const LV=[{w:30,r:30,sp:1.15,nojump:true},{w:40,r:20,sp:1},{w:45,r:15,sp:.88}];
+ nl:{hero:"Beweeg mee.",sub:"Een workout voor thuis. Cast hem naar je tv en train samen.",t1:"Kies je workout",ldur:"Duur",llvl:"Niveau",lmode:"Soort training",lvl:["Rustig","Gemiddeld","Stevig","Waanzin"],lvld:["30 s werk, 30 s rust, zonder sprongen.","40 s werk, 20 s rust.","45 s werk, 15 s rust, sneller tempo.","60 s werk, 0 s rust. Claire wordt drillsergeant. Geen genade."],mode:["Intervallen","Zone 2"],moded:["Werk en rust wisselen af. Een hartslagmeter is optioneel.","Rustige cardio voor vetverbranding, met lichte oefeningen. Met je hartslag coacht de app je in zone 2 (60 tot 70% van je maximum)."],plan:"{n} oefeningen, {r} {rr} · {w} s werk, {s} s rust · ongeveer {m} min",round1:"ronde",roundN:"rondes",startfs:"Start op groot scherm",tip:"Tip voor de tv: cast dit tabblad met Chrome (menu ⋮, Opslaan, delen en casten, Casten), kies je tv en klik op Start op groot scherm.",t2:"Koppel je hartslag en Strava",t2o:"(optioneel)",lhr:"Hartslag",libt:"Oefeningen bekijken",libs:"Kies een oefening om de animatie en de uitleg te zien."},
+ en:{hero:"Move with me.",sub:"A home workout. Cast it to your TV and train together.",t1:"Pick your workout",ldur:"Duration",llvl:"Level",lmode:"Type of training",lvl:["Easy","Medium","Strong","Insanity"],lvld:["30 s work, 30 s rest, no jumping.","40 s work, 20 s rest.","45 s work, 15 s rest, faster tempo.","60 s work, 0 s rest. Claire turns drill sergeant. No mercy."],mode:["Intervals","Zone 2"],moded:["Work and rest alternate. A heart-rate monitor is optional.","Easy cardio for fat burning, with light exercises. With your heart rate the app coaches you to stay in zone 2 (60 to 70% of your maximum)."],plan:"{n} exercises, {r} {rr} · {w} s work, {s} s rest · about {m} min",round1:"round",roundN:"rounds",startfs:"Start on big screen",tip:"TV tip: cast this tab with Chrome (menu ⋮, Save and share, Cast), pick your TV and click Start on big screen.",t2:"Connect your heart rate and Strava",t2o:"(optional)",lhr:"Heart rate",libt:"Browse the exercises",libs:"Pick an exercise to see the animation and the guide."},
+ fr:{hero:"Bouge avec moi.",sub:"Un entraînement à la maison. Diffuse-le sur ta télé et entraînez-vous ensemble.",t1:"Choisis ton entraînement",ldur:"Durée",llvl:"Niveau",lmode:"Type d'entraînement",lvl:["Facile","Moyen","Costaud","Folie"],lvld:["30 s d'effort, 30 s de repos, sans sauts.","40 s d'effort, 20 s de repos.","45 s d'effort, 15 s de repos, rythme plus rapide.","60 s d'effort, 0 s de repos. Claire devient sergente instructrice. Aucune pitié."],mode:["Intervalles","Zone 2"],moded:["L'effort et le repos alternent. Un cardiofréquencemètre est facultatif.","Cardio tranquille pour brûler les graisses, avec des exercices légers. Avec ta fréquence cardiaque, l'app te guide pour rester en zone 2 (60 à 70 % de ton maximum)."],plan:"{n} exercices, {r} {rr} · {w} s d'effort, {s} s de repos · environ {m} min",round1:"tour",roundN:"tours",startfs:"Démarrer en grand écran",tip:"Astuce télé : diffuse cet onglet avec Chrome (menu ⋮, Enregistrer et partager, Caster), choisis ta télé et clique sur Démarrer en grand écran.",t2:"Connecte ta fréquence cardiaque et Strava",t2o:"(facultatif)",lhr:"Fréquence cardiaque",libt:"Voir les exercices",libs:"Choisis un exercice pour voir l'animation et l'explication."},
+ de:{hero:"Beweg dich mit.",sub:"Ein Workout für zu Hause. Cast es auf deinen Fernseher und trainiert zusammen.",t1:"Wähle dein Workout",ldur:"Dauer",llvl:"Stufe",lmode:"Art des Trainings",lvl:["Leicht","Mittel","Stark","Wahnsinn"],lvld:["30 s Belastung, 30 s Pause, ohne Sprünge.","40 s Belastung, 20 s Pause.","45 s Belastung, 15 s Pause, schnelleres Tempo.","60 s Belastung, 0 s Pause. Claire wird zur Drill-Sergeantin. Keine Gnade."],mode:["Intervalle","Zone 2"],moded:["Belastung und Pause wechseln sich ab. Ein Brustgurt ist optional.","Ruhiges Cardio zur Fettverbrennung mit leichten Übungen. Mit deinem Puls coacht dich die App in Zone 2 (60 bis 70 % deines Maximums)."],plan:"{n} Übungen, {r} {rr} · {w} s Belastung, {s} s Pause · etwa {m} Min.",round1:"Runde",roundN:"Runden",startfs:"Auf dem großen Bildschirm starten",tip:"TV-Tipp: Caste diesen Tab mit Chrome (Menü ⋮, Speichern und teilen, Streamen), wähle deinen Fernseher und klicke auf Auf dem großen Bildschirm starten.",t2:"Puls und Strava verbinden",t2o:"(optional)",lhr:"Herzfrequenz",libt:"Übungen ansehen",libs:"Wähle eine Übung, um Animation und Anleitung zu sehen."}};
+const LV=[{w:30,r:30,sp:1.15,nojump:true},{w:40,r:20,sp:1},{w:45,r:15,sp:.88},{w:60,r:0,sp:.8,insane:true}];
 const EASY=["squat","stepjack","revlunge","sidelunge","kickback","crunch","calf"];
 const CFG={min:20,lvl:1,mode:"int",eq:[],prog:"mix"};
-try{const c=JSON.parse(localStorage.getItem("lab160.cfg")||"{}");if([10,20,30,45,60].includes(c.min))CFG.min=c.min;if([0,1,2].includes(c.lvl))CFG.lvl=c.lvl;if(c.mode==="int"||c.mode==="z2")CFG.mode=c.mode;if(Array.isArray(c.eq))CFG.eq=c.eq.filter(k=>EQ[k])}catch(e){}
+try{const c=JSON.parse(localStorage.getItem("lab160.cfg")||"{}");if([10,20,30,45,60].includes(c.min))CFG.min=c.min;if([0,1,2,3].includes(c.lvl))CFG.lvl=c.lvl;if(c.mode==="int"||c.mode==="z2")CFG.mode=c.mode;if(Array.isArray(c.eq))CFG.eq=c.eq.filter(k=>EQ[k])}catch(e){}
 function plan(){const z=CFG.mode==="z2",L=LV[CFG.lvl],pool=z?EASY:mixPool(L),w=z?50:L.w,r=z?10:L.r,sp=z?1.2:L.sp,slot=w+r,rounds=Math.max(1,Math.round(CFG.min*60/(pool.length*slot)));
  return{pool,w,r,sp,rounds,total:READY+rounds*pool.length*slot-r}}
 function pickN(a,n){if(a.length<=n)return a;const r=[];for(let k=0;k<n;k++)r.push(a[Math.round(k*(a.length-1)/Math.max(1,n-1))]);return r}
@@ -722,28 +722,35 @@ function vStop(){VQ=[];VP=0;try{VA.pause()}catch(e){}}
 function vPick(g){const m=vM(),a=m&&m[g];if(!a||!a.length)return null;W.vlast=W.vlast||{};
  let i=Math.floor(Math.random()*a.length);if(a.length>1&&i===W.vlast[g])i=(i+1)%a.length;W.vlast[g]=i;return a[i]}
 // aankondigingen (voorrang 2): elke run anders verwoord
+function vG(g){const m=vM();return W.sg&&m&&m["sg_"+g]?"sg_"+g:g}
 function vSay(kind,txt,exk){const m=vM();if(!m){say(txt);return}
- if(kind==="work")vPlay([m.name[exk],Math.random()<.5?vPick("go"):null],2);
- else if(kind==="next"||kind==="first")vPlay([vPick(kind),m.name[exk]],2);
- else vPlay([vPick(kind)],2)}
+ if(kind==="work"){if(W.sg)vPlay([W.i>1?vPick("sg_now"):null,m.name[exk],vPick("sg_go")],2);else vPlay([m.name[exk],Math.random()<.5?vPick("go"):null],2)}
+ else if(kind==="next"||kind==="first")vPlay([vPick(vG(kind)),m.name[exk]],2);
+ else vPlay([vPick(vG(kind))],2)}
 // verteller (voorrang 1): grapjes, fluiten, chants en fouttips, enkel als de verteller aan staat
-function vRun(){W.tipDone={};W.jk=[];W.vlast={}}
-function vPlan(s){W.nat=null;W.nk=null;if(!W.narr||!vM()||s.type!=="work")return;
- const m=vM(),r=Math.random(),d=s.dur;
- if(m.tips[s.ex]&&!W.tipDone[s.ex]&&r<.45){W.nk="tip";W.nat=5+Math.random()*3;return}
- if(r>=.8)return;
- W.nk=Math.random()<.25?"fun":"joke";
- const a=8,b=d/2-6,c=d/2+4,e=d-16,early=b>a,late=e>c;
- W.nat=early&&(!late||Math.random()<.5)?a+Math.random()*(b-a):late?c+Math.random()*(e-c):null}
-function vNarr(s){if(W.nat==null||W.el<W.nat)return;const k=W.nk,m=vM();W.nat=null;if(!m||!W.narr)return;let f=null;
- if(k==="tip"){f=m.tips[s.ex];W.tipDone[s.ex]=1}
- else if(k==="joke"){if(!W.jk||!W.jk.length)W.jk=vShuffle(m.jokes);f=W.jk.pop()}
- else f=vPick("fun");
- vPlay([f],1)}
+function vRun(){W.tipDone={};W.bag={};W.vlast={};W.ev=[];W.sg=CFG.mode!=="z2"&&!!(LV[CFG.lvl]||{}).insane}
+function vBag(g){const m=vM();if(!m||!m[g]||!m[g].length)return null;W.bag=W.bag||{};if(!W.bag[g]||!W.bag[g].length)W.bag[g]=vShuffle(m[g]);return W.bag[g].pop()}
+// vrije momenten: na de naam, weg van "halverwege" en van de laatste tien seconden
+function vSlots(d){const h=d/2;return[[7,h-5],[h+4,d-14]].filter(w=>w[1]-w[0]>=1)}
+function vPlan(s){W.ev=[];const m=vM();if(!m)return;const d=s.dur,ev=W.ev;let sl=vSlots(d);
+ if(s.type==="rest"){if(W.narr&&!W.sg&&d>=15&&Math.random()<.35)ev.push({at:7+Math.random()*(d-12),k:Math.random()<.5?"cheer":"fun"});return}
+ if(s.type!=="work")return;
+ if(W.sg){// Waanzin: de drillsergeant roept altijd, met de verteller aan ook haar grapjes
+  for(const w of sl){const n=w[1]-w[0]>14?2:1;for(let k=0;k<n;k++)ev.push({at:w[0]+(w[1]-w[0])*(k+Math.random()*.8)/n,k:"sg_shout"})}
+  if(W.narr&&ev.length&&Math.random()<.6)ev[Math.floor(Math.random()*ev.length)].k="sg_jokes";
+  return}
+ if(!W.narr)return;
+ if(m.tips[s.ex]&&!W.tipDone[s.ex]&&Math.random()<.45){ev.push({at:5+Math.random()*2,k:"tip"});sl=sl.map(w=>[Math.max(w[0],15),w[1]]).filter(w=>w[1]-w[0]>=1)}
+ for(const w of sl){const r=Math.random();if(r<.85)ev.push({at:w[0]+Math.random()*(w[1]-w[0]),k:r<.4?"cheer":r<.7?"jokes":"fun"})}}
+function vNarr(s){if(!W.ev||!W.ev.length)return;const m=vM();if(!m)return;
+ for(const e of W.ev){if(e.done||W.el<e.at)continue;e.done=1;
+  if(e.k!=="sg_shout"&&!W.narr)continue;
+  let f;if(e.k==="tip"){f=m.tips[s.ex];W.tipDone[s.ex]=1}else f=vBag(e.k);
+  vPlay([f],1);break}}
 function vNarrToggle(){W.narr=!W.narr;try{localStorage.setItem("lab160narr",W.narr?"1":"0")}catch(e){}if(!W.narr&&VP===1)vStop();wLabels()}
 function buildSegs(){const P=plan(),n=P.pool.length,s=[{type:"ready",dur:READY,ex:P.pool[0],round:1,idx:0,per:PER[P.pool[0]]*P.sp}];
  for(let r=1;r<=P.rounds;r++)for(let k=0;k<n;k++){const e=P.pool[k];s.push({type:"work",dur:P.w,ex:e,round:r,idx:k,per:PER[e]*P.sp});
-  const last=r===P.rounds&&k===n-1;if(!last){const nx=P.pool[(k+1)%n];s.push({type:"rest",dur:P.r,ex:nx,round:k===n-1?r+1:r,idx:(k+1)%n,per:PER[nx]*P.sp})}}
+  const last=r===P.rounds&&k===n-1;if(!last&&P.r>0){const nx=P.pool[(k+1)%n];s.push({type:"rest",dur:P.r,ex:nx,round:k===n-1?r+1:r,idx:(k+1)%n,per:PER[nx]*P.sp})}}
  return s}
 function wStart(){vRun();W.cfgMode=CFG.mode;W.zhi=0;W.zlo=0;W.zcd=0;W.segs=buildSegs();W.i=0;W.el=0;W.total=0;W.laps=[];W.records=[];W.recAcc=0;W.startMs=Date.now();W.fit=null;HR.zt=[0,0,0,0,0];HR.sum=0;HR.n=0;HR.peak=0;W.on=true;playing=true;document.querySelector(".info details").open=true;try{document.activeElement.blur()}catch(e){}window.scrollTo(0,0);$("wend").hidden=true;document.body.classList.add("wk");wEnter();setLang(lang);
  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}
@@ -761,6 +768,7 @@ function wStep(dt){const s=W.segs[W.i];W.el+=dt;W.total+=dt;W.recAcc+=dt;
  const left=Math.ceil(s.dur-W.el);
  if(left<=3&&left>=1&&left<W.lastSec){W.lastSec=left;beep(660,.18)}
  if(s.type==="work"){if(!W.half&&W.el>=s.dur/2){W.half=true;vSay("half",WT[lang].half)}if(!W.ten&&s.dur-W.el<=10){W.ten=true;vSay("last",WT[lang].last)}vNarr(s)}
+ if(s.type==="rest")vNarr(s);
  zCoach(dt,s);
  if(W.el>=s.dur){wNext();return}
  wUi()}

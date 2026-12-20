@@ -104,14 +104,90 @@
     "jokes_11.mp3",
     "jokes_12.mp3",
     "jokes_13.mp3",
-    "jokes_14.mp3"
+    "jokes_14.mp3",
+    "jokes_15.mp3",
+    "jokes_16.mp3",
+    "jokes_17.mp3",
+    "jokes_18.mp3",
+    "jokes_19.mp3",
+    "jokes_20.mp3",
+    "jokes_21.mp3",
+    "jokes_22.mp3"
    ],
    "fun": [
     "fun_1.mp3",
     "fun_2.mp3",
     "fun_3.mp3",
     "fun_4.mp3",
-    "fun_5.mp3"
+    "fun_5.mp3",
+    "fun_6.mp3",
+    "fun_7.mp3",
+    "fun_8.mp3",
+    "fun_9.mp3"
+   ],
+   "cheer": [
+    "cheer_1.mp3",
+    "cheer_2.mp3",
+    "cheer_3.mp3",
+    "cheer_4.mp3",
+    "cheer_5.mp3",
+    "cheer_6.mp3",
+    "cheer_7.mp3",
+    "cheer_8.mp3",
+    "cheer_9.mp3",
+    "cheer_10.mp3"
+   ],
+   "sg_first": [
+    "sg_first_1.mp3",
+    "sg_first_2.mp3",
+    "sg_first_3.mp3"
+   ],
+   "sg_now": [
+    "sg_now_1.mp3",
+    "sg_now_2.mp3",
+    "sg_now_3.mp3",
+    "sg_now_4.mp3"
+   ],
+   "sg_go": [
+    "sg_go_1.mp3",
+    "sg_go_2.mp3",
+    "sg_go_3.mp3"
+   ],
+   "sg_half": [
+    "sg_half_1.mp3",
+    "sg_half_2.mp3",
+    "sg_half_3.mp3"
+   ],
+   "sg_last": [
+    "sg_last_1.mp3",
+    "sg_last_2.mp3",
+    "sg_last_3.mp3"
+   ],
+   "sg_done": [
+    "sg_done_1.mp3",
+    "sg_done_2.mp3",
+    "sg_done_3.mp3"
+   ],
+   "sg_shout": [
+    "sg_shout_1.mp3",
+    "sg_shout_2.mp3",
+    "sg_shout_3.mp3",
+    "sg_shout_4.mp3",
+    "sg_shout_5.mp3",
+    "sg_shout_6.mp3",
+    "sg_shout_7.mp3",
+    "sg_shout_8.mp3",
+    "sg_shout_9.mp3",
+    "sg_shout_10.mp3",
+    "sg_shout_11.mp3",
+    "sg_shout_12.mp3"
+   ],
+   "sg_jokes": [
+    "sg_jokes_1.mp3",
+    "sg_jokes_2.mp3",
+    "sg_jokes_3.mp3",
+    "sg_jokes_4.mp3",
+    "sg_jokes_5.mp3"
    ]
   },
   "en": {
@@ -215,14 +291,90 @@
     "jokes_11.mp3",
     "jokes_12.mp3",
     "jokes_13.mp3",
-    "jokes_14.mp3"
+    "jokes_14.mp3",
+    "jokes_15.mp3",
+    "jokes_16.mp3",
+    "jokes_17.mp3",
+    "jokes_18.mp3",
+    "jokes_19.mp3",
+    "jokes_20.mp3",
+    "jokes_21.mp3",
+    "jokes_22.mp3"
    ],
    "fun": [
     "fun_1.mp3",
     "fun_2.mp3",
     "fun_3.mp3",
     "fun_4.mp3",
-    "fun_5.mp3"
+    "fun_5.mp3",
+    "fun_6.mp3",
+    "fun_7.mp3",
+    "fun_8.mp3",
+    "fun_9.mp3"
+   ],
+   "cheer": [
+    "cheer_1.mp3",
+    "cheer_2.mp3",
+    "cheer_3.mp3",
+    "cheer_4.mp3",
+    "cheer_5.mp3",
+    "cheer_6.mp3",
+    "cheer_7.mp3",
+    "cheer_8.mp3",
+    "cheer_9.mp3",
+    "cheer_10.mp3"
+   ],
+   "sg_first": [
+    "sg_first_1.mp3",
+    "sg_first_2.mp3",
+    "sg_first_3.mp3"
+   ],
+   "sg_now": [
+    "sg_now_1.mp3",
+    "sg_now_2.mp3",
+    "sg_now_3.mp3",
+    "sg_now_4.mp3"
+   ],
+   "sg_go": [
+    "sg_go_1.mp3",
+    "sg_go_2.mp3",
+    "sg_go_3.mp3"
+   ],
+   "sg_half": [
+    "sg_half_1.mp3",
+    "sg_half_2.mp3",
+    "sg_half_3.mp3"
+   ],
+   "sg_last": [
+    "sg_last_1.mp3",
+    "sg_last_2.mp3",
+    "sg_last_3.mp3"
+   ],
+   "sg_done": [
+    "sg_done_1.mp3",
+    "sg_done_2.mp3",
+    "sg_done_3.mp3"
+   ],
+   "sg_shout": [
+    "sg_shout_1.mp3",
+    "sg_shout_2.mp3",
+    "sg_shout_3.mp3",
+    "sg_shout_4.mp3",
+    "sg_shout_5.mp3",
+    "sg_shout_6.mp3",
+    "sg_shout_7.mp3",
+    "sg_shout_8.mp3",
+    "sg_shout_9.mp3",
+    "sg_shout_10.mp3",
+    "sg_shout_11.mp3",
+    "sg_shout_12.mp3"
+   ],
+   "sg_jokes": [
+    "sg_jokes_1.mp3",
+    "sg_jokes_2.mp3",
+    "sg_jokes_3.mp3",
+    "sg_jokes_4.mp3",
+    "sg_jokes_5.mp3"
    ]
   },
   "fr": {
@@ -326,14 +478,90 @@
     "jokes_11.mp3",
     "jokes_12.mp3",
     "jokes_13.mp3",
-    "jokes_14.mp3"
+    "jokes_14.mp3",
+    "jokes_15.mp3",
+    "jokes_16.mp3",
+    "jokes_17.mp3",
+    "jokes_18.mp3",
+    "jokes_19.mp3",
+    "jokes_20.mp3",
+    "jokes_21.mp3",
+    "jokes_22.mp3"
    ],
    "fun": [
     "fun_1.mp3",
     "fun_2.mp3",
     "fun_3.mp3",
     "fun_4.mp3",
-    "fun_5.mp3"
+    "fun_5.mp3",
+    "fun_6.mp3",
+    "fun_7.mp3",
+    "fun_8.mp3",
+    "fun_9.mp3"
+   ],
+   "cheer": [
+    "cheer_1.mp3",
+    "cheer_2.mp3",
+    "cheer_3.mp3",
+    "cheer_4.mp3",
+    "cheer_5.mp3",
+    "cheer_6.mp3",
+    "cheer_7.mp3",
+    "cheer_8.mp3",
+    "cheer_9.mp3",
+    "cheer_10.mp3"
+   ],
+   "sg_first": [
+    "sg_first_1.mp3",
+    "sg_first_2.mp3",
+    "sg_first_3.mp3"
+   ],
+   "sg_now": [
+    "sg_now_1.mp3",
+    "sg_now_2.mp3",
+    "sg_now_3.mp3",
+    "sg_now_4.mp3"
+   ],
+   "sg_go": [
+    "sg_go_1.mp3",
+    "sg_go_2.mp3",
+    "sg_go_3.mp3"
+   ],
+   "sg_half": [
+    "sg_half_1.mp3",
+    "sg_half_2.mp3",
+    "sg_half_3.mp3"
+   ],
+   "sg_last": [
+    "sg_last_1.mp3",
+    "sg_last_2.mp3",
+    "sg_last_3.mp3"
+   ],
+   "sg_done": [
+    "sg_done_1.mp3",
+    "sg_done_2.mp3",
+    "sg_done_3.mp3"
+   ],
+   "sg_shout": [
+    "sg_shout_1.mp3",
+    "sg_shout_2.mp3",
+    "sg_shout_3.mp3",
+    "sg_shout_4.mp3",
+    "sg_shout_5.mp3",
+    "sg_shout_6.mp3",
+    "sg_shout_7.mp3",
+    "sg_shout_8.mp3",
+    "sg_shout_9.mp3",
+    "sg_shout_10.mp3",
+    "sg_shout_11.mp3",
+    "sg_shout_12.mp3"
+   ],
+   "sg_jokes": [
+    "sg_jokes_1.mp3",
+    "sg_jokes_2.mp3",
+    "sg_jokes_3.mp3",
+    "sg_jokes_4.mp3",
+    "sg_jokes_5.mp3"
    ]
   },
   "de": {
@@ -437,14 +665,90 @@
     "jokes_11.mp3",
     "jokes_12.mp3",
     "jokes_13.mp3",
-    "jokes_14.mp3"
+    "jokes_14.mp3",
+    "jokes_15.mp3",
+    "jokes_16.mp3",
+    "jokes_17.mp3",
+    "jokes_18.mp3",
+    "jokes_19.mp3",
+    "jokes_20.mp3",
+    "jokes_21.mp3",
+    "jokes_22.mp3"
    ],
    "fun": [
     "fun_1.mp3",
     "fun_2.mp3",
     "fun_3.mp3",
     "fun_4.mp3",
-    "fun_5.mp3"
+    "fun_5.mp3",
+    "fun_6.mp3",
+    "fun_7.mp3",
+    "fun_8.mp3",
+    "fun_9.mp3"
+   ],
+   "cheer": [
+    "cheer_1.mp3",
+    "cheer_2.mp3",
+    "cheer_3.mp3",
+    "cheer_4.mp3",
+    "cheer_5.mp3",
+    "cheer_6.mp3",
+    "cheer_7.mp3",
+    "cheer_8.mp3",
+    "cheer_9.mp3",
+    "cheer_10.mp3"
+   ],
+   "sg_first": [
+    "sg_first_1.mp3",
+    "sg_first_2.mp3",
+    "sg_first_3.mp3"
+   ],
+   "sg_now": [
+    "sg_now_1.mp3",
+    "sg_now_2.mp3",
+    "sg_now_3.mp3",
+    "sg_now_4.mp3"
+   ],
+   "sg_go": [
+    "sg_go_1.mp3",
+    "sg_go_2.mp3",
+    "sg_go_3.mp3"
+   ],
+   "sg_half": [
+    "sg_half_1.mp3",
+    "sg_half_2.mp3",
+    "sg_half_3.mp3"
+   ],
+   "sg_last": [
+    "sg_last_1.mp3",
+    "sg_last_2.mp3",
+    "sg_last_3.mp3"
+   ],
+   "sg_done": [
+    "sg_done_1.mp3",
+    "sg_done_2.mp3",
+    "sg_done_3.mp3"
+   ],
+   "sg_shout": [
+    "sg_shout_1.mp3",
+    "sg_shout_2.mp3",
+    "sg_shout_3.mp3",
+    "sg_shout_4.mp3",
+    "sg_shout_5.mp3",
+    "sg_shout_6.mp3",
+    "sg_shout_7.mp3",
+    "sg_shout_8.mp3",
+    "sg_shout_9.mp3",
+    "sg_shout_10.mp3",
+    "sg_shout_11.mp3",
+    "sg_shout_12.mp3"
+   ],
+   "sg_jokes": [
+    "sg_jokes_1.mp3",
+    "sg_jokes_2.mp3",
+    "sg_jokes_3.mp3",
+    "sg_jokes_4.mp3",
+    "sg_jokes_5.mp3"
    ]
   }
  }

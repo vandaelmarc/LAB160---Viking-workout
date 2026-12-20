@@ -57,14 +57,26 @@
    "Wie zweet, heeft het niet koud. Dat zei mijn grootmoeder. Ze woonde in een fjord.",
    "Langzaam is ook goed. Ook een drakenboot komt ooit aan.",
    "Weet je waarom Vikingen nooit opgaven? Ik ook niet, maar het klinkt goed. Doorgaan!",
-   "[laughs] Mijn vlechten doen niet mee aan deze oefening. Die rusten."
+   "[laughs] Mijn vlechten doen niet mee aan deze oefening. Die rusten.",
+   "Weet je wat mijn favoriete oefening is? Pauze. Maar die is pas straks.",
+   "Ik heb geen knieën, dus ik klaag ook niet. Jij mag wel klagen. Stilletjes.",
+   "Mijn coach zei altijd: pijn is zwakte die het lichaam verlaat. Ze was een beetje dramatisch.",
+   "Ik ben een Viking. Wij trainen in de sneeuw. Jij hebt verwarming. Geen excuses.",
+   "[whispers] Als niemand kijkt, mag je stiekem iets rustiger. [laughs] Grapje. Ik kijk altijd.",
+   "Weet je hoeveel calorieën lachen verbrandt? Ik ook niet, maar we proberen het toch.",
+   "Er zijn twee soorten mensen: zij die nu trainen, en zij die in de zetel zitten. Jij bent de goeie soort.",
+   "Als je tablet nu omvalt, val ik ook om. Dus doe voorzichtig met me."
   ],
   "fun": [
    "[shouting] Hú! [shouting] Hú! [shouting] Hú!",
    "[whistles a cheerful tune] Ja, zo gaat dat!",
    "[hums a short Viking melody] Mmm, mmm, mmm.",
    "[shouting] Skål! [laughs] Op jou, krijger.",
-   "[whistles] Hé, kijk eens wie er goed bezig is!"
+   "[whistles] Hé, kijk eens wie er goed bezig is!",
+   "[whistles a marching tune] Links, rechts, links!",
+   "[shouting] Hú! [laughs] Daar krijg ik nooit genoeg van.",
+   "[whistles] Dat fluitje was voor jou.",
+   "[hums] Mmm... dat liedje zit al de hele dag in mijn hoofd."
   ],
   "tips": {
    "squat": "Let op je knieën: duw ze lichtjes naar buiten, ze mogen niet naar binnen zakken.",
@@ -87,7 +99,71 @@
    "bandpull": "Houd je armen gestrekt en je schouders laag.",
    "bandrow": "Blijf rechtop zitten of staan, en laat het elastiek niet terugschieten.",
    "bandcurl": "Ellebogen blijven op hun plaats. Houd spanning op het elastiek."
-  }
+  },
+  "cheer": [
+   "Mooi zo!",
+   "Ja, zo ziet dat eruit!",
+   "Blijf ademen, rustig en diep.",
+   "Je doet het geweldig.",
+   "Schouders laag, kin omhoog.",
+   "Voel je dat? Dat is kracht.",
+   "Nog even, jij kan dit.",
+   "Heerlijk tempo.",
+   "Odin zou trots zijn.",
+   "[laughs] Kijk jou eens gaan!"
+  ],
+  "sg_first": [
+   "[stern] Aandacht! Geen pauzes, geen genade. We beginnen met:",
+   "[shouting] Op je plaats, soldaat! Eerste oefening:",
+   "[stern] Zestig seconden per oefening. Nul rust. Klaar? Jammer. Starten met:"
+  ],
+  "sg_now": [
+   "[shouting] Wisselen! Nu:",
+   "[shouting] Geen rust! Meteen door naar:",
+   "[stern] Niet stilstaan. Volgende:",
+   "[shouting] Doorgaan, soldaat! Nu:"
+  ],
+  "sg_go": [
+   "[shouting] Gaan!",
+   "[shouting] Nu!",
+   "[shouting] Beweeg!"
+  ],
+  "sg_half": [
+   "[shouting] Halverwege! Niet vertragen!",
+   "[stern] Dertig seconden. De helft. Dat is niks.",
+   "[shouting] Halverwege! Ik zie je twijfelen. Stop met twijfelen!"
+  ],
+  "sg_last": [
+   "[shouting] Tien seconden! Alles eruit!",
+   "[shouting] Tien! Niet opgeven!",
+   "[stern] Tien seconden. Geen excuses."
+  ],
+  "sg_done": [
+   "[stern] Klaar. [laughs] Oké, dat was goed. Echt goed. Maar zeg het tegen niemand.",
+   "[shouting] Ingerukt, soldaat! [laughs] Je hebt het overleefd.",
+   "[stern] Workout voltooid. Je mag nu zitten. Even."
+  ],
+  "sg_shout": [
+   "[shouting] Sneller!",
+   "[shouting] Hoger, hoger!",
+   "[shouting] Ik hoor je niet ademen! Ademen!",
+   "[shouting] Stoppen is geen optie!",
+   "[shouting] Mijn grootmoeder doet dit sneller! En zij woont in een fjord!",
+   "[shouting] Kom op, kom op, kom op!",
+   "[stern] Pijn is tijdelijk. Opgeven duurt eeuwig.",
+   "[shouting] Geen gezeur! Doorgaan!",
+   "[shouting] Wie heeft gezegd dat je mocht vertragen?",
+   "[shouting] Een Viking stopt niet! Jij ook niet!",
+   "[stern] Ik heb geen medelijden. Ik heb geen hart. Ik ben getekend.",
+   "[shouting] Hú! Hú! Hú! Harder!"
+  ],
+  "sg_jokes": [
+   "[stern] Je vraagt je af waarom er geen rust is? Rust is voor mensen in de zetel.",
+   "[stern] Ik zou je laten rusten, maar ik ben vergeten hoe dat knopje werkt.",
+   "[shouting] Zweet is gewoon je vet dat huilt! [laughs] Laat het huilen!",
+   "[stern] Dit heet Waanzin. Jij hebt het zelf gekozen. Ik herinner je daar graag aan.",
+   "[stern] Als je tablet nu plat valt, ben jij de enige die blij is."
+  ]
  },
  "en": {
   "go": [
@@ -146,14 +222,26 @@
    "If you sweat, you're not cold. My grandmother said that. She lived in a fjord.",
    "Slow is fine too. Even a dragon ship gets there eventually.",
    "Do you know why Vikings never gave up? Me neither, but it sounds good. Keep going!",
-   "[laughs] My braids are skipping this one. They're resting."
+   "[laughs] My braids are skipping this one. They're resting.",
+   "Do you know my favourite exercise? The break. But that's only later.",
+   "I don't have knees, so I don't complain. You may complain. Quietly.",
+   "My coach always said: pain is weakness leaving the body. She was a bit dramatic.",
+   "I'm a Viking. We train in the snow. You have central heating. No excuses.",
+   "[whispers] If nobody's watching, you can secretly slow down. [laughs] Kidding. I'm always watching.",
+   "Do you know how many calories laughing burns? Me neither, but let's try anyway.",
+   "There are two kinds of people: those training right now, and those on the sofa. You're the good kind.",
+   "If your tablet tips over now, I fall over too. So be gentle with me."
   ],
   "fun": [
    "[shouting] Hoo! [shouting] Hoo! [shouting] Hoo!",
    "[whistles a cheerful tune] Yes, that's the way!",
    "[hums a short Viking melody] Mmm, mmm, mmm.",
    "[shouting] Skål! [laughs] To you, warrior.",
-   "[whistles] Hey, look who's doing great!"
+   "[whistles] Hey, look who's doing great!",
+   "[whistles a marching tune] Left, right, left!",
+   "[shouting] Hoo! [laughs] I never get tired of that.",
+   "[whistles] That whistle was for you.",
+   "[hums] Mmm... that tune has been stuck in my head all day."
   ],
   "tips": {
    "squat": "Watch your knees: push them slightly outwards, don't let them cave in.",
@@ -176,7 +264,71 @@
    "bandpull": "Keep your arms straight and your shoulders low.",
    "bandrow": "Stay upright, and don't let the band snap back.",
    "bandcurl": "Elbows stay where they are. Keep tension on the band."
-  }
+  },
+  "cheer": [
+   "Nice!",
+   "Yes, that's what it should look like!",
+   "Keep breathing, slow and deep.",
+   "You're doing amazing.",
+   "Shoulders down, chin up.",
+   "Feel that? That's strength.",
+   "Just a bit more, you've got this.",
+   "Lovely pace.",
+   "Odin would be proud.",
+   "[laughs] Look at you go!"
+  ],
+  "sg_first": [
+   "[stern] Attention! No breaks, no mercy. We start with:",
+   "[shouting] Take your position, soldier! First exercise:",
+   "[stern] Sixty seconds per exercise. Zero rest. Ready? Too bad. Starting with:"
+  ],
+  "sg_now": [
+   "[shouting] Switch! Now:",
+   "[shouting] No rest! Straight into:",
+   "[stern] Don't stand still. Next:",
+   "[shouting] Keep going, soldier! Now:"
+  ],
+  "sg_go": [
+   "[shouting] Go!",
+   "[shouting] Now!",
+   "[shouting] Move!"
+  ],
+  "sg_half": [
+   "[shouting] Halfway! Don't slow down!",
+   "[stern] Thirty seconds. Half. That's nothing.",
+   "[shouting] Halfway! I see you doubting. Stop doubting!"
+  ],
+  "sg_last": [
+   "[shouting] Ten seconds! Leave it all out there!",
+   "[shouting] Ten! Don't you quit!",
+   "[stern] Ten seconds. No excuses."
+  ],
+  "sg_done": [
+   "[stern] Done. [laughs] Okay, that was good. Really good. But don't tell anyone.",
+   "[shouting] Dismissed, soldier! [laughs] You survived.",
+   "[stern] Workout complete. You may sit down now. Briefly."
+  ],
+  "sg_shout": [
+   "[shouting] Faster!",
+   "[shouting] Higher, higher!",
+   "[shouting] I can't hear you breathing! Breathe!",
+   "[shouting] Stopping is not an option!",
+   "[shouting] My grandmother does this faster! And she lives in a fjord!",
+   "[shouting] Come on, come on, come on!",
+   "[stern] Pain is temporary. Quitting lasts forever.",
+   "[shouting] No whining! Keep going!",
+   "[shouting] Who said you could slow down?",
+   "[shouting] A Viking doesn't stop! Neither do you!",
+   "[stern] I have no mercy. I have no heart. I'm a drawing.",
+   "[shouting] Hoo! Hoo! Hoo! Harder!"
+  ],
+  "sg_jokes": [
+   "[stern] Wondering why there's no rest? Rest is for people on the sofa.",
+   "[stern] I'd let you rest, but I forgot how that button works.",
+   "[shouting] Sweat is just your fat crying! [laughs] Let it cry!",
+   "[stern] This is called Insanity. You picked it yourself. I'm happy to remind you.",
+   "[stern] If your tablet's battery dies now, you'll be the only one who's happy."
+  ]
  },
  "fr": {
   "go": [
@@ -235,14 +387,26 @@
    "Qui transpire n'a pas froid. C'est ma grand-mère qui le disait. Elle vivait dans un fjord.",
    "Lentement, c'est bien aussi. Même un drakkar finit par arriver.",
    "Tu sais pourquoi les Vikings n'abandonnaient jamais ? Moi non plus, mais ça sonne bien. Continue !",
-   "[laughs] Mes tresses ne participent pas à cet exercice. Elles se reposent."
+   "[laughs] Mes tresses ne participent pas à cet exercice. Elles se reposent.",
+   "Tu sais quel est mon exercice préféré ? La pause. Mais c'est seulement tout à l'heure.",
+   "Je n'ai pas de genoux, donc je ne me plains pas. Toi, tu peux te plaindre. Doucement.",
+   "Ma coach disait toujours : la douleur, c'est la faiblesse qui quitte le corps. Elle était un peu dramatique.",
+   "Je suis une Viking. On s'entraîne dans la neige. Toi, tu as le chauffage. Pas d'excuses.",
+   "[whispers] Si personne ne regarde, tu peux ralentir en cachette. [laughs] Je plaisante. Je regarde toujours.",
+   "Tu sais combien de calories on brûle en riant ? Moi non plus, mais essayons quand même.",
+   "Il y a deux sortes de gens : ceux qui s'entraînent maintenant, et ceux qui sont dans le canapé. Tu es de la bonne sorte.",
+   "Si ta tablette tombe maintenant, je tombe aussi. Alors fais attention à moi."
   ],
   "fun": [
    "[shouting] Hou ! [shouting] Hou ! [shouting] Hou !",
    "[whistles a cheerful tune] Oui, c'est comme ça !",
    "[hums a short Viking melody] Mmm, mmm, mmm.",
    "[shouting] Skål ! [laughs] À ta santé.",
-   "[whistles] Hé, regarde qui assure !"
+   "[whistles] Hé, regarde qui assure !",
+   "[whistles a marching tune] Gauche, droite, gauche !",
+   "[shouting] Hou ! [laughs] Je ne m'en lasse jamais.",
+   "[whistles] Ce sifflement, c'était pour toi.",
+   "[hums] Mmm... cet air me trotte dans la tête depuis ce matin."
   ],
   "tips": {
    "squat": "Attention aux genoux : pousse-les un peu vers l'extérieur, ils ne doivent pas rentrer.",
@@ -265,7 +429,71 @@
    "bandpull": "Garde les bras tendus et les épaules basses.",
    "bandrow": "Garde le buste droit, et ne laisse pas l'élastique revenir d'un coup.",
    "bandcurl": "Les coudes restent en place. Garde l'élastique tendu."
-  }
+  },
+  "cheer": [
+   "Très bien !",
+   "Oui, c'est exactement ça !",
+   "Continue à respirer, lentement et profondément.",
+   "Tu es géniale, tu es génial.",
+   "Épaules basses, menton haut.",
+   "Tu sens ça ? C'est de la force.",
+   "Encore un peu, tu peux le faire.",
+   "Super rythme.",
+   "Odin serait fier de toi.",
+   "[laughs] Regarde-toi !"
+  ],
+  "sg_first": [
+   "[stern] Garde-à-vous ! Pas de pause, pas de pitié. On commence par :",
+   "[shouting] En position, soldat ! Premier exercice :",
+   "[stern] Soixante secondes par exercice. Zéro repos. Prêt ? Dommage. On commence par :"
+  ],
+  "sg_now": [
+   "[shouting] On change ! Maintenant :",
+   "[shouting] Pas de repos ! Tout de suite :",
+   "[stern] On ne s'arrête pas. Suivant :",
+   "[shouting] Continue, soldat ! Maintenant :"
+  ],
+  "sg_go": [
+   "[shouting] Go !",
+   "[shouting] Maintenant !",
+   "[shouting] Bouge !"
+  ],
+  "sg_half": [
+   "[shouting] À mi-chemin ! Ne ralentis pas !",
+   "[stern] Trente secondes. La moitié. Ce n'est rien.",
+   "[shouting] À mi-chemin ! Je te vois douter. Arrête de douter !"
+  ],
+  "sg_last": [
+   "[shouting] Dix secondes ! Donne tout !",
+   "[shouting] Dix ! N'abandonne pas !",
+   "[stern] Dix secondes. Pas d'excuses."
+  ],
+  "sg_done": [
+   "[stern] Terminé. [laughs] Bon, c'était bien. Vraiment bien. Mais ne le dis à personne.",
+   "[shouting] Rompez, soldat ! [laughs] Tu as survécu.",
+   "[stern] Entraînement terminé. Tu peux t'asseoir. Un instant."
+  ],
+  "sg_shout": [
+   "[shouting] Plus vite !",
+   "[shouting] Plus haut, plus haut !",
+   "[shouting] Je ne t'entends pas respirer ! Respire !",
+   "[shouting] S'arrêter n'est pas une option !",
+   "[shouting] Ma grand-mère fait ça plus vite ! Et elle vit dans un fjord !",
+   "[shouting] Allez, allez, allez !",
+   "[stern] La douleur est temporaire. Abandonner, c'est pour toujours.",
+   "[shouting] Pas de jérémiades ! Continue !",
+   "[shouting] Qui t'a dit que tu pouvais ralentir ?",
+   "[shouting] Une Viking ne s'arrête pas ! Toi non plus !",
+   "[stern] Je n'ai pas de pitié. Je n'ai pas de cœur. Je suis un dessin.",
+   "[shouting] Hou ! Hou ! Hou ! Plus fort !"
+  ],
+  "sg_jokes": [
+   "[stern] Tu te demandes pourquoi il n'y a pas de repos ? Le repos, c'est pour les gens dans le canapé.",
+   "[stern] Je te laisserais bien te reposer, mais j'ai oublié comment marche ce bouton.",
+   "[shouting] La sueur, c'est ta graisse qui pleure ! [laughs] Laisse-la pleurer !",
+   "[stern] Ça s'appelle Folie. C'est toi qui l'as choisi. Je te le rappelle avec plaisir.",
+   "[stern] Si la batterie de ta tablette lâche maintenant, tu seras le seul à être content."
+  ]
  },
  "de": {
   "go": [
@@ -324,14 +552,26 @@
    "Wer schwitzt, friert nicht. Das hat meine Großmutter gesagt. Sie wohnte an einem Fjord.",
    "Langsam ist auch gut. Auch ein Drachenboot kommt irgendwann an.",
    "Weißt du, warum Wikinger nie aufgegeben haben? Ich auch nicht, aber es klingt gut. Weiter!",
-   "[laughs] Meine Zöpfe machen bei dieser Übung nicht mit. Die ruhen sich aus."
+   "[laughs] Meine Zöpfe machen bei dieser Übung nicht mit. Die ruhen sich aus.",
+   "Weißt du, was meine Lieblingsübung ist? Die Pause. Aber die kommt erst später.",
+   "Ich habe keine Knie, also beschwere ich mich auch nicht. Du darfst dich beschweren. Leise.",
+   "Meine Trainerin sagte immer: Schmerz ist Schwäche, die den Körper verlässt. Sie war ein bisschen dramatisch.",
+   "Ich bin eine Wikingerin. Wir trainieren im Schnee. Du hast eine Heizung. Keine Ausreden.",
+   "[whispers] Wenn keiner hinschaut, darfst du heimlich langsamer machen. [laughs] Spaß. Ich schaue immer.",
+   "Weißt du, wie viele Kalorien Lachen verbrennt? Ich auch nicht, aber wir versuchen es trotzdem.",
+   "Es gibt zwei Arten von Menschen: die, die jetzt trainieren, und die auf dem Sofa. Du bist die gute Sorte.",
+   "Wenn dein Tablet jetzt umfällt, falle ich auch um. Also sei vorsichtig mit mir."
   ],
   "fun": [
    "[shouting] Huh! [shouting] Huh! [shouting] Huh!",
    "[whistles a cheerful tune] Ja, genau so!",
    "[hums a short Viking melody] Mmm, mmm, mmm.",
    "[shouting] Skål! [laughs] Auf dich.",
-   "[whistles] Hey, schau mal, wer hier richtig gut ist!"
+   "[whistles] Hey, schau mal, wer hier richtig gut ist!",
+   "[whistles a marching tune] Links, rechts, links!",
+   "[shouting] Huh! [laughs] Davon bekomme ich nie genug.",
+   "[whistles] Der Pfiff war für dich.",
+   "[hums] Mmm... das Lied geht mir schon den ganzen Tag nicht aus dem Kopf."
   ],
   "tips": {
    "squat": "Achte auf deine Knie: drück sie leicht nach außen, sie dürfen nicht nach innen fallen.",
@@ -354,6 +594,70 @@
    "bandpull": "Arme gestreckt und Schultern tief.",
    "bandrow": "Bleib aufrecht und lass das Band nicht zurückschnellen.",
    "bandcurl": "Die Ellbogen bleiben, wo sie sind. Halt Spannung auf dem Band."
-  }
+  },
+  "cheer": [
+   "Sehr gut!",
+   "Ja, genau so sieht das aus!",
+   "Weiter atmen, ruhig und tief.",
+   "Du machst das großartig.",
+   "Schultern runter, Kinn hoch.",
+   "Spürst du das? Das ist Kraft.",
+   "Noch ein bisschen, du schaffst das.",
+   "Herrliches Tempo.",
+   "Odin wäre stolz.",
+   "[laughs] Schau dich an!"
+  ],
+  "sg_first": [
+   "[stern] Achtung! Keine Pausen, keine Gnade. Wir beginnen mit:",
+   "[shouting] Auf deinen Platz, Soldat! Erste Übung:",
+   "[stern] Sechzig Sekunden pro Übung. Null Pause. Bereit? Pech gehabt. Wir starten mit:"
+  ],
+  "sg_now": [
+   "[shouting] Wechsel! Jetzt:",
+   "[shouting] Keine Pause! Sofort weiter mit:",
+   "[stern] Nicht stehen bleiben. Nächste:",
+   "[shouting] Weiter, Soldat! Jetzt:"
+  ],
+  "sg_go": [
+   "[shouting] Los!",
+   "[shouting] Jetzt!",
+   "[shouting] Beweg dich!"
+  ],
+  "sg_half": [
+   "[shouting] Halbzeit! Nicht langsamer werden!",
+   "[stern] Dreißig Sekunden. Die Hälfte. Das ist nichts.",
+   "[shouting] Halbzeit! Ich sehe dich zweifeln. Hör auf zu zweifeln!"
+  ],
+  "sg_last": [
+   "[shouting] Zehn Sekunden! Alles raus!",
+   "[shouting] Zehn! Nicht aufgeben!",
+   "[stern] Zehn Sekunden. Keine Ausreden."
+  ],
+  "sg_done": [
+   "[stern] Fertig. [laughs] Okay, das war gut. Richtig gut. Aber sag es niemandem.",
+   "[shouting] Wegtreten, Soldat! [laughs] Du hast überlebt.",
+   "[stern] Workout beendet. Du darfst dich jetzt setzen. Kurz."
+  ],
+  "sg_shout": [
+   "[shouting] Schneller!",
+   "[shouting] Höher, höher!",
+   "[shouting] Ich höre dich nicht atmen! Atmen!",
+   "[shouting] Aufhören ist keine Option!",
+   "[shouting] Meine Großmutter macht das schneller! Und sie wohnt an einem Fjord!",
+   "[shouting] Komm schon, komm schon, komm schon!",
+   "[stern] Schmerz vergeht. Aufgeben bleibt für immer.",
+   "[shouting] Kein Gejammer! Weiter!",
+   "[shouting] Wer hat gesagt, dass du langsamer werden darfst?",
+   "[shouting] Eine Wikingerin hört nicht auf! Du auch nicht!",
+   "[stern] Ich habe kein Mitleid. Ich habe kein Herz. Ich bin gezeichnet.",
+   "[shouting] Huh! Huh! Huh! Härter!"
+  ],
+  "sg_jokes": [
+   "[stern] Du fragst dich, warum es keine Pause gibt? Pausen sind für Leute auf dem Sofa.",
+   "[stern] Ich würde dich ja ausruhen lassen, aber ich habe vergessen, wie der Knopf funktioniert.",
+   "[shouting] Schweiß ist nur dein Fett, das weint! [laughs] Lass es weinen!",
+   "[stern] Das hier heißt Wahnsinn. Du hast es selbst gewählt. Ich erinnere dich gerne daran.",
+   "[stern] Wenn jetzt der Akku deines Tablets leer ist, bist du der Einzige, der sich freut."
+  ]
  }
 }
