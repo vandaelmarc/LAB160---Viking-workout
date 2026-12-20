@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>LAB160 Viking Workout – Claire in 3D-aanzicht</title>
 <meta name="claude:search" content="Tweede stijltest van een gedetailleerd cartoonfiguur, Viking Claire, dat een squat doet. Gevectoriseerde SVG-animatie met gradiënten, vlechten die meezwaaien, temposchuif en taalknoppen NL, EN, FR, DE. Voor een thuisworkout-app die je naar de tv cast.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23e8325a%27/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mute:#6e6e73;--acc:#0a7d8c;--line:#d2d2d7}
@@ -90,7 +91,7 @@ body.wk .wbarw{display:block}body.wk .info,body.wk .exsel{display:none}body.wk .
   </svg>
 <div class="wclock" id="wclock"></div>
   <div class="wnext" id="wnext" hidden><img id="wnimg" alt=""><div><small id="wnl"></small><b id="wnn"></b></div></div>
-  <div class="wend" id="wend" hidden><h2 id="wendt"></h2><p id="wends"></p><p id="wendhr" style="font-size:15px"></p><div class="ctl"><button id="wfit"></button><button class="ghost" id="wclose"></button></div></div>
+  <div class="wend" id="wend" hidden><h2 id="wendt"></h2><p id="wends"></p><p id="wendhr" style="font-size:15px"></p><div class="ctl"><button id="wfit"></button><button id="supl" hidden></button><button id="sbtn2" hidden></button><button class="ghost" id="wclose"></button></div></div>
 </section>
 <aside class="info"><details open><summary id="pt"></summary>
  <img id="pimg" alt="" width="360" height="493">
@@ -104,6 +105,7 @@ body.wk .wbarw{display:block}body.wk .info,body.wk .exsel{display:none}body.wk .
   <label><span id="tempolabel"></span><input id="tempo" type="range" min="1" max="6" step="0.5" value="4"><span id="tempoval"></span></label>
 </div>
 <div class="ctl"><button id="hrbtn" class="ghost"></button><label><span id="maxhrl"></span><input id="maxhr" type="number" min="120" max="230" style="width:70px;border:1px solid var(--line);border-radius:10px;padding:6px;background:var(--card);color:var(--ink)"></label><button id="hrdemo" class="ghost"></button><span id="hrmsg" class="keys" style="margin:0"></span></div>
+<div class="ctl"><button id="sbtn" class="ghost"></button><span id="smsg" class="keys" style="margin:0"></span><a id="slink" class="keys" style="margin:0" target="_blank" rel="noopener" hidden></a></div>
 <p class="keys" id="wkeys"></p>
 </main>
 <script>
@@ -410,7 +412,7 @@ TEXT.nl.sub="Claire in beweging: sterk, rustig getekend, spieren in het rood. E�
 TEXT.en.sub="Claire in motion: strong, calmly drawn, worked muscles in red. One skeleton, exercises as data.";
 TEXT.fr.sub="Claire en mouvement : forte, dessin sobre, muscles sollicités en rouge. Un squelette, des exercices en données.";
 TEXT.de.sub="Claire in Bewegung: stark, ruhig gezeichnet, trainierte Muskeln in Rot. Ein Skelett, Übungen als Daten.";
-function setLang(l){lang=l;const x=TEXT[l];$("sub").textContent=x.sub;$("exname").textContent=x.ex[ex];$("cue").textContent=x.cue[ex];$("mus").innerHTML=EX[ex].m.map(k=>`<span><i class="dot"></i>${MUS[l][k]}</span>`).join("");$("replabel").textContent=x.reps;$("tempolabel").textContent=x.tempo;$("play").textContent=playing?x.pause:x.play;$("tempoval").textContent=period+" "+x.sec;document.documentElement.lang=l;[...$("lang").children].forEach(b=>b.classList.toggle("on",b.dataset.l===l));[...$("exsel").children].forEach(b=>{b.textContent=x.ex[b.dataset.e];b.classList.toggle("on",b.dataset.e===ex)});setPanel(l);if(typeof wLabels==="function"){wLabels();hrUi();if(W.on)wUi()}}
+function setLang(l){lang=l;const x=TEXT[l];$("sub").textContent=x.sub;$("exname").textContent=x.ex[ex];$("cue").textContent=x.cue[ex];$("mus").innerHTML=EX[ex].m.map(k=>`<span><i class="dot"></i>${MUS[l][k]}</span>`).join("");$("replabel").textContent=x.reps;$("tempolabel").textContent=x.tempo;$("play").textContent=playing?x.pause:x.play;$("tempoval").textContent=period+" "+x.sec;document.documentElement.lang=l;[...$("lang").children].forEach(b=>b.classList.toggle("on",b.dataset.l===l));[...$("exsel").children].forEach(b=>{b.textContent=x.ex[b.dataset.e];b.classList.toggle("on",b.dataset.e===ex)});setPanel(l);if(typeof wLabels==="function"){wLabels();hrUi();if(typeof sUi==="function")sUi();if(W.on)wUi()}}
 for(const l of["nl","en","fr","de"]){const b=document.createElement("button");b.textContent=l.toUpperCase();b.dataset.l=l;b.onclick=()=>setLang(l);$("lang").appendChild(b)}
 for(const e of IDS){const b=document.createElement("button");b.dataset.e=e;b.onclick=()=>{if(W.on)return;ex=e;t=0;reps=0;$("rep").textContent=0;prevH=null;setLang(lang)};$("exsel").appendChild(b)}
 $("play").onclick=()=>{playing=!playing;setLang(lang)};
@@ -519,7 +521,7 @@ function wUi(){const s=W.segs[W.i],x=TEXT[lang],w=WT[lang],rounds=Math.max(...W.
  $("wclock").textContent=Math.floor((tot-done)/60)+":"+String(Math.floor((tot-done)%60)).padStart(2,"0")}
 function wFinish(manual){if(manual)wLeave();W.on=false;document.body.classList.remove("wk");beep(990,.8,.35);const w=WT[lang];say(w.done);
  const timer=Math.max(1,Math.round(W.total));const avg=HR.n>5?Math.round(HR.sum/HR.n):null;W.fit=buildFit({startMs:W.startMs,timer,laps:W.laps,records:W.records,avgHr:avg,maxHr:avg?HR.peak:null});
- $("wend").hidden=false;$("wendt").textContent=w.done;$("wends").textContent=w.time+": "+Math.floor(timer/60)+" min "+String(timer%60).padStart(2,"0")+" s · "+W.laps.length+" "+w.lapsl;
+ $("wend").hidden=false;SV.msg="";SV.link=null;sUi();$("wendt").textContent=w.done;$("wends").textContent=w.time+": "+Math.floor(timer/60)+" min "+String(timer%60).padStart(2,"0")+" s · "+W.laps.length+" "+w.lapsl;
  $("wendhr").textContent=avg?HT[lang].avg+" "+avg+" · "+HT[lang].max+" "+HR.peak+" "+HT[lang].bpm+"  |  "+HT[lang].zones+": "+HR.zt.map((z,i)=>"Z"+(i+1)+" "+Math.floor(z/60)+":"+String(Math.floor(z%60)).padStart(2,"0")).join(" · "):"";
  ex="squat";t=0;setLang(lang)}
 function crc32(a){let c,t=crc32.t;if(!t){t=crc32.t=[];for(let n=0;n<256;n++){c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}}c=0xFFFFFFFF;for(const x of a)c=t[(c^x)&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
@@ -544,6 +546,46 @@ document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT"||e.target
  else if(W.on&&e.key==="ArrowLeft"){e.preventDefault();wPrev()}
  else if(e.key==="m"||e.key==="M")$("wmute").click();
  else if(e.key==="f"||e.key==="F")$("wfs").click()});
+
+// ---------- Strava: koppelen en FIT uploaden (via /api/strava/* op dezelfde site) ----------
+const STRAVA_ID="309915",SK_KEY="lab160.strava";
+const ST={nl:{connect:"Verbind met Strava",disc:"Ontkoppel Strava",upl:"Upload naar Strava",busy:"Bezig met uploaden…",done:"Geüpload naar Strava",open:"Open activiteit",err:"Upload mislukt",connected:"Verbonden met Strava",only:"Strava werkt alleen in de gepubliceerde app (niet in deze voorbeeldweergave).",needc:"Verbind eerst met Strava.",dup:"Deze training staat al op Strava.",proc:"Strava verwerkt het bestand…"},
+ en:{connect:"Connect to Strava",disc:"Disconnect Strava",upl:"Upload to Strava",busy:"Uploading…",done:"Uploaded to Strava",open:"Open activity",err:"Upload failed",connected:"Connected to Strava",only:"Strava only works in the published app (not in this preview).",needc:"Connect to Strava first.",dup:"This workout is already on Strava.",proc:"Strava is processing the file…"},
+ fr:{connect:"Connecter Strava",disc:"Déconnecter Strava",upl:"Envoyer vers Strava",busy:"Envoi en cours…",done:"Envoyé vers Strava",open:"Ouvrir l'activité",err:"Échec de l'envoi",connected:"Connecté à Strava",only:"Strava ne fonctionne que dans l'app publiée (pas dans cet aperçu).",needc:"Connecte d'abord Strava.",dup:"Cet entraînement est déjà sur Strava.",proc:"Strava traite le fichier…"},
+ de:{connect:"Mit Strava verbinden",disc:"Strava trennen",upl:"Zu Strava hochladen",busy:"Lade hoch…",done:"Zu Strava hochgeladen",open:"Aktivität öffnen",err:"Upload fehlgeschlagen",connected:"Mit Strava verbunden",only:"Strava funktioniert nur in der veröffentlichten App (nicht in dieser Vorschau).",needc:"Bitte zuerst mit Strava verbinden.",dup:"Dieses Training ist bereits bei Strava.",proc:"Strava verarbeitet die Datei…"}};
+const SV={tok:null,msg:"",link:null};
+const stravaOk=()=>/(^|\.)pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)||window.LAB160_STRAVA===true;
+function sLoad(){try{SV.tok=JSON.parse(localStorage.getItem(SK_KEY))}catch(e){SV.tok=null}}
+function sSave(t){SV.tok=t;try{t?localStorage.setItem(SK_KEY,JSON.stringify(t)):localStorage.removeItem(SK_KEY)}catch(e){}}
+function sUi(){const x=ST[lang],ok=stravaOk();
+ $("sbtn").textContent=SV.tok?x.disc:x.connect;$("supl").textContent=x.upl;$("supl").hidden=!(W.fit&&SV.tok&&ok);
+ $("sbtn2").textContent=x.connect;$("sbtn2").hidden=!(W.fit&&!SV.tok&&ok);
+ $("smsg").textContent=SV.msg||(ok?(SV.tok?x.connected+(SV.tok.name?": "+SV.tok.name:""):""):x.only);
+ $("slink").hidden=!SV.link;if(SV.link){$("slink").href=SV.link;$("slink").textContent=x.open}}
+function sConnect(){if(!stravaOk()){SV.msg=ST[lang].only;sUi();return}
+ const u=new URL("https://www.strava.com/oauth/authorize");u.search=new URLSearchParams({client_id:STRAVA_ID,redirect_uri:location.origin+location.pathname,response_type:"code",approval_prompt:"auto",scope:"read,activity:write"});location.href=u.toString()}
+async function sToken(code){try{const r=await fetch("/api/strava/token",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code})});const j=await r.json();
+ if(j.access_token){sSave({a:j.access_token,r:j.refresh_token,e:j.expires_at,name:j.athlete?((j.athlete.firstname||"")+" "+(j.athlete.lastname||"")).trim():""});SV.msg=""}else SV.msg=ST[lang].err}catch(e){SV.msg=ST[lang].err}sUi()}
+async function sFresh(){const t=SV.tok;if(!t)return null;if(t.e>Date.now()/1000+60)return t.a;
+ const r=await fetch("/api/strava/refresh",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({refresh_token:t.r})});const j=await r.json();
+ if(!j.access_token){sSave(null);return null}sSave({a:j.access_token,r:j.refresh_token,e:j.expires_at,name:t.name});return j.access_token}
+async function sUpload(){const x=ST[lang];if(!W.fit)return;if(!SV.tok){SV.msg=x.needc;sUi();return}
+ SV.msg=x.busy;SV.link=null;$("supl").disabled=true;sUi();
+ try{const tk=await sFresh();if(!tk){SV.msg=x.needc;return}
+  const fd=new FormData();fd.append("file",new Blob([W.fit],{type:"application/octet-stream"}),"workout.fit");fd.append("data_type","fit");fd.append("name","LAB160 Viking Workout");fd.append("description","Gedaan met LAB160 Viking Workout · "+W.laps.length+" oefeningen");fd.append("external_id","lab160-"+W.startMs);
+  let r=await fetch("/api/strava/upload",{method:"POST",headers:{Authorization:"Bearer "+tk},body:fd}),j=await r.json();
+  if(j.error&&/duplicate/i.test(j.error)){SV.msg=x.dup;return}
+  if(!j.id_str&&!j.id){SV.msg=x.err+(j.message?": "+j.message:"");return}
+  SV.msg=x.proc;sUi();
+  for(let i=0;i<20;i++){await new Promise(z=>setTimeout(z,2000));r=await fetch("/api/strava/status?id="+(j.id_str||j.id),{headers:{Authorization:"Bearer "+tk}});const s=await r.json();
+   if(s.error&&/duplicate/i.test(s.error)){SV.msg=x.dup;return}
+   if(s.activity_id){SV.msg=x.done;SV.link="https://www.strava.com/activities/"+s.activity_id;return}
+   if(s.error){SV.msg=x.err+": "+s.error;return}}
+  SV.msg=x.proc}
+ catch(e){SV.msg=x.err}finally{$("supl").disabled=false;sUi()}}
+$("sbtn").onclick=()=>{if(SV.tok){sSave(null);SV.msg="";sUi()}else sConnect()};$("sbtn2").onclick=sConnect;$("supl").onclick=sUpload;
+sLoad();
+(()=>{const p=new URLSearchParams(location.search),c=p.get("code");if(c&&p.get("scope")&&stravaOk()){history.replaceState(null,"",location.pathname);sToken(c)}})();
 
 setLang("nl");requestAnimationFrame(tick);
 </script>
