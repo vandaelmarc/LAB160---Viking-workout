@@ -17,4 +17,21 @@ Het Client ID (309915) is openbaar en staat in `public/index.html`. Heb je een a
 
 ## Gebruik
 
-Start workout kiest 10, 20 of 30 minuten. Spatie = pauze, pijl rechts = overslaan, pijl links = terug, M = geluid, F = volledig scherm. Na afloop: FIT-bestand downloaden of rechtstreeks naar Strava uploaden (alleen voor jezelf zolang de Strava-app in Single Player Mode staat). Hartslag koppelen werkt in Chrome op computer of Android.
+1. **Kies je workout** op de startpagina: duur (10, 20 of 30 min), niveau (rustig, gemiddeld, stevig) en soort training (intervallen of Zone 2).
+   - Rustig: 30 s werk, 30 s rust, zonder sprongen (9 oefeningen). Gemiddeld: 40/20. Stevig: 45/15 met sneller tempo.
+   - Zone 2: lichte oefeningen, 50 s werk en 10 s rust, trager tempo. Met een gekoppelde hartslagmeter zegt de app "iets rustiger" of "iets sneller" zodra je buiten 60 tot 70% van je maximale hartslag komt.
+2. **Start workout** of **Start op groot scherm** (meteen volledig scherm, handig om te casten: Chrome, menu, Opslaan, delen en casten, Casten).
+3. In het scherm: grote timerbalk onderaan met digitale timer, hartslag linksonder, uitleg (beeld, spieren, veelgemaakte fouten) rechts.
+4. Toetsen: spatie = pauze, pijl rechts = overslaan, pijl links = terug, M = geluid, F = volledig scherm.
+5. Na afloop: FIT-bestand downloaden of naar Strava uploaden (alleen voor jezelf zolang de Strava-app in Single Player Mode staat). De oefeningen met herhalingen en je hartslag gaan mee; je ziet ze in de Strava-app. Schaduwboksen heeft geen Strava-oefening en telt enkel in tijd en hartslag mee.
+
+Hartslag koppelen werkt in Chrome of Edge op computer of Android (Web Bluetooth), bijvoorbeeld met een Apple Watch via een relay-app zoals HeartCast.
+
+## Talen
+
+NL, EN, FR en DE. Alle teksten staan in `public/index.html` (objecten `TEXT`, `UI`, `WT`, `HT`, `ST`, `PANEL`, `INFO`).
+
+## Nog te doen
+
+- Filter op beschikbaar materiaal (elastiek, halters, kettlebell) zodra er meer oefeningen zijn.
+- Eigen stem van Claire in plaats van de spraaksynthese van de browser.
