@@ -264,7 +264,9 @@ function torso(turn=0,core=0){
  const bra=`<path d="${bodyD}" fill="url(#gBra)" stroke="#0f1013" stroke-width="1.2" stroke-linejoin="round"/>`+pat+`<path d="${underband}" fill="#24272c" stroke="#0f1013" stroke-width="1"/>`+runes+strap(-1)+strap(1)+`<path d="${bodyD}" fill="url(#gShade)" opacity=".7"/>`;
  return neck+skin+clav+abs+coreOv+waist+bra}
 // ---------- hoofd (3/4 weergave met draaihoek; oorsprong = midden gezicht) ----------
+function wzOn(){try{return CFG.mode!=="z2"&&!!(LV[CFG.lvl]||{}).insane}catch(e){return false}}
 function head(turn=0){
+ const WZ=wzOn();
  const th=Math.asin(Math.max(-1,Math.min(1,turn))),sn=Math.sin(th),cs=Math.cos(th),RH=33,D=Math.PI/180;
  const xp=(phi,r=RH)=>r*Math.sin(phi*D+th),wd=(phi)=>Math.max(.12,Math.cos(phi*D+th));
  const vis=(phi)=>Math.abs(phi*D+th)<1.45;
@@ -273,10 +275,11 @@ function head(turn=0){
  let ears="";for(const sg of[-1,1]){if(sg*th>.06)continue;const ex=RH*1.06*Math.sin(sg*Math.PI/2+th),w=Math.max(.55,Math.cos(sg*Math.PI/2+th)+.25);ears+=`<ellipse cx="${ex.toFixed(1)}" cy="4" rx="${(5.5*w).toFixed(1)}" ry="9" fill="#d9a07b" ${sk()}/>`}
  const face=`<path d="M-33 -6 C-34 12 -30 26 -20 36 C-12 43 -4 46 0 46 C4 46 12 43 20 36 C30 26 34 12 33 -6 C32 -26 18 -38 0 -38 C-18 -38 -32 -26 -33 -6 Z" fill="url(#gFace)" ${sk()}/>`;
  const E0=Math.asin(16/RH)/D;
- const eye=(sg)=>{const phi=sg*E0,x=xp(phi),w=wd(phi);if(!vis(phi))return"";return`<g transform="translate(${x.toFixed(1)} -3) scale(${w.toFixed(2)} 1)"><ellipse cx="0" cy="0" rx="6.4" ry="3.8" fill="#f6f7f9"/><circle cx="${(sn*1.2).toFixed(1)}" cy="0" r="3.1" fill="#4f7694"/><circle cx="${(sn*1.2).toFixed(1)}" cy="0" r="1.5" fill="#16110e"/><path d="M-7 -.6 C-4 -5.2 4 -5.2 7.5 -.4" stroke="#241711" stroke-width="2" fill="none" stroke-linecap="round"/></g>`};
- const brow=(sg)=>{const phi=sg*Math.asin(17.5/RH)/D,x=xp(phi),w=wd(phi);return`<path transform="translate(${x.toFixed(1)} -14) scale(${w.toFixed(2)} 1)" d="M-9.5 1 C-5 -3 4 -3 9.5 0" stroke="#3a2418" stroke-width="2.4" fill="none" stroke-linecap="round"/>`};
+ const eye=(sg)=>{const phi=sg*E0,x=xp(phi),w=wd(phi);if(!vis(phi))return"";return`<g transform="translate(${x.toFixed(1)} -3) scale(${w.toFixed(2)} 1)"><ellipse cx="0" cy="0" rx="6.4" ry="${WZ?2.9:3.8}" fill="#f6f7f9"/><circle cx="${(sn*1.2).toFixed(1)}" cy="0" r="3.1" fill="#4f7694"/><circle cx="${(sn*1.2).toFixed(1)}" cy="0" r="1.5" fill="#16110e"/><path d="M-7 -.6 C-4 -5.2 4 -5.2 7.5 -.4" stroke="#241711" stroke-width="2" fill="none" stroke-linecap="round"/></g>`};
+ const brow=(sg)=>{const phi=sg*Math.asin(17.5/RH)/D,x=xp(phi),w=wd(phi);if(WZ){const a=sg<0?-4:3.5,b=sg<0?3.5:-4;return`<path transform="translate(${x.toFixed(1)} -10.5) scale(${w.toFixed(2)} 1)" d="M-9.5 ${a} C-4 ${(a+b)/2-1.2} 4 ${(a+b)/2-1.2} 9.5 ${b}" stroke="#2a1810" stroke-width="3.2" fill="none" stroke-linecap="round"/>`}
+ return`<path transform="translate(${x.toFixed(1)} -14) scale(${w.toFixed(2)} 1)" d="M-9.5 1 C-5 -3 4 -3 9.5 0" stroke="#3a2418" stroke-width="2.4" fill="none" stroke-linecap="round"/>`};
  const nx=RH*.95*sn,nose=`<g transform="translate(${(nx+4*sn).toFixed(1)} 0) scale(${(.85+.15*cs).toFixed(2)} 1)"><path d="M0 -2 C0 6 -2.6 10 -4 13 C-1 15 3.2 15 5.4 13" fill="none" stroke="#b9785a" stroke-width="1.4" stroke-linecap="round" opacity=".8"/></g>`;
- const mouth=`<path transform="translate(${(RH*.9*sn).toFixed(1)} 0) scale(${(.55+.45*cs).toFixed(2)} 1)" d="M-10 26 C-5 30 5 30 10 26" stroke="#a3524c" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+ const mouth=`<path transform="translate(${(RH*.9*sn).toFixed(1)} 0) scale(${(.55+.45*cs).toFixed(2)} 1)" d="${WZ?"M-9 28.5 C-4 27.2 4 27.2 9 28.5":"M-10 26 C-5 30 5 30 10 26"}" stroke="#a3524c" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
  // haarlijn: past mee met de draaihoek; vlechten (cornrows) lopen van de haarlijn over de schedel naar achter
  const HL=[];for(let ph=-80;ph<=80;ph+=20){HL.push([Math.max(-37,Math.min(37,xp(ph,RH*1.04))),-9-23*Math.pow(Math.cos(ph*D),1.6)])}
  HL[0][0]=Math.max(HL[0][0],-37);
@@ -284,8 +287,14 @@ function head(turn=0){
  const cap=`<path d="M-37 -6 C-40 -40 -20 -56 0 -56 C20 -56 40 -40 37 -6 L${HL[HL.length-1][0].toFixed(1)} ${HL[HL.length-1][1].toFixed(1)} ${hl.replace(/^M[^C]*/,"")} Z" fill="url(#gHair)" ${sk()}/>`;
  let cb="";for(const ph of[-60,-40,-20,0,20,40,60]){if(!vis(ph))continue;const x=xp(ph,RH*1.04),y=-9-23*Math.pow(Math.cos(ph*D),1.6)+1.5,ex=Math.max(-26,Math.min(26,x*.5-sn*6));
   const d=`M${x.toFixed(1)} ${y.toFixed(1)} Q${(x*.95).toFixed(1)} ${(y-17).toFixed(1)} ${ex.toFixed(1)} -53`;cb+=`<path d="${d}" stroke="#24150f" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".9"/><path d="${d}" stroke="#7b4f33" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-dasharray="2.4 1.6"/>`}
- let beads="";
- return `<g>`+hairBack+ears+face+cap+cb+beads+nose+eye(-1)+eye(1)+brow(-1)+brow(1)+mouth+`</g>`}
+ let beads="",helm="";
+ if(WZ){const hs=(-sn*3).toFixed(1);let horns="";
+  for(const sg of[-1,1]){const bx=xp(sg*78,RH*1.12),f=Math.max(.45,wd(sg*78)+.35),tx=bx+sg*44*f,F=v=>v.toFixed(1);
+   horns+=`<path d="M${F(bx)} -46 C${F(bx+sg*34*f)} -50 ${F(tx+sg*6*f)} -64 ${F(tx)} -90 C${F(tx-sg*4*f)} -70 ${F(bx+sg*18*f)} -34 ${F(bx)} -20 Z" fill="#efe3c6" ${sk()}/><path d="M${F(bx+sg*8*f)} -40 C${F(bx+sg*22*f)} -44 ${F(tx+sg*3*f)} -62 ${F(tx)} -82" stroke="#c9b48a" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M${F(bx+sg*6*f)} -44 L${F(bx+sg*9*f)} -22 M${F(bx+sg*13*f)} -46 L${F(bx+sg*15*f)} -27" stroke="#b89f70" stroke-width="1.4" stroke-linecap="round"/>`}
+  let rv="";for(let ph=-60;ph<=60;ph+=30){if(!vis(ph))continue;rv+=`<circle cx="${xp(ph,38).toFixed(1)}" cy="${(-15.5+Math.abs(Math.sin(ph*D))*-2).toFixed(1)}" r="1.7" fill="#e2c37a" stroke="#4a3220" stroke-width=".8"/>`}
+  const rx=(RH*.92*sn).toFixed(1);
+  helm=horns+`<g transform="translate(${hs} 0)"><path d="M-40 -17 C-42 -48 -22 -67 0 -67 C22 -67 42 -48 40 -17 Z" fill="#8b9097" ${sk()}/><path d="M-30 -28 C-30 -50 -16 -61 -2 -62 C-14 -55 -22 -44 -24 -28 Z" fill="#c3c8ce" opacity=".75"/></g><path d="M${rx} -66 C${(+rx*1.05).toFixed(1)} -52 ${(+rx*1.05).toFixed(1)} -34 ${rx} -21" stroke="#5e636a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-41 -25 C-20 -19 20 -19 41 -25 L41 -16 C20 -10 -20 -10 -41 -16 Z" fill="#6b4a2e" ${sk()}/>`+rv}
+ return `<g>`+hairBack+ears+face+cap+cb+beads+helm+nose+eye(-1)+eye(1)+brow(-1)+brow(1)+mouth+`</g>`}
 
 const O="#2e1f1a",R=Math.PI/180,FLOOR=690,T=142,S=136,ANK=22,HIP=24,SHW=56,U=104,FAL=94,HND=24;
 const OW=1.4,sk=(e="")=>`stroke="${O}" stroke-width="${OW}" stroke-linejoin="round" ${e}`;
