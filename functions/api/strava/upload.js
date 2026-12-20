@@ -9,8 +9,11 @@ export async function onRequestPost({ request }) {
   if (!file || typeof file === "string") return json({ error: "bestand ontbreekt" }, 400);
   if (file.size > 5 * 1024 * 1024) return json({ error: "bestand te groot" }, 413);
   const out = new FormData();
-  out.set("file", file, "workout.fit");
-  out.set("data_type", "fit");
+  const type = fd.get("data_type") === "json" ? "json" : "fit";
+  out.set("file", file, "workout." + type);
+  out.set("data_type", type);
+  const sport = fd.get("sport_type");
+  if (type === "json" && ["Workout", "WeightTraining", "HighIntensityIntervalTraining", "Crossfit"].includes(sport)) out.set("sport_type", sport);
   for (const k of ["name", "description", "external_id"]) {
     const v = fd.get(k);
     if (typeof v === "string") out.set(k, v.slice(0, 500));

@@ -499,11 +499,11 @@ function wEnter(){const s=W.segs[W.i],x=TEXT[lang];W.el=0;W.lastSec=99;W.half=fa
  else if(s.type==="rest"){beep(440,.3);say(WT[lang].rest+". "+WT[lang].next+": "+x.ex[ex])}
  else say(WT[lang].ready+". "+WT[lang].first+": "+x.ex[ex]);
  setLang(lang);wUi()}
-function wLeave(){const s=W.segs[W.i];if(s.type==="work"&&W.el>5)W.laps.push({startMs:W.startMs+(W.total-W.el)*1000,dur:W.el})}
+function wLeave(){const s=W.segs[W.i];if(s.type==="work"&&W.el>5)W.laps.push({ex:s.ex,per:PER[s.ex],startMs:W.startMs+(W.total-W.el)*1000,dur:W.el})}
 function wNext(skip){wLeave();if(W.i>=W.segs.length-1){wFinish();return}W.i++;wEnter()}
 function wPrev(){if(W.i>0){W.i--;if(W.segs[W.i].type!=="work"&&W.i>0)W.i--;}W.el=0;wEnter()}
 function wStep(dt){const s=W.segs[W.i];W.el+=dt;W.total+=dt;W.recAcc+=dt;
- while(W.recAcc>=1){W.recAcc-=1;W.records.push({ms:W.startMs+Math.round((W.total-W.recAcc)*1000),hr:(typeof HR!=="undefined"&&HR.cur)?HR.cur:null})}
+ while(W.recAcc>=1){W.recAcc-=1;W.records.push({act:s.type==="work",ms:W.startMs+Math.round((W.total-W.recAcc)*1000),hr:(typeof HR!=="undefined"&&HR.cur)?HR.cur:null})}
  const left=Math.ceil(s.dur-W.el);
  if(left<=3&&left>=1&&left<W.lastSec){W.lastSec=left;beep(660,.18)}
  if(s.type==="work"){if(!W.half&&W.el>=s.dur/2){W.half=true;say(WT[lang].half)}if(!W.ten&&s.dur-W.el<=10){W.ten=true;say(WT[lang].last)}}
@@ -569,10 +569,17 @@ async function sToken(code){try{const r=await fetch("/api/strava/token",{method:
 async function sFresh(){const t=SV.tok;if(!t)return null;if(t.e>Date.now()/1000+60)return t.a;
  const r=await fetch("/api/strava/refresh",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({refresh_token:t.r})});const j=await r.json();
  if(!j.access_token){sSave(null);return null}sSave({a:j.access_token,r:j.refresh_token,e:j.expires_at,name:t.name});return j.access_token}
+const SMAP={squat:"AIR_SQUAT",jack:"JUMPING_JACKS",knee:"HIGH_KNEES",stepjack:"JUMPING_JACKS",revlunge:"REVERSE_LUNGE",sidelunge:"SIDE_LUNGE",kickback:"DONKEY_KICKS",crunch:"ELBOW_TO_KNEE",calf:"STANDING_CALF_RAISE",boxing:null};
+const ALT=new Set(["stepjack","revlunge","sidelunge","kickback","crunch","boxing"]);
+function stravaJson(){const iso=ms=>new Date(Math.round(ms/1000)*1000).toISOString().replace(".000Z","Z");
+ const sets=[];for(const l of W.laps){const t=SMAP[l.ex];if(!t)continue;const reps=Math.max(1,Math.round(l.dur/l.per*(ALT.has(l.ex)?2:1)));sets.push({exercise_type:t,repetitions:reps,duration:Math.round(l.dur),start_time:iso(l.startMs)})}
+ const timer=Math.max(1,Math.round(W.total)),o={version:"1.0",start_time:iso(W.startMs),utc_offset:-new Date(W.startMs).getTimezoneOffset()*60,elapsed_time:timer,sets};
+ const R=W.records;if(R.length&&R.some(r=>r.hr!=null)){let last=R.find(r=>r.hr!=null).hr;o.streams={time:R.map(r=>Math.round((r.ms-W.startMs)/1000)),active:R.map(r=>!!r.act),heartrate:R.map(r=>{if(r.hr!=null)last=r.hr;return last})}}
+ return o}
 async function sUpload(){const x=ST[lang];if(!W.fit)return;if(!SV.tok){SV.msg=x.needc;sUi();return}
  SV.msg=x.busy;SV.link=null;$("supl").disabled=true;sUi();
  try{const tk=await sFresh();if(!tk){SV.msg=x.needc;return}
-  const fd=new FormData();fd.append("file",new Blob([W.fit],{type:"application/octet-stream"}),"workout.fit");fd.append("data_type","fit");fd.append("name","LAB160 Viking Workout");fd.append("description","Gedaan met LAB160 Viking Workout · "+W.laps.length+" oefeningen");fd.append("external_id","lab160-"+W.startMs);
+  const fd=new FormData();fd.append("file",new Blob([JSON.stringify(stravaJson())],{type:"application/json"}),"workout.json");fd.append("data_type","json");fd.append("sport_type","Workout");fd.append("name","LAB160 Viking Workout");fd.append("description","Gedaan met LAB160 Viking Workout · "+W.laps.length+" oefeningen");fd.append("external_id","lab160-"+W.startMs);
   let r=await fetch("/api/strava/upload",{method:"POST",headers:{Authorization:"Bearer "+tk},body:fd}),j=await r.json();
   if(j.error&&/duplicate/i.test(j.error)){SV.msg=x.dup;return}
   if(!j.id_str&&!j.id){const er=(j.errors&&j.errors[0])?" ("+j.errors[0].field+": "+j.errors[0].code+")":"";SV.msg=x.err+(j.message||j.error?": "+(j.message||j.error):"")+er+(/Authorization/i.test(j.message||"")?" · "+x.noperm:"");return}
