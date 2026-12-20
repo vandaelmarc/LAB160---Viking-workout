@@ -1,0 +1,359 @@
+{
+ "_info": "Teksten voor Claire (stem: Ruth, ElevenLabs). Tags tussen [ ] sturen eleven_v3 aan (lachen, fluiten) en worden niet uitgesproken. Namen van oefeningen komen uit public/index.html. Pas hier aan en draai daarna voice/make.mjs: alleen gewijzigde zinnen worden opnieuw gemaakt.",
+ "nl": {
+  "go": [
+   "En gaan!",
+   "Daar gaan we.",
+   "Hop, aan de slag.",
+   "Komaan, we doen dit samen."
+  ],
+  "next": [
+   "Rust. Straks:",
+   "Even op adem komen. Hierna:",
+   "Pauze. Wat komt er nu? Dit:",
+   "Goed zo, even rust. Volgende:"
+  ],
+  "first": [
+   "Maak je klaar. We beginnen met:",
+   "Schouders los, voeten stevig. Eerste oefening:",
+   "Welkom, krijger. We starten met:"
+  ],
+  "half": [
+   "Halverwege.",
+   "De helft zit erop.",
+   "Halverwege al. Mooi tempo."
+  ],
+  "last": [
+   "Nog tien seconden.",
+   "Nog tien seconden, alles geven!",
+   "Bijna, nog tien seconden."
+  ],
+  "slower": [
+   "Iets rustiger aan.",
+   "Rustig, krijger, iets trager.",
+   "Neem even gas terug."
+  ],
+  "faster": [
+   "Iets sneller.",
+   "Een tandje bij, je kan het.",
+   "Kom, iets meer tempo."
+  ],
+  "done": [
+   "Goed gedaan!",
+   "[happily] Klaar! Je hebt het gedaan, krijger. Skål!",
+   "[laughs] Dat was het. Ik ben trots op je. Ga maar iets lekkers drinken."
+  ],
+  "jokes": [
+   "[playfully] Als ik zweetklieren had, zou ik nu doorweekt zijn.",
+   "Dit zou ik de hele dag kunnen doen. Letterlijk. Tot de batterij van je tablet plat is.",
+   "[laughs] Ik ben getekend, dus spierpijn krijg ik nooit. Jij morgen wel. Sorry.",
+   "Mijn voorouders roeiden helemaal naar Engeland. Jij moet alleen dit blokje nog afmaken.",
+   "Ademen niet vergeten. Ik vergeet het nooit, ik heb geen longen.",
+   "[whispers] Odin kijkt mee. Geen druk hoor.",
+   "Na de training plunderden Vikingen een dorp. Jij mag straks de koelkast plunderen. Een beetje.",
+   "Glimlachen telt ook als training. Voor je gezichtsspieren.",
+   "Als de buren nu binnenkijken: gewoon doorgaan. Zij zitten in de zetel, jij niet.",
+   "[sighs] Ik zou mee zweten, maar mijn tekenaar heeft dat nog niet ingebouwd.",
+   "Wie zweet, heeft het niet koud. Dat zei mijn grootmoeder. Ze woonde in een fjord.",
+   "Langzaam is ook goed. Ook een drakenboot komt ooit aan.",
+   "Weet je waarom Vikingen nooit opgaven? Ik ook niet, maar het klinkt goed. Doorgaan!",
+   "[laughs] Mijn vlechten doen niet mee aan deze oefening. Die rusten."
+  ],
+  "fun": [
+   "[shouting] Hú! [shouting] Hú! [shouting] Hú!",
+   "[whistles a cheerful tune] Ja, zo gaat dat!",
+   "[hums a short Viking melody] Mmm, mmm, mmm.",
+   "[shouting] Skål! [laughs] Op jou, krijger.",
+   "[whistles] Hé, kijk eens wie er goed bezig is!"
+  ],
+  "tips": {
+   "squat": "Let op je knieën: duw ze lichtjes naar buiten, ze mogen niet naar binnen zakken.",
+   "jack": "Land zacht, met lichtjes gebogen knieën. Niet stijf neerploffen.",
+   "knee": "Knieën hoger, tot aan je heup als het lukt. En niet achterover leunen.",
+   "stepjack": "Zet een flinke stap opzij en breng je armen helemaal omhoog.",
+   "revlunge": "Zet een grote stap naar achter, zodat je voorste knie boven je enkel blijft.",
+   "sidelunge": "Houd je tenen naar voren en laat je gebogen knie niet naar binnen zakken.",
+   "kickback": "Geen schwung, en geen holle rug. Het werk komt uit je bil.",
+   "crunch": "Breng ook je romp naar je knie, niet alleen je been. Buik aanspannen.",
+   "calf": "Rustig omhoog, helemaal op je tenen, en rustig weer naar beneden.",
+   "boxing": "Strek je elleboog niet helemaal door, en houd je handen na elke stoot terug bij je gezicht.",
+   "dbcurl": "Houd je ellebogen tegen je zij en zwaai niet met je rug.",
+   "dbpress": "Span je buik aan, zodat je onderrug niet hol trekt.",
+   "dbrow": "Houd je rug recht en trek je ellebogen dicht langs je lichaam.",
+   "dblat": "Hef niet hoger dan je schouders, en houd je schouders weg van je oren.",
+   "dbrdl": "Duw je heupen naar achter, met een rechte rug. Houd de halters dicht bij je benen.",
+   "kbswing": "Het werk komt uit je heupen, niet uit je armen. Rug recht.",
+   "kbgoblet": "Borst omhoog, knieën naar buiten, hielen op de grond.",
+   "bandpull": "Houd je armen gestrekt en je schouders laag.",
+   "bandrow": "Blijf rechtop zitten of staan, en laat het elastiek niet terugschieten.",
+   "bandcurl": "Ellebogen blijven op hun plaats. Houd spanning op het elastiek."
+  }
+ },
+ "en": {
+  "go": [
+   "And go!",
+   "Here we go.",
+   "Let's do this.",
+   "Come on, we're doing this together."
+  ],
+  "next": [
+   "Rest. Up next:",
+   "Catch your breath. Next up:",
+   "Break time. And what's coming? This:",
+   "Nice work, short rest. Next:"
+  ],
+  "first": [
+   "Get ready. We start with:",
+   "Shoulders loose, feet planted. First exercise:",
+   "Welcome, warrior. We begin with:"
+  ],
+  "half": [
+   "Halfway.",
+   "Half of it is done.",
+   "Halfway already. Lovely pace."
+  ],
+  "last": [
+   "Ten seconds left.",
+   "Ten seconds, give it everything!",
+   "Almost there, ten seconds."
+  ],
+  "slower": [
+   "Ease off a little.",
+   "Easy, warrior, a bit slower.",
+   "Take your foot off the gas a little."
+  ],
+  "faster": [
+   "A bit faster.",
+   "One notch up, you've got this.",
+   "Come on, a little more pace."
+  ],
+  "done": [
+   "Well done!",
+   "[happily] Done! You did it, warrior. Skål!",
+   "[laughs] That's it. I'm proud of you. Go get yourself a nice drink."
+  ],
+  "jokes": [
+   "[playfully] If I had sweat glands, I'd be soaking wet right now.",
+   "I could do this all day. Literally. Until your tablet's battery dies.",
+   "[laughs] I'm a drawing, so I never get sore muscles. You will tomorrow. Sorry.",
+   "My ancestors rowed all the way to England. You only have to finish this one.",
+   "Don't forget to breathe. I never forget. I don't have lungs.",
+   "[whispers] Odin is watching. No pressure.",
+   "After training, Vikings raided a village. You may raid the fridge later. A little.",
+   "Smiling counts as training too. For your face muscles.",
+   "If the neighbours look in right now: just keep going. They're on the sofa, you're not.",
+   "[sighs] I'd sweat along with you, but my artist hasn't built that in yet.",
+   "If you sweat, you're not cold. My grandmother said that. She lived in a fjord.",
+   "Slow is fine too. Even a dragon ship gets there eventually.",
+   "Do you know why Vikings never gave up? Me neither, but it sounds good. Keep going!",
+   "[laughs] My braids are skipping this one. They're resting."
+  ],
+  "fun": [
+   "[shouting] Hoo! [shouting] Hoo! [shouting] Hoo!",
+   "[whistles a cheerful tune] Yes, that's the way!",
+   "[hums a short Viking melody] Mmm, mmm, mmm.",
+   "[shouting] Skål! [laughs] To you, warrior.",
+   "[whistles] Hey, look who's doing great!"
+  ],
+  "tips": {
+   "squat": "Watch your knees: push them slightly outwards, don't let them cave in.",
+   "jack": "Land softly, with slightly bent knees. No stiff landings.",
+   "knee": "Knees higher, up to hip height if you can. And don't lean back.",
+   "stepjack": "Take a proper step to the side and bring your arms all the way up.",
+   "revlunge": "Take a big step back, so your front knee stays above your ankle.",
+   "sidelunge": "Keep your toes pointing forward and don't let your bent knee cave in.",
+   "kickback": "No swinging, and no arched back. The work comes from your glutes.",
+   "crunch": "Bring your upper body to your knee too, not just your leg. Tight belly.",
+   "calf": "Slowly up, all the way onto your toes, and slowly back down.",
+   "boxing": "Don't lock your elbow, and bring your hands back to your face after every punch.",
+   "dbcurl": "Keep your elbows against your sides and don't swing with your back.",
+   "dbpress": "Brace your belly, so your lower back doesn't arch.",
+   "dbrow": "Keep your back straight and pull your elbows close to your body.",
+   "dblat": "Don't lift above shoulder height, and keep your shoulders away from your ears.",
+   "dbrdl": "Push your hips back, with a straight back. Keep the dumbbells close to your legs.",
+   "kbswing": "The work comes from your hips, not your arms. Back straight.",
+   "kbgoblet": "Chest up, knees out, heels on the floor.",
+   "bandpull": "Keep your arms straight and your shoulders low.",
+   "bandrow": "Stay upright, and don't let the band snap back.",
+   "bandcurl": "Elbows stay where they are. Keep tension on the band."
+  }
+ },
+ "fr": {
+  "go": [
+   "Et c'est parti !",
+   "On y va.",
+   "Allez, au boulot.",
+   "Allez, on le fait ensemble."
+  ],
+  "next": [
+   "Repos. Ensuite :",
+   "Reprends ton souffle. Après :",
+   "Pause. Et la suite ? Voilà :",
+   "Bien joué, petite pause. Suivant :"
+  ],
+  "first": [
+   "Prépare-toi. On commence par :",
+   "Épaules relâchées, pieds bien ancrés. Premier exercice :",
+   "Bienvenue, Viking. On commence par :"
+  ],
+  "half": [
+   "À mi-chemin.",
+   "La moitié est faite.",
+   "Déjà à mi-chemin. Joli rythme."
+  ],
+  "last": [
+   "Dix secondes.",
+   "Dix secondes, donne tout !",
+   "Presque, encore dix secondes."
+  ],
+  "slower": [
+   "Un peu plus doucement.",
+   "Doucement, un peu plus lentement.",
+   "Lève un peu le pied."
+  ],
+  "faster": [
+   "Un peu plus vite.",
+   "Un cran au-dessus, tu peux le faire.",
+   "Allez, un peu plus de rythme."
+  ],
+  "done": [
+   "Bravo !",
+   "[happily] Terminé ! Tu l'as fait. Skål !",
+   "[laughs] C'est fini. Je suis fière de toi. Va te chercher une bonne boisson."
+  ],
+  "jokes": [
+   "[playfully] Si j'avais des glandes sudoripares, je serais trempée.",
+   "Je pourrais faire ça toute la journée. Littéralement. Jusqu'à ce que la batterie de ta tablette soit vide.",
+   "[laughs] Je suis un dessin, donc je n'ai jamais de courbatures. Toi, demain, si. Désolée.",
+   "Mes ancêtres ont ramé jusqu'en Angleterre. Toi, tu dois juste finir cette série.",
+   "N'oublie pas de respirer. Moi, je n'oublie jamais. Je n'ai pas de poumons.",
+   "[whispers] Odin te regarde. Aucune pression.",
+   "Après l'entraînement, les Vikings pillaient un village. Toi, tu pourras piller le frigo. Un peu.",
+   "Sourire, ça compte aussi comme entraînement. Pour les muscles du visage.",
+   "Si les voisins regardent par la fenêtre : continue. Eux sont dans le canapé, pas toi.",
+   "[sighs] Je transpirerais bien avec toi, mais mon dessinateur ne l'a pas encore prévu.",
+   "Qui transpire n'a pas froid. C'est ma grand-mère qui le disait. Elle vivait dans un fjord.",
+   "Lentement, c'est bien aussi. Même un drakkar finit par arriver.",
+   "Tu sais pourquoi les Vikings n'abandonnaient jamais ? Moi non plus, mais ça sonne bien. Continue !",
+   "[laughs] Mes tresses ne participent pas à cet exercice. Elles se reposent."
+  ],
+  "fun": [
+   "[shouting] Hou ! [shouting] Hou ! [shouting] Hou !",
+   "[whistles a cheerful tune] Oui, c'est comme ça !",
+   "[hums a short Viking melody] Mmm, mmm, mmm.",
+   "[shouting] Skål ! [laughs] À ta santé.",
+   "[whistles] Hé, regarde qui assure !"
+  ],
+  "tips": {
+   "squat": "Attention aux genoux : pousse-les un peu vers l'extérieur, ils ne doivent pas rentrer.",
+   "jack": "Atterris en douceur, genoux légèrement fléchis. Pas de réception raide.",
+   "knee": "Genoux plus hauts, jusqu'aux hanches si tu peux. Et ne te penche pas en arrière.",
+   "stepjack": "Fais un vrai pas sur le côté et monte les bras jusqu'en haut.",
+   "revlunge": "Fais un grand pas en arrière, pour que ton genou avant reste au-dessus de la cheville.",
+   "sidelunge": "Garde les orteils vers l'avant et ne laisse pas le genou fléchi rentrer.",
+   "kickback": "Pas d'élan, et pas de dos creux. Le travail vient des fessiers.",
+   "crunch": "Ramène aussi le buste vers le genou, pas seulement la jambe. Ventre gainé.",
+   "calf": "Monte lentement, bien sur la pointe des pieds, et redescends lentement.",
+   "boxing": "Ne verrouille pas le coude, et ramène les mains devant le visage après chaque coup.",
+   "dbcurl": "Garde les coudes collés au corps et ne balance pas le dos.",
+   "dbpress": "Gaine le ventre, pour que le bas du dos ne se creuse pas.",
+   "dbrow": "Garde le dos droit et tire les coudes près du corps.",
+   "dblat": "Ne monte pas plus haut que les épaules, et garde les épaules loin des oreilles.",
+   "dbrdl": "Pousse les hanches vers l'arrière, dos droit. Garde les haltères près des jambes.",
+   "kbswing": "Le travail vient des hanches, pas des bras. Dos droit.",
+   "kbgoblet": "Poitrine haute, genoux vers l'extérieur, talons au sol.",
+   "bandpull": "Garde les bras tendus et les épaules basses.",
+   "bandrow": "Garde le buste droit, et ne laisse pas l'élastique revenir d'un coup.",
+   "bandcurl": "Les coudes restent en place. Garde l'élastique tendu."
+  }
+ },
+ "de": {
+  "go": [
+   "Und los!",
+   "Auf geht's.",
+   "Ran an die Arbeit.",
+   "Komm, wir machen das zusammen."
+  ],
+  "next": [
+   "Pause. Als Nächstes:",
+   "Kurz durchatmen. Danach:",
+   "Pause. Und was kommt jetzt? Das hier:",
+   "Gut gemacht, kurz ausruhen. Weiter mit:"
+  ],
+  "first": [
+   "Mach dich bereit. Wir starten mit:",
+   "Schultern locker, Füße fest. Erste Übung:",
+   "Willkommen, Wikinger. Wir beginnen mit:"
+  ],
+  "half": [
+   "Halbzeit.",
+   "Die Hälfte ist geschafft.",
+   "Schon Halbzeit. Schönes Tempo."
+  ],
+  "last": [
+   "Noch zehn Sekunden.",
+   "Noch zehn Sekunden, alles geben!",
+   "Fast geschafft, noch zehn Sekunden."
+  ],
+  "slower": [
+   "Etwas ruhiger.",
+   "Ruhig, etwas langsamer.",
+   "Nimm ein bisschen Tempo raus."
+  ],
+  "faster": [
+   "Etwas schneller.",
+   "Eine Stufe mehr, du schaffst das.",
+   "Komm, ein bisschen mehr Tempo."
+  ],
+  "done": [
+   "Gut gemacht!",
+   "[happily] Fertig! Du hast es geschafft. Skål!",
+   "[laughs] Das war's. Ich bin stolz auf dich. Gönn dir was Leckeres zu trinken."
+  ],
+  "jokes": [
+   "[playfully] Wenn ich Schweißdrüsen hätte, wäre ich jetzt klatschnass.",
+   "Das könnte ich den ganzen Tag machen. Wirklich. Bis der Akku deines Tablets leer ist.",
+   "[laughs] Ich bin gezeichnet, also bekomme ich nie Muskelkater. Du morgen schon. Sorry.",
+   "Meine Vorfahren sind bis nach England gerudert. Du musst nur noch diese Runde schaffen.",
+   "Atmen nicht vergessen. Ich vergesse es nie. Ich habe keine Lunge.",
+   "[whispers] Odin schaut zu. Kein Druck.",
+   "Nach dem Training haben Wikinger ein Dorf geplündert. Du darfst nachher den Kühlschrank plündern. Ein bisschen.",
+   "Lächeln zählt auch als Training. Für die Gesichtsmuskeln.",
+   "Wenn die Nachbarn gerade reinschauen: einfach weitermachen. Die sitzen auf dem Sofa, du nicht.",
+   "[sighs] Ich würde ja mitschwitzen, aber mein Zeichner hat das noch nicht eingebaut.",
+   "Wer schwitzt, friert nicht. Das hat meine Großmutter gesagt. Sie wohnte an einem Fjord.",
+   "Langsam ist auch gut. Auch ein Drachenboot kommt irgendwann an.",
+   "Weißt du, warum Wikinger nie aufgegeben haben? Ich auch nicht, aber es klingt gut. Weiter!",
+   "[laughs] Meine Zöpfe machen bei dieser Übung nicht mit. Die ruhen sich aus."
+  ],
+  "fun": [
+   "[shouting] Huh! [shouting] Huh! [shouting] Huh!",
+   "[whistles a cheerful tune] Ja, genau so!",
+   "[hums a short Viking melody] Mmm, mmm, mmm.",
+   "[shouting] Skål! [laughs] Auf dich.",
+   "[whistles] Hey, schau mal, wer hier richtig gut ist!"
+  ],
+  "tips": {
+   "squat": "Achte auf deine Knie: drück sie leicht nach außen, sie dürfen nicht nach innen fallen.",
+   "jack": "Lande weich, mit leicht gebeugten Knien. Nicht steif aufkommen.",
+   "knee": "Knie höher, bis auf Hüfthöhe, wenn es geht. Und nicht nach hinten lehnen.",
+   "stepjack": "Mach einen richtigen Schritt zur Seite und bring die Arme ganz nach oben.",
+   "revlunge": "Mach einen großen Schritt nach hinten, damit dein vorderes Knie über dem Knöchel bleibt.",
+   "sidelunge": "Zehen nach vorne, und lass das gebeugte Knie nicht nach innen fallen.",
+   "kickback": "Kein Schwung und kein Hohlkreuz. Die Arbeit kommt aus dem Po.",
+   "crunch": "Bring auch den Oberkörper zum Knie, nicht nur das Bein. Bauch fest.",
+   "calf": "Langsam hoch, ganz auf die Zehenspitzen, und langsam wieder runter.",
+   "boxing": "Den Ellbogen nicht ganz durchstrecken, und nach jedem Schlag die Hände zurück zum Gesicht.",
+   "dbcurl": "Ellbogen am Körper lassen und nicht mit dem Rücken schwingen.",
+   "dbpress": "Spann den Bauch an, damit du kein Hohlkreuz machst.",
+   "dbrow": "Rücken gerade und die Ellbogen eng am Körper ziehen.",
+   "dblat": "Nicht über Schulterhöhe heben, und die Schultern weg von den Ohren.",
+   "dbrdl": "Hüfte nach hinten schieben, Rücken gerade. Die Hanteln nah an den Beinen führen.",
+   "kbswing": "Die Kraft kommt aus der Hüfte, nicht aus den Armen. Rücken gerade.",
+   "kbgoblet": "Brust raus, Knie nach außen, Fersen am Boden.",
+   "bandpull": "Arme gestreckt und Schultern tief.",
+   "bandrow": "Bleib aufrecht und lass das Band nicht zurückschnellen.",
+   "bandcurl": "Die Ellbogen bleiben, wo sie sind. Halt Spannung auf dem Band."
+  }
+ }
+}

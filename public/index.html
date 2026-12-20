@@ -187,7 +187,7 @@ footer#foot{margin-top:48px;color:#ffffff80;font-size:13px}footer#foot a{color:#
 </details></aside>
 </div>
 <div class="ctl">
-  <div class="exsel" id="exsel"></div><button id="play" class="ghost">Pauze</button><button id="wmute" class="ghost wonly"></button><button id="wfs" class="wonly"></button><button id="wstop" class="ghost wonly"></button>
+  <div class="exsel" id="exsel"></div><button id="play" class="ghost">Pauze</button><button id="wmute" class="ghost wonly"></button><button id="wnarr" class="ghost wonly"></button><button id="wfs" class="wonly"></button><button id="wstop" class="ghost wonly"></button>
   <label class="tempo"><span id="tempolabel"></span><input id="tempo" type="range" min="1" max="6" step="0.5" value="4"><span id="tempoval"></span></label>
 </div>
 <p class="keys wonly" id="wkeys"></p>
@@ -586,7 +586,7 @@ TEXT.de.sub="Claire in Bewegung: stark, ruhig gezeichnet, trainierte Muskeln in 
 function setLang(l){lang=l;const x=TEXT[l];$("sub").textContent=UI[l].sub;$("herot").textContent=UI[l].hero;$("exname").textContent=x.ex[ex];$("cue").textContent=x.cue[ex];$("mus").innerHTML=EX[ex].m.map(k=>`<span><i class="dot"></i>${MUS[l][k]}</span>`).join("");$("replabel").textContent=x.reps;$("tempolabel").textContent=x.tempo;$("play").textContent=playing?x.pause:x.play;$("tempoval").textContent=period+" "+x.sec;document.documentElement.lang=l;[...$("lang").children].forEach(b=>b.classList.toggle("on",b.dataset.l===l));[...$("exsel").children].forEach(b=>{b.textContent=x.ex[b.dataset.e];b.classList.toggle("on",b.dataset.e===ex)});setPanel(l);if(typeof wLabels==="function"){wLabels();setupUi();hrUi();if(typeof sUi==="function")sUi();if(W.on)wUi()}}
 for(const l of["nl","en","fr","de"]){const b=document.createElement("button");b.textContent=l.toUpperCase();b.dataset.l=l;b.onclick=()=>setLang(l);$("lang").appendChild(b)}
 for(const e of IDS){const b=document.createElement("button");b.dataset.e=e;b.onclick=()=>{if(W.on)return;ex=e;t=0;reps=0;$("rep").textContent=0;prevH=null;setLang(lang)};$("exsel").appendChild(b)}
-$("play").onclick=()=>{playing=!playing;setLang(lang)};
+$("play").onclick=()=>{playing=!playing;try{if(!playing)VA.pause();else if(VP>0)VA.play().catch(()=>{})}catch(e){}setLang(lang)};
 $("tempo").oninput=e=>{period=+e.target.value;setLang(lang)};
 function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;
  if(playing){if(W.on){wStep(dt);hrTick(dt)}const nt=t+dt/period;if(nt>=1)reps++;t=nt%1;if(!W.on)$("rep").textContent=reps}
@@ -649,10 +649,10 @@ $("hrdemo").onclick=hrDemo;
 $("maxhr").value=HR.max;$("maxhr").onchange=e=>{const m=+e.target.value;if(m>=120&&m<=230){HR.max=m;try{localStorage.setItem("lab160.maxhr",m)}catch(x){}hrUi()}};
 
 // ---------- workout-speler ----------
-const WT={nl:{slower:"Iets rustiger aan",faster:"Iets sneller",inz:"Zone 2",left:"totaal nog",start:"Start workout",stop:"Stop",min:"min",ready:"Maak je klaar",work:"Werk",rest:"Rust",next:"Straks",round:"Ronde",done:"Goed gedaan!",fit:"Download FIT-bestand",mute:"Geluid aan",muted:"Geluid uit",fs:"Volledig scherm",keys:"Spatie = pauze · → overslaan · ← terug · M = geluid · F = volledig scherm",time:"Trainingstijd",lapsl:"oefeningen",close:"Sluiten",half:"Halverwege",last:"Nog tien seconden",first:"Eerste oefening",speech:"nl-NL"},
- en:{slower:"Ease off a little",faster:"A bit faster",inz:"Zone 2",left:"left in total",start:"Start workout",stop:"Stop",min:"min",ready:"Get ready",work:"Work",rest:"Rest",next:"Up next",round:"Round",done:"Well done!",fit:"Download FIT file",mute:"Sound on",muted:"Sound off",fs:"Full screen",keys:"Space = pause · → skip · ← back · M = sound · F = full screen",time:"Workout time",lapsl:"exercises",close:"Close",half:"Halfway",last:"Ten seconds left",first:"First exercise",speech:"en-US"},
- fr:{slower:"Un peu plus doucement",faster:"Un peu plus vite",inz:"Zone 2",left:"restant",start:"Démarrer",stop:"Stop",min:"min",ready:"Prépare-toi",work:"Effort",rest:"Repos",next:"Ensuite",round:"Tour",done:"Bravo !",fit:"Télécharger le fichier FIT",mute:"Son activé",muted:"Son coupé",fs:"Plein écran",keys:"Espace = pause · → passer · ← retour · M = son · F = plein écran",time:"Durée",lapsl:"exercices",close:"Fermer",half:"À mi-chemin",last:"Dix secondes",first:"Premier exercice",speech:"fr-FR"},
- de:{slower:"Etwas ruhiger",faster:"Etwas schneller",inz:"Zone 2",left:"gesamt übrig",start:"Workout starten",stop:"Stopp",min:"Min.",ready:"Mach dich bereit",work:"Belastung",rest:"Pause",next:"Als Nächstes",round:"Runde",done:"Gut gemacht!",fit:"FIT-Datei herunterladen",mute:"Ton an",muted:"Ton aus",fs:"Vollbild",keys:"Leertaste = Pause · → überspringen · ← zurück · M = Ton · F = Vollbild",time:"Trainingszeit",lapsl:"Übungen",close:"Schließen",half:"Halbzeit",last:"Noch zehn Sekunden",first:"Erste Übung",speech:"de-DE"}};
+const WT={nl:{narr:"Verteller: aan",narroff:"Verteller: uit",slower:"Iets rustiger aan",faster:"Iets sneller",inz:"Zone 2",left:"totaal nog",start:"Start workout",stop:"Stop",min:"min",ready:"Maak je klaar",work:"Werk",rest:"Rust",next:"Straks",round:"Ronde",done:"Goed gedaan!",fit:"Download FIT-bestand",mute:"Geluid aan",muted:"Geluid uit",fs:"Volledig scherm",keys:"Spatie = pauze · → overslaan · ← terug · M = geluid · F = volledig scherm · V = verteller",time:"Trainingstijd",lapsl:"oefeningen",close:"Sluiten",half:"Halverwege",last:"Nog tien seconden",first:"Eerste oefening",speech:"nl-NL"},
+ en:{narr:"Narrator: on",narroff:"Narrator: off",slower:"Ease off a little",faster:"A bit faster",inz:"Zone 2",left:"left in total",start:"Start workout",stop:"Stop",min:"min",ready:"Get ready",work:"Work",rest:"Rest",next:"Up next",round:"Round",done:"Well done!",fit:"Download FIT file",mute:"Sound on",muted:"Sound off",fs:"Full screen",keys:"Space = pause · → skip · ← back · M = sound · F = full screen · V = narrator",time:"Workout time",lapsl:"exercises",close:"Close",half:"Halfway",last:"Ten seconds left",first:"First exercise",speech:"en-US"},
+ fr:{narr:"Narratrice : oui",narroff:"Narratrice : non",slower:"Un peu plus doucement",faster:"Un peu plus vite",inz:"Zone 2",left:"restant",start:"Démarrer",stop:"Stop",min:"min",ready:"Prépare-toi",work:"Effort",rest:"Repos",next:"Ensuite",round:"Tour",done:"Bravo !",fit:"Télécharger le fichier FIT",mute:"Son activé",muted:"Son coupé",fs:"Plein écran",keys:"Espace = pause · → passer · ← retour · M = son · F = plein écran · V = narratrice",time:"Durée",lapsl:"exercices",close:"Fermer",half:"À mi-chemin",last:"Dix secondes",first:"Premier exercice",speech:"fr-FR"},
+ de:{narr:"Erzählerin: an",narroff:"Erzählerin: aus",slower:"Etwas ruhiger",faster:"Etwas schneller",inz:"Zone 2",left:"gesamt übrig",start:"Workout starten",stop:"Stopp",min:"Min.",ready:"Mach dich bereit",work:"Belastung",rest:"Pause",next:"Als Nächstes",round:"Runde",done:"Gut gemacht!",fit:"FIT-Datei herunterladen",mute:"Ton an",muted:"Ton aus",fs:"Vollbild",keys:"Leertaste = Pause · → überspringen · ← zurück · M = Ton · F = Vollbild · V = Erzählerin",time:"Trainingszeit",lapsl:"Übungen",close:"Schließen",half:"Halbzeit",last:"Noch zehn Sekunden",first:"Erste Übung",speech:"de-DE"}};
 const PER={squat:4,jack:2,knee:1.5,stepjack:3,revlunge:5,sidelunge:5,kickback:5,crunch:3,calf:3,boxing:2};
 Object.assign(PER,{dbcurl:4,dbpress:4,dbrow:4,dblat:4,dbrdl:5,kbswing:3,kbgoblet:4,bandpull:3,bandrow:3.5,bandcurl:4});
 const WORK=40,REST=20,READY=10;
@@ -705,16 +705,53 @@ const W={on:false,segs:[],i:0,el:0,total:0,startMs:0,laps:[],records:[],recAcc:0
 let AC=null;
 function beep(f,d,v=.25){if(W.mute)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type="sine";g.gain.value=v;o.connect(g);g.connect(AC.destination);const n=AC.currentTime;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.start(n);o.stop(n+d)}catch(e){}}
 function say(txt){if(W.mute||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang=WT[lang].speech;u.rate=1;speechSynthesis.speak(u)}catch(e){}}
+// Stem van Claire (Ruth, ElevenLabs): vooraf gemaakte clips uit audio/, gemaakt met voice/make.mjs.
+// Zonder manifest valt de app terug op de stem van de browser.
+let VM=null;fetch("audio/manifest.json").then(r=>r.ok?r.json():null).then(j=>{VM=j}).catch(()=>{});
+const VA=new Audio();VA.preload="auto";let VQ=[],VP=0;
+function vM(){return VM&&VM.langs&&VM.langs[lang]}
+function vUrl(f){return "audio/"+lang+"/"+f}
+function vShuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function vPlay(files,prio){files=files.filter(Boolean);if(W.mute||!files.length)return false;
+ if(VP>0&&!VA.paused&&!VA.ended&&prio<VP)return false;
+ try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}
+ VQ=files.slice(1);VP=prio;VA.src=vUrl(files[0]);VA.play().catch(()=>{});return true}
+VA.onended=()=>{if(VQ.length){VA.src=vUrl(VQ.shift());VA.play().catch(()=>{})}else VP=0};
+VA.onerror=()=>{VQ=[];VP=0};
+function vStop(){VQ=[];VP=0;try{VA.pause()}catch(e){}}
+function vPick(g){const m=vM(),a=m&&m[g];if(!a||!a.length)return null;W.vlast=W.vlast||{};
+ let i=Math.floor(Math.random()*a.length);if(a.length>1&&i===W.vlast[g])i=(i+1)%a.length;W.vlast[g]=i;return a[i]}
+// aankondigingen (voorrang 2): elke run anders verwoord
+function vSay(kind,txt,exk){const m=vM();if(!m){say(txt);return}
+ if(kind==="work")vPlay([m.name[exk],Math.random()<.5?vPick("go"):null],2);
+ else if(kind==="next"||kind==="first")vPlay([vPick(kind),m.name[exk]],2);
+ else vPlay([vPick(kind)],2)}
+// verteller (voorrang 1): grapjes, fluiten, chants en fouttips, enkel als de verteller aan staat
+function vRun(){W.tipDone={};W.jk=[];W.vlast={}}
+function vPlan(s){W.nat=null;W.nk=null;if(!W.narr||!vM()||s.type!=="work")return;
+ const m=vM(),r=Math.random(),d=s.dur;
+ if(m.tips[s.ex]&&!W.tipDone[s.ex]&&r<.45){W.nk="tip";W.nat=5+Math.random()*3;return}
+ if(r>=.8)return;
+ W.nk=Math.random()<.25?"fun":"joke";
+ const a=8,b=d/2-6,c=d/2+4,e=d-16,early=b>a,late=e>c;
+ W.nat=early&&(!late||Math.random()<.5)?a+Math.random()*(b-a):late?c+Math.random()*(e-c):null}
+function vNarr(s){if(W.nat==null||W.el<W.nat)return;const k=W.nk,m=vM();W.nat=null;if(!m||!W.narr)return;let f=null;
+ if(k==="tip"){f=m.tips[s.ex];W.tipDone[s.ex]=1}
+ else if(k==="joke"){if(!W.jk||!W.jk.length)W.jk=vShuffle(m.jokes);f=W.jk.pop()}
+ else f=vPick("fun");
+ vPlay([f],1)}
+function vNarrToggle(){W.narr=!W.narr;try{localStorage.setItem("lab160narr",W.narr?"1":"0")}catch(e){}if(!W.narr&&VP===1)vStop();wLabels()}
 function buildSegs(){const P=plan(),n=P.pool.length,s=[{type:"ready",dur:READY,ex:P.pool[0],round:1,idx:0,per:PER[P.pool[0]]*P.sp}];
  for(let r=1;r<=P.rounds;r++)for(let k=0;k<n;k++){const e=P.pool[k];s.push({type:"work",dur:P.w,ex:e,round:r,idx:k,per:PER[e]*P.sp});
   const last=r===P.rounds&&k===n-1;if(!last){const nx=P.pool[(k+1)%n];s.push({type:"rest",dur:P.r,ex:nx,round:k===n-1?r+1:r,idx:(k+1)%n,per:PER[nx]*P.sp})}}
  return s}
-function wStart(){W.cfgMode=CFG.mode;W.zhi=0;W.zlo=0;W.zcd=0;W.segs=buildSegs();W.i=0;W.el=0;W.total=0;W.laps=[];W.records=[];W.recAcc=0;W.startMs=Date.now();W.fit=null;HR.zt=[0,0,0,0,0];HR.sum=0;HR.n=0;HR.peak=0;W.on=true;playing=true;document.querySelector(".info details").open=true;try{document.activeElement.blur()}catch(e){}window.scrollTo(0,0);$("wend").hidden=true;document.body.classList.add("wk");wEnter();setLang(lang);
+function wStart(){vRun();W.cfgMode=CFG.mode;W.zhi=0;W.zlo=0;W.zcd=0;W.segs=buildSegs();W.i=0;W.el=0;W.total=0;W.laps=[];W.records=[];W.recAcc=0;W.startMs=Date.now();W.fit=null;HR.zt=[0,0,0,0,0];HR.sum=0;HR.n=0;HR.peak=0;W.on=true;playing=true;document.querySelector(".info details").open=true;try{document.activeElement.blur()}catch(e){}window.scrollTo(0,0);$("wend").hidden=true;document.body.classList.add("wk");wEnter();setLang(lang);
  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}
 function wEnter(){const s=W.segs[W.i],x=TEXT[lang];W.el=0;W.lastSec=99;W.half=false;W.ten=false;ex=s.ex;t=0;prevH=null;period=Math.round(s.per*10)/10;$("tempo").value=period;
- if(s.type==="work"){beep(880,.6,.35);say(x.ex[ex]);s.startMs=Date.now()}
- else if(s.type==="rest"){beep(440,.3);say(WT[lang].rest+". "+WT[lang].next+": "+x.ex[ex])}
- else say(WT[lang].ready+". "+WT[lang].first+": "+x.ex[ex]);
+ if(s.type==="work"){beep(880,.6,.35);vSay("work",x.ex[ex],ex);s.startMs=Date.now()}
+ else if(s.type==="rest"){beep(440,.3);vSay("next",WT[lang].rest+". "+WT[lang].next+": "+x.ex[ex],ex)}
+ else vSay("first",WT[lang].ready+". "+WT[lang].first+": "+x.ex[ex],ex);
+ vPlan(s);
  setLang(lang);wUi()}
 function wLeave(){const s=W.segs[W.i];if(s.type==="work"&&W.el>5)W.laps.push({ex:s.ex,per:s.per,startMs:W.startMs+(W.total-W.el)*1000,dur:W.el})}
 function wNext(skip){wLeave();if(W.i>=W.segs.length-1){wFinish();return}W.i++;wEnter()}
@@ -723,7 +760,7 @@ function wStep(dt){const s=W.segs[W.i];W.el+=dt;W.total+=dt;W.recAcc+=dt;
  while(W.recAcc>=1){W.recAcc-=1;W.records.push({act:s.type==="work",ms:W.startMs+Math.round((W.total-W.recAcc)*1000),hr:(typeof HR!=="undefined"&&HR.cur)?HR.cur:null})}
  const left=Math.ceil(s.dur-W.el);
  if(left<=3&&left>=1&&left<W.lastSec){W.lastSec=left;beep(660,.18)}
- if(s.type==="work"){if(!W.half&&W.el>=s.dur/2){W.half=true;say(WT[lang].half)}if(!W.ten&&s.dur-W.el<=10){W.ten=true;say(WT[lang].last)}}
+ if(s.type==="work"){if(!W.half&&W.el>=s.dur/2){W.half=true;vSay("half",WT[lang].half)}if(!W.ten&&s.dur-W.el<=10){W.ten=true;vSay("last",WT[lang].last)}vNarr(s)}
  zCoach(dt,s);
  if(W.el>=s.dur){wNext();return}
  wUi()}
@@ -731,8 +768,8 @@ function zCoach(dt,s){const el=$("zmsg");if(W.cfgMode!=="z2"||s.type!=="work"||H
  const p=HR.cur/HR.max,w=WT[lang],lo=Math.round(HR.max*.6),hi=Math.round(HR.max*.7);W.zcd=Math.max(0,W.zcd-dt);
  let st="ok";if(p>=.7){st="slow";W.zhi+=dt;W.zlo=0}else if(p<.6){st="fast";W.zlo+=dt;W.zhi=0}else{W.zhi=0;W.zlo=0}
  el.hidden=false;el.dataset.s=st;el.textContent=st==="slow"?w.slower:st==="fast"?w.faster:w.inz+" · "+lo+"–"+hi;
- if(st==="slow"&&W.zhi>=8&&W.zcd<=0){say(w.slower);W.zcd=30}
- if(st==="fast"&&W.zlo>=20&&W.total>90&&W.zcd<=0){say(w.faster);W.zcd=30}}
+ if(st==="slow"&&W.zhi>=8&&W.zcd<=0){vSay("slower",w.slower);W.zcd=30}
+ if(st==="fast"&&W.zlo>=20&&W.total>90&&W.zcd<=0){vSay("faster",w.faster);W.zcd=30}}
 function wUi(){const s=W.segs[W.i],x=TEXT[lang],w=WT[lang],rounds=Math.max(...W.segs.map(q=>q.round));
  $("rep").textContent=Math.max(0,Math.ceil(s.dur-W.el));
  $("replabel").textContent=s.type==="work"?w.work+" · "+w.round+" "+s.round+"/"+rounds:s.type==="rest"?w.rest:w.ready;
@@ -743,7 +780,7 @@ function wUi(){const s=W.segs[W.i],x=TEXT[lang],w=WT[lang],rounds=Math.max(...W.
  const nx=s.type==="work"?W.segs[W.i+1]:null;
  $("wnext").hidden=!(s.type!=="work");$("wnimg").src=IMG[s.ex];$("wnl").textContent=w.next;$("wnn").textContent=x.ex[s.ex];
  $("wclock").textContent=Math.floor((tot-done)/60)+":"+String(Math.floor((tot-done)%60)).padStart(2,"0");$("wclocl").textContent=w.left}
-function wFinish(manual){if(manual)wLeave();W.on=false;$("zmsg").hidden=true;window.scrollTo(0,0);beep(990,.8,.35);const w=WT[lang];say(w.done);
+function wFinish(manual){if(manual)wLeave();W.on=false;$("zmsg").hidden=true;window.scrollTo(0,0);beep(990,.8,.35);const w=WT[lang];vSay("done",w.done);
  const timer=Math.max(1,Math.round(W.total));const avg=HR.n>5?Math.round(HR.sum/HR.n):null;W.fit=buildFit({startMs:W.startMs,timer,laps:W.laps,records:W.records,avgHr:avg,maxHr:avg?HR.peak:null});
  $("wend").hidden=false;SV.msg="";SV.link=null;sUi();$("wendt").textContent=w.done;$("wends").textContent=w.time+": "+Math.floor(timer/60)+" min "+String(timer%60).padStart(2,"0")+" s · "+W.laps.length+" "+w.lapsl;
  $("wendhr").textContent=avg?HT[lang].avg+" "+avg+" · "+HT[lang].max+" "+HR.peak+" "+HT[lang].bpm+"  |  "+HT[lang].zones+": "+HR.zt.map((z,i)=>"Z"+(i+1)+" "+Math.floor(z/60)+":"+String(Math.floor(z%60)).padStart(2,"0")).join(" · "):"";
@@ -759,12 +796,14 @@ async function wDownload(){if(!W.fit)return;const d=new Date(W.startMs),p=n=>Str
  let dl=null;try{dl=window.claude&&claude.use?await claude.use("downloads"):null}catch(e){}
  if(dl){try{await dl.save({filename:base+".zip",data:zipOne(base+".fit",W.fit)})}catch(e){}return}
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([W.fit],{type:"application/octet-stream"}));a.download=base+".fit";document.body.appendChild(a);a.click();a.remove()}
-function wLabels(){const w=WT[lang];$("wstart").textContent=w.start;$("wstartfs").textContent=UI[lang].startfs;$("wstop").textContent=w.stop;$("wmute").textContent=W.mute?w.muted:w.mute;$("wfs").textContent=w.fs;$("wkeys").textContent=w.keys;$("wfit").textContent=w.fit;$("wclose").textContent=w.close}
+function wLabels(){const w=WT[lang];$("wstart").textContent=w.start;$("wstartfs").textContent=UI[lang].startfs;$("wstop").textContent=w.stop;$("wmute").textContent=W.mute?w.muted:w.mute;$("wnarr").textContent=W.narr?w.narr:w.narroff;$("wnarr").setAttribute("aria-pressed",W.narr?"true":"false");$("wfs").textContent=w.fs;$("wkeys").textContent=w.keys;$("wfit").textContent=w.fit;$("wclose").textContent=w.close}
 function fsToggle(on){const e=document.querySelector(".wrap");if(document.fullscreenElement){if(!on)document.exitFullscreen()}else if(e.requestFullscreen){try{const p=e.requestFullscreen();if(p&&p.catch)p.catch(()=>{})}catch(x){}}}
 $("wstart").onclick=()=>{if(!W.on){wStart();setLang(lang)}};
 $("wstartfs").onclick=()=>{if(!W.on){wStart();setLang(lang);fsToggle(true)}};
 $("wstop").onclick=()=>{if(W.on)wFinish(true);setLang(lang)};
-$("wmute").onclick=()=>{W.mute=!W.mute;if(W.mute&&window.speechSynthesis)speechSynthesis.cancel();wLabels()};
+$("wmute").onclick=()=>{W.mute=!W.mute;if(W.mute){vStop();if(window.speechSynthesis)speechSynthesis.cancel()}wLabels()};
+$("wnarr").onclick=vNarrToggle;
+try{W.narr=localStorage.getItem("lab160narr")==="1"}catch(e){W.narr=false}
 $("wfs").onclick=()=>fsToggle(false);
 $("wfit").onclick=wDownload;$("wclose").onclick=()=>{$("wend").hidden=true;document.body.classList.remove("wk");if(document.fullscreenElement)document.exitFullscreen();window.scrollTo(0,0)};
 document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT"||e.target.tagName==="INPUT")return;if(e.target.tagName==="BUTTON")e.target.blur();
@@ -772,6 +811,7 @@ document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT"||e.target
  else if(W.on&&e.key==="ArrowRight"){e.preventDefault();wNext()}
  else if(W.on&&e.key==="ArrowLeft"){e.preventDefault();wPrev()}
  else if(e.key==="m"||e.key==="M")$("wmute").click();
+ else if(e.key==="v"||e.key==="V")$("wnarr").click();
  else if(e.key==="f"||e.key==="F")$("wfs").click()});
 
 // ---------- Strava: koppelen en FIT uploaden (via /api/strava/* op dezelfde site) ----------

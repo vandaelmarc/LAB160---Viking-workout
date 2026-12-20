@@ -1,0 +1,451 @@
+{
+ "voice": "Ruth",
+ "voice_id": "YUdpWWny7k5yb4QCeweX",
+ "model": "eleven_v3",
+ "langs": {
+  "nl": {
+   "name": {
+    "squat": "name_squat.mp3",
+    "jack": "name_jack.mp3",
+    "knee": "name_knee.mp3",
+    "stepjack": "name_stepjack.mp3",
+    "revlunge": "name_revlunge.mp3",
+    "sidelunge": "name_sidelunge.mp3",
+    "kickback": "name_kickback.mp3",
+    "crunch": "name_crunch.mp3",
+    "calf": "name_calf.mp3",
+    "boxing": "name_boxing.mp3",
+    "dbcurl": "name_dbcurl.mp3",
+    "dbpress": "name_dbpress.mp3",
+    "dbrow": "name_dbrow.mp3",
+    "dblat": "name_dblat.mp3",
+    "dbrdl": "name_dbrdl.mp3",
+    "kbswing": "name_kbswing.mp3",
+    "kbgoblet": "name_kbgoblet.mp3",
+    "bandpull": "name_bandpull.mp3",
+    "bandrow": "name_bandrow.mp3",
+    "bandcurl": "name_bandcurl.mp3"
+   },
+   "tips": {
+    "squat": "tip_squat.mp3",
+    "jack": "tip_jack.mp3",
+    "knee": "tip_knee.mp3",
+    "stepjack": "tip_stepjack.mp3",
+    "revlunge": "tip_revlunge.mp3",
+    "sidelunge": "tip_sidelunge.mp3",
+    "kickback": "tip_kickback.mp3",
+    "crunch": "tip_crunch.mp3",
+    "calf": "tip_calf.mp3",
+    "boxing": "tip_boxing.mp3",
+    "dbcurl": "tip_dbcurl.mp3",
+    "dbpress": "tip_dbpress.mp3",
+    "dbrow": "tip_dbrow.mp3",
+    "dblat": "tip_dblat.mp3",
+    "dbrdl": "tip_dbrdl.mp3",
+    "kbswing": "tip_kbswing.mp3",
+    "kbgoblet": "tip_kbgoblet.mp3",
+    "bandpull": "tip_bandpull.mp3",
+    "bandrow": "tip_bandrow.mp3",
+    "bandcurl": "tip_bandcurl.mp3"
+   },
+   "go": [
+    "go_1.mp3",
+    "go_2.mp3",
+    "go_3.mp3",
+    "go_4.mp3"
+   ],
+   "next": [
+    "next_1.mp3",
+    "next_2.mp3",
+    "next_3.mp3",
+    "next_4.mp3"
+   ],
+   "first": [
+    "first_1.mp3",
+    "first_2.mp3",
+    "first_3.mp3"
+   ],
+   "half": [
+    "half_1.mp3",
+    "half_2.mp3",
+    "half_3.mp3"
+   ],
+   "last": [
+    "last_1.mp3",
+    "last_2.mp3",
+    "last_3.mp3"
+   ],
+   "slower": [
+    "slower_1.mp3",
+    "slower_2.mp3",
+    "slower_3.mp3"
+   ],
+   "faster": [
+    "faster_1.mp3",
+    "faster_2.mp3",
+    "faster_3.mp3"
+   ],
+   "done": [
+    "done_1.mp3",
+    "done_2.mp3",
+    "done_3.mp3"
+   ],
+   "jokes": [
+    "jokes_1.mp3",
+    "jokes_2.mp3",
+    "jokes_3.mp3",
+    "jokes_4.mp3",
+    "jokes_5.mp3",
+    "jokes_6.mp3",
+    "jokes_7.mp3",
+    "jokes_8.mp3",
+    "jokes_9.mp3",
+    "jokes_10.mp3",
+    "jokes_11.mp3",
+    "jokes_12.mp3",
+    "jokes_13.mp3",
+    "jokes_14.mp3"
+   ],
+   "fun": [
+    "fun_1.mp3",
+    "fun_2.mp3",
+    "fun_3.mp3",
+    "fun_4.mp3",
+    "fun_5.mp3"
+   ]
+  },
+  "en": {
+   "name": {
+    "squat": "name_squat.mp3",
+    "jack": "name_jack.mp3",
+    "knee": "name_knee.mp3",
+    "stepjack": "name_stepjack.mp3",
+    "revlunge": "name_revlunge.mp3",
+    "sidelunge": "name_sidelunge.mp3",
+    "kickback": "name_kickback.mp3",
+    "crunch": "name_crunch.mp3",
+    "calf": "name_calf.mp3",
+    "boxing": "name_boxing.mp3",
+    "dbcurl": "name_dbcurl.mp3",
+    "dbpress": "name_dbpress.mp3",
+    "dbrow": "name_dbrow.mp3",
+    "dblat": "name_dblat.mp3",
+    "dbrdl": "name_dbrdl.mp3",
+    "kbswing": "name_kbswing.mp3",
+    "kbgoblet": "name_kbgoblet.mp3",
+    "bandpull": "name_bandpull.mp3",
+    "bandrow": "name_bandrow.mp3",
+    "bandcurl": "name_bandcurl.mp3"
+   },
+   "tips": {
+    "squat": "tip_squat.mp3",
+    "jack": "tip_jack.mp3",
+    "knee": "tip_knee.mp3",
+    "stepjack": "tip_stepjack.mp3",
+    "revlunge": "tip_revlunge.mp3",
+    "sidelunge": "tip_sidelunge.mp3",
+    "kickback": "tip_kickback.mp3",
+    "crunch": "tip_crunch.mp3",
+    "calf": "tip_calf.mp3",
+    "boxing": "tip_boxing.mp3",
+    "dbcurl": "tip_dbcurl.mp3",
+    "dbpress": "tip_dbpress.mp3",
+    "dbrow": "tip_dbrow.mp3",
+    "dblat": "tip_dblat.mp3",
+    "dbrdl": "tip_dbrdl.mp3",
+    "kbswing": "tip_kbswing.mp3",
+    "kbgoblet": "tip_kbgoblet.mp3",
+    "bandpull": "tip_bandpull.mp3",
+    "bandrow": "tip_bandrow.mp3",
+    "bandcurl": "tip_bandcurl.mp3"
+   },
+   "go": [
+    "go_1.mp3",
+    "go_2.mp3",
+    "go_3.mp3",
+    "go_4.mp3"
+   ],
+   "next": [
+    "next_1.mp3",
+    "next_2.mp3",
+    "next_3.mp3",
+    "next_4.mp3"
+   ],
+   "first": [
+    "first_1.mp3",
+    "first_2.mp3",
+    "first_3.mp3"
+   ],
+   "half": [
+    "half_1.mp3",
+    "half_2.mp3",
+    "half_3.mp3"
+   ],
+   "last": [
+    "last_1.mp3",
+    "last_2.mp3",
+    "last_3.mp3"
+   ],
+   "slower": [
+    "slower_1.mp3",
+    "slower_2.mp3",
+    "slower_3.mp3"
+   ],
+   "faster": [
+    "faster_1.mp3",
+    "faster_2.mp3",
+    "faster_3.mp3"
+   ],
+   "done": [
+    "done_1.mp3",
+    "done_2.mp3",
+    "done_3.mp3"
+   ],
+   "jokes": [
+    "jokes_1.mp3",
+    "jokes_2.mp3",
+    "jokes_3.mp3",
+    "jokes_4.mp3",
+    "jokes_5.mp3",
+    "jokes_6.mp3",
+    "jokes_7.mp3",
+    "jokes_8.mp3",
+    "jokes_9.mp3",
+    "jokes_10.mp3",
+    "jokes_11.mp3",
+    "jokes_12.mp3",
+    "jokes_13.mp3",
+    "jokes_14.mp3"
+   ],
+   "fun": [
+    "fun_1.mp3",
+    "fun_2.mp3",
+    "fun_3.mp3",
+    "fun_4.mp3",
+    "fun_5.mp3"
+   ]
+  },
+  "fr": {
+   "name": {
+    "squat": "name_squat.mp3",
+    "jack": "name_jack.mp3",
+    "knee": "name_knee.mp3",
+    "stepjack": "name_stepjack.mp3",
+    "revlunge": "name_revlunge.mp3",
+    "sidelunge": "name_sidelunge.mp3",
+    "kickback": "name_kickback.mp3",
+    "crunch": "name_crunch.mp3",
+    "calf": "name_calf.mp3",
+    "boxing": "name_boxing.mp3",
+    "dbcurl": "name_dbcurl.mp3",
+    "dbpress": "name_dbpress.mp3",
+    "dbrow": "name_dbrow.mp3",
+    "dblat": "name_dblat.mp3",
+    "dbrdl": "name_dbrdl.mp3",
+    "kbswing": "name_kbswing.mp3",
+    "kbgoblet": "name_kbgoblet.mp3",
+    "bandpull": "name_bandpull.mp3",
+    "bandrow": "name_bandrow.mp3",
+    "bandcurl": "name_bandcurl.mp3"
+   },
+   "tips": {
+    "squat": "tip_squat.mp3",
+    "jack": "tip_jack.mp3",
+    "knee": "tip_knee.mp3",
+    "stepjack": "tip_stepjack.mp3",
+    "revlunge": "tip_revlunge.mp3",
+    "sidelunge": "tip_sidelunge.mp3",
+    "kickback": "tip_kickback.mp3",
+    "crunch": "tip_crunch.mp3",
+    "calf": "tip_calf.mp3",
+    "boxing": "tip_boxing.mp3",
+    "dbcurl": "tip_dbcurl.mp3",
+    "dbpress": "tip_dbpress.mp3",
+    "dbrow": "tip_dbrow.mp3",
+    "dblat": "tip_dblat.mp3",
+    "dbrdl": "tip_dbrdl.mp3",
+    "kbswing": "tip_kbswing.mp3",
+    "kbgoblet": "tip_kbgoblet.mp3",
+    "bandpull": "tip_bandpull.mp3",
+    "bandrow": "tip_bandrow.mp3",
+    "bandcurl": "tip_bandcurl.mp3"
+   },
+   "go": [
+    "go_1.mp3",
+    "go_2.mp3",
+    "go_3.mp3",
+    "go_4.mp3"
+   ],
+   "next": [
+    "next_1.mp3",
+    "next_2.mp3",
+    "next_3.mp3",
+    "next_4.mp3"
+   ],
+   "first": [
+    "first_1.mp3",
+    "first_2.mp3",
+    "first_3.mp3"
+   ],
+   "half": [
+    "half_1.mp3",
+    "half_2.mp3",
+    "half_3.mp3"
+   ],
+   "last": [
+    "last_1.mp3",
+    "last_2.mp3",
+    "last_3.mp3"
+   ],
+   "slower": [
+    "slower_1.mp3",
+    "slower_2.mp3",
+    "slower_3.mp3"
+   ],
+   "faster": [
+    "faster_1.mp3",
+    "faster_2.mp3",
+    "faster_3.mp3"
+   ],
+   "done": [
+    "done_1.mp3",
+    "done_2.mp3",
+    "done_3.mp3"
+   ],
+   "jokes": [
+    "jokes_1.mp3",
+    "jokes_2.mp3",
+    "jokes_3.mp3",
+    "jokes_4.mp3",
+    "jokes_5.mp3",
+    "jokes_6.mp3",
+    "jokes_7.mp3",
+    "jokes_8.mp3",
+    "jokes_9.mp3",
+    "jokes_10.mp3",
+    "jokes_11.mp3",
+    "jokes_12.mp3",
+    "jokes_13.mp3",
+    "jokes_14.mp3"
+   ],
+   "fun": [
+    "fun_1.mp3",
+    "fun_2.mp3",
+    "fun_3.mp3",
+    "fun_4.mp3",
+    "fun_5.mp3"
+   ]
+  },
+  "de": {
+   "name": {
+    "squat": "name_squat.mp3",
+    "jack": "name_jack.mp3",
+    "knee": "name_knee.mp3",
+    "stepjack": "name_stepjack.mp3",
+    "revlunge": "name_revlunge.mp3",
+    "sidelunge": "name_sidelunge.mp3",
+    "kickback": "name_kickback.mp3",
+    "crunch": "name_crunch.mp3",
+    "calf": "name_calf.mp3",
+    "boxing": "name_boxing.mp3",
+    "dbcurl": "name_dbcurl.mp3",
+    "dbpress": "name_dbpress.mp3",
+    "dbrow": "name_dbrow.mp3",
+    "dblat": "name_dblat.mp3",
+    "dbrdl": "name_dbrdl.mp3",
+    "kbswing": "name_kbswing.mp3",
+    "kbgoblet": "name_kbgoblet.mp3",
+    "bandpull": "name_bandpull.mp3",
+    "bandrow": "name_bandrow.mp3",
+    "bandcurl": "name_bandcurl.mp3"
+   },
+   "tips": {
+    "squat": "tip_squat.mp3",
+    "jack": "tip_jack.mp3",
+    "knee": "tip_knee.mp3",
+    "stepjack": "tip_stepjack.mp3",
+    "revlunge": "tip_revlunge.mp3",
+    "sidelunge": "tip_sidelunge.mp3",
+    "kickback": "tip_kickback.mp3",
+    "crunch": "tip_crunch.mp3",
+    "calf": "tip_calf.mp3",
+    "boxing": "tip_boxing.mp3",
+    "dbcurl": "tip_dbcurl.mp3",
+    "dbpress": "tip_dbpress.mp3",
+    "dbrow": "tip_dbrow.mp3",
+    "dblat": "tip_dblat.mp3",
+    "dbrdl": "tip_dbrdl.mp3",
+    "kbswing": "tip_kbswing.mp3",
+    "kbgoblet": "tip_kbgoblet.mp3",
+    "bandpull": "tip_bandpull.mp3",
+    "bandrow": "tip_bandrow.mp3",
+    "bandcurl": "tip_bandcurl.mp3"
+   },
+   "go": [
+    "go_1.mp3",
+    "go_2.mp3",
+    "go_3.mp3",
+    "go_4.mp3"
+   ],
+   "next": [
+    "next_1.mp3",
+    "next_2.mp3",
+    "next_3.mp3",
+    "next_4.mp3"
+   ],
+   "first": [
+    "first_1.mp3",
+    "first_2.mp3",
+    "first_3.mp3"
+   ],
+   "half": [
+    "half_1.mp3",
+    "half_2.mp3",
+    "half_3.mp3"
+   ],
+   "last": [
+    "last_1.mp3",
+    "last_2.mp3",
+    "last_3.mp3"
+   ],
+   "slower": [
+    "slower_1.mp3",
+    "slower_2.mp3",
+    "slower_3.mp3"
+   ],
+   "faster": [
+    "faster_1.mp3",
+    "faster_2.mp3",
+    "faster_3.mp3"
+   ],
+   "done": [
+    "done_1.mp3",
+    "done_2.mp3",
+    "done_3.mp3"
+   ],
+   "jokes": [
+    "jokes_1.mp3",
+    "jokes_2.mp3",
+    "jokes_3.mp3",
+    "jokes_4.mp3",
+    "jokes_5.mp3",
+    "jokes_6.mp3",
+    "jokes_7.mp3",
+    "jokes_8.mp3",
+    "jokes_9.mp3",
+    "jokes_10.mp3",
+    "jokes_11.mp3",
+    "jokes_12.mp3",
+    "jokes_13.mp3",
+    "jokes_14.mp3"
+   ],
+   "fun": [
+    "fun_1.mp3",
+    "fun_2.mp3",
+    "fun_3.mp3",
+    "fun_4.mp3",
+    "fun_5.mp3"
+   ]
+  }
+ }
+}
