@@ -770,7 +770,10 @@ function buildSegs(){const P=plan(),n=P.pool.length,s=[{type:"ready",dur:READY,e
  for(let r=1;r<=P.rounds;r++)for(let k=0;k<n;k++){const e=P.pool[k];s.push({type:"work",dur:P.w,ex:e,round:r,idx:k,per:PER[e]*P.sp});
   const last=r===P.rounds&&k===n-1;if(!last&&P.r>0){const nx=P.pool[(k+1)%n];s.push({type:"rest",dur:P.r,ex:nx,round:k===n-1?r+1:r,idx:(k+1)%n,per:PER[nx]*P.sp})}}
  return s}
-function wStart(){vRun();W.cfgMode=CFG.mode;W.zhi=0;W.zlo=0;W.zcd=0;W.segs=buildSegs();W.i=0;W.el=0;W.total=0;W.laps=[];W.records=[];W.recAcc=0;W.startMs=Date.now();W.fit=null;HR.zt=[0,0,0,0,0];HR.sum=0;HR.n=0;HR.peak=0;W.on=true;playing=true;document.querySelector(".info details").open=true;try{document.activeElement.blur()}catch(e){}window.scrollTo(0,0);$("wend").hidden=true;document.body.classList.add("wk");wEnter();setLang(lang);
+let WL=null;
+async function wake(on){try{if(on){if(!WL&&navigator.wakeLock&&document.visibilityState==="visible"){WL=await navigator.wakeLock.request("screen");WL.addEventListener("release",()=>{WL=null})}}else if(WL){const l=WL;WL=null;await l.release()}}catch(e){WL=null}}
+document.addEventListener("visibilitychange",()=>{if(W.on&&document.visibilityState==="visible")wake(true)});
+function wStart(){vRun();W.cfgMode=CFG.mode;W.zhi=0;W.zlo=0;W.zcd=0;W.segs=buildSegs();W.i=0;W.el=0;W.total=0;W.laps=[];W.records=[];W.recAcc=0;W.startMs=Date.now();W.fit=null;HR.zt=[0,0,0,0,0];HR.sum=0;HR.n=0;HR.peak=0;W.on=true;wake(true);playing=true;document.querySelector(".info details").open=true;try{document.activeElement.blur()}catch(e){}window.scrollTo(0,0);$("wend").hidden=true;document.body.classList.add("wk");wEnter();setLang(lang);
  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}
 function wEnter(){const s=W.segs[W.i],x=TEXT[lang];W.el=0;W.lastSec=99;W.half=false;W.ten=false;ex=s.ex;t=0;prevH=null;period=Math.round(s.per*10)/10;$("tempo").value=period;
  if(s.type==="work"){beep(880,.6,.35);vSay("work",x.ex[ex],ex);s.startMs=Date.now()}
@@ -806,7 +809,7 @@ function wUi(){const s=W.segs[W.i],x=TEXT[lang],w=WT[lang],rounds=Math.max(...W.
  const nx=s.type==="work"?W.segs[W.i+1]:null;
  $("wnext").hidden=!(s.type!=="work");$("wnimg").src=IMG[s.ex];$("wnl").textContent=w.next;$("wnn").textContent=x.ex[s.ex];
  $("wclock").textContent=Math.floor((tot-done)/60)+":"+String(Math.floor((tot-done)%60)).padStart(2,"0");$("wclocl").textContent=w.left}
-function wFinish(manual){if(manual)wLeave();W.on=false;$("zmsg").hidden=true;window.scrollTo(0,0);beep(990,.8,.35);const w=WT[lang];vSay("done",w.done);
+function wFinish(manual){if(manual)wLeave();W.on=false;wake(false);$("zmsg").hidden=true;window.scrollTo(0,0);beep(990,.8,.35);const w=WT[lang];vSay("done",w.done);
  const timer=Math.max(1,Math.round(W.total));const avg=HR.n>5?Math.round(HR.sum/HR.n):null;W.fit=buildFit({startMs:W.startMs,timer,laps:W.laps,records:W.records,avgHr:avg,maxHr:avg?HR.peak:null});
  $("wend").hidden=false;SV.msg="";SV.link=null;sUi();$("wendt").textContent=w.done;$("wends").textContent=w.time+": "+Math.floor(timer/60)+" min "+String(timer%60).padStart(2,"0")+" s · "+W.laps.length+" "+w.lapsl;
  $("wendhr").textContent=avg?HT[lang].avg+" "+avg+" · "+HT[lang].max+" "+HR.peak+" "+HT[lang].bpm+"  |  "+HT[lang].zones+": "+HR.zt.map((z,i)=>"Z"+(i+1)+" "+Math.floor(z/60)+":"+String(Math.floor(z%60)).padStart(2,"0")).join(" · "):"";
