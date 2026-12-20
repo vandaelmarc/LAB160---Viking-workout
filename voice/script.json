@@ -155,14 +155,30 @@
    "[shouting] Wie heeft gezegd dat je mocht vertragen?",
    "[shouting] Een Viking stopt niet! Jij ook niet!",
    "[stern] Ik heb geen medelijden. Ik heb geen hart. Ik ben getekend.",
-   "[shouting] Hú! Hú! Hú! Harder!"
+   "[shouting] Hú! Hú! Hú! Harder!",
+   "[shouting] Is dat alles? Mijn wifi heeft meer energie!",
+   "[shouting] Je beweegt als een slak met heimwee!",
+   "[shouting] Zelfs de zetel lacht je uit!",
+   "[shouting] Dat noem jij tempo? Ik noem dat een dutje!",
+   "[shouting] Ik heb deeg gezien dat sneller rees!",
+   "[shouting] Stop met naar mij te kijken alsof ik ga helpen! Ik help niet!",
+   "[shouting] Huilen mag. Na de workout!",
+   "[shouting] Mijn bijl is scherper dan jouw focus!",
+   "[shouting] Je zweet? Mooi! Meer!",
+   "[shouting] Er kwam net een schildpad voorbij. Hij keek met medelijden naar jou!"
   ],
   "sg_jokes": [
    "[stern] Je vraagt je af waarom er geen rust is? Rust is voor mensen in de zetel.",
    "[stern] Ik zou je laten rusten, maar ik ben vergeten hoe dat knopje werkt.",
    "[shouting] Zweet is gewoon je vet dat huilt! [laughs] Laat het huilen!",
    "[stern] Dit heet Waanzin. Jij hebt het zelf gekozen. Ik herinner je daar graag aan.",
-   "[stern] Als je tablet nu plat valt, ben jij de enige die blij is."
+   "[stern] Als je tablet nu plat valt, ben jij de enige die blij is.",
+   "[stern] Ik ben een tekening, en zelfs ik heb meer pit dan jij nu. [laughs] Bewijs maar dat ik ongelijk heb.",
+   "[stern] Ik heb je hartslag gezien. Die van mij is hoger. En ik heb niet eens een hart.",
+   "[shouting] Je buren denken dat je aan het verhuizen bent! [laughs] Goed zo, meer kabaal!",
+   "[stern] Weet je wat Vikingen deden met wie opgaf? Ik ook niet. Wil je het uitzoeken?",
+   "[stern] Je mag me haten. Dat geeft energie. Gebruik het.",
+   "[shouting] Als je nu stopt, vertel ik het aan Odin. En Odin vertelt het aan je moeder!"
   ]
  },
  "en": {
@@ -320,14 +336,30 @@
    "[shouting] Who said you could slow down?",
    "[shouting] A Viking doesn't stop! Neither do you!",
    "[stern] I have no mercy. I have no heart. I'm a drawing.",
-   "[shouting] Hoo! Hoo! Hoo! Harder!"
+   "[shouting] Hoo! Hoo! Hoo! Harder!",
+   "[shouting] Is that all? My wifi has more energy!",
+   "[shouting] You move like a homesick snail!",
+   "[shouting] Even the sofa is laughing at you!",
+   "[shouting] You call that pace? I call that a nap!",
+   "[shouting] I've seen dough rise faster!",
+   "[shouting] Stop looking at me like I'm going to help! I'm not helping!",
+   "[shouting] You may cry. After the workout!",
+   "[shouting] My axe is sharper than your focus!",
+   "[shouting] You're sweating? Good! More!",
+   "[shouting] A tortoise just walked past. It looked at you with pity!"
   ],
   "sg_jokes": [
    "[stern] Wondering why there's no rest? Rest is for people on the sofa.",
    "[stern] I'd let you rest, but I forgot how that button works.",
    "[shouting] Sweat is just your fat crying! [laughs] Let it cry!",
    "[stern] This is called Insanity. You picked it yourself. I'm happy to remind you.",
-   "[stern] If your tablet's battery dies now, you'll be the only one who's happy."
+   "[stern] If your tablet's battery dies now, you'll be the only one who's happy.",
+   "[stern] I'm a drawing, and even I have more fire than you right now. [laughs] Prove me wrong.",
+   "[stern] I've seen your heart rate. Mine is higher. And I don't even have a heart.",
+   "[shouting] Your neighbours think you're moving house! [laughs] Good, more noise!",
+   "[stern] Do you know what Vikings did with quitters? Me neither. Want to find out?",
+   "[stern] You may hate me. Hate is energy. Use it.",
+   "[shouting] If you stop now, I'm telling Odin. And Odin will tell your mother!"
   ]
  },
  "fr": {
@@ -485,14 +517,30 @@
    "[shouting] Qui t'a dit que tu pouvais ralentir ?",
    "[shouting] Une Viking ne s'arrête pas ! Toi non plus !",
    "[stern] Je n'ai pas de pitié. Je n'ai pas de cœur. Je suis un dessin.",
-   "[shouting] Hou ! Hou ! Hou ! Plus fort !"
+   "[shouting] Hou ! Hou ! Hou ! Plus fort !",
+   "[shouting] C'est tout ? Mon wifi a plus d'énergie que toi !",
+   "[shouting] Tu bouges comme un escargot qui a le mal du pays !",
+   "[shouting] Même le canapé se moque de toi !",
+   "[shouting] Tu appelles ça du rythme ? Moi j'appelle ça une sieste !",
+   "[shouting] J'ai vu de la pâte lever plus vite !",
+   "[shouting] Arrête de me regarder comme si j'allais t'aider ! Je n'aide pas !",
+   "[shouting] Tu as le droit de pleurer. Après l'entraînement !",
+   "[shouting] Ma hache est plus affûtée que ta concentration !",
+   "[shouting] Tu transpires ? Parfait ! Encore !",
+   "[shouting] Une tortue vient de passer. Elle t'a regardé avec pitié !"
   ],
   "sg_jokes": [
    "[stern] Tu te demandes pourquoi il n'y a pas de repos ? Le repos, c'est pour les gens dans le canapé.",
    "[stern] Je te laisserais bien te reposer, mais j'ai oublié comment marche ce bouton.",
    "[shouting] La sueur, c'est ta graisse qui pleure ! [laughs] Laisse-la pleurer !",
    "[stern] Ça s'appelle Folie. C'est toi qui l'as choisi. Je te le rappelle avec plaisir.",
-   "[stern] Si la batterie de ta tablette lâche maintenant, tu seras le seul à être content."
+   "[stern] Si la batterie de ta tablette lâche maintenant, tu seras le seul à être content.",
+   "[stern] Je suis un dessin, et même moi j'ai plus de punch que toi. [laughs] Prouve-moi le contraire.",
+   "[stern] J'ai vu ton rythme cardiaque. Le mien est plus élevé. Et je n'ai même pas de cœur.",
+   "[shouting] Tes voisins croient que tu déménages ! [laughs] Bien, encore plus de bruit !",
+   "[stern] Tu sais ce que les Vikings faisaient de ceux qui abandonnaient ? Moi non plus. Tu veux vérifier ?",
+   "[stern] Tu peux me détester. La haine, c'est de l'énergie. Utilise-la.",
+   "[shouting] Si tu t'arrêtes maintenant, je le dis à Odin. Et Odin le dira à ta mère !"
   ]
  },
  "de": {
@@ -650,14 +698,30 @@
    "[shouting] Wer hat gesagt, dass du langsamer werden darfst?",
    "[shouting] Eine Wikingerin hört nicht auf! Du auch nicht!",
    "[stern] Ich habe kein Mitleid. Ich habe kein Herz. Ich bin gezeichnet.",
-   "[shouting] Huh! Huh! Huh! Härter!"
+   "[shouting] Huh! Huh! Huh! Härter!",
+   "[shouting] Ist das alles? Mein WLAN hat mehr Energie!",
+   "[shouting] Du bewegst dich wie eine Schnecke mit Heimweh!",
+   "[shouting] Sogar das Sofa lacht dich aus!",
+   "[shouting] Das nennst du Tempo? Ich nenne das ein Nickerchen!",
+   "[shouting] Ich habe Teig gesehen, der schneller aufgeht!",
+   "[shouting] Hör auf, mich anzuschauen, als würde ich helfen! Ich helfe nicht!",
+   "[shouting] Weinen darfst du. Nach dem Workout!",
+   "[shouting] Meine Axt ist schärfer als dein Fokus!",
+   "[shouting] Du schwitzt? Gut! Mehr!",
+   "[shouting] Gerade ist eine Schildkröte vorbeigelaufen. Sie hat dich mitleidig angesehen!"
   ],
   "sg_jokes": [
    "[stern] Du fragst dich, warum es keine Pause gibt? Pausen sind für Leute auf dem Sofa.",
    "[stern] Ich würde dich ja ausruhen lassen, aber ich habe vergessen, wie der Knopf funktioniert.",
    "[shouting] Schweiß ist nur dein Fett, das weint! [laughs] Lass es weinen!",
    "[stern] Das hier heißt Wahnsinn. Du hast es selbst gewählt. Ich erinnere dich gerne daran.",
-   "[stern] Wenn jetzt der Akku deines Tablets leer ist, bist du der Einzige, der sich freut."
+   "[stern] Wenn jetzt der Akku deines Tablets leer ist, bist du der Einzige, der sich freut.",
+   "[stern] Ich bin eine Zeichnung, und sogar ich habe mehr Feuer als du gerade. [laughs] Beweis mir das Gegenteil.",
+   "[stern] Ich habe deinen Puls gesehen. Meiner ist höher. Und ich habe nicht einmal ein Herz.",
+   "[shouting] Deine Nachbarn denken, du ziehst um! [laughs] Gut so, mehr Krach!",
+   "[stern] Weißt du, was Wikinger mit Aufgebern gemacht haben? Ich auch nicht. Willst du es herausfinden?",
+   "[stern] Du darfst mich hassen. Hass ist Energie. Nutz sie.",
+   "[shouting] Wenn du jetzt aufhörst, sage ich es Odin. Und Odin sagt es deiner Mutter!"
   ]
  }
 }
