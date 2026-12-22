@@ -417,7 +417,15 @@ function draw(p,dt){
   const e=add(S0,[U*s*Math.sin(a),-U*Math.cos(a)*Math.cos(f),U*Math.cos(a)*Math.sin(f)]);
   const w=add(e,[FAL*s*Math.sin(a2),-FAL*Math.cos(a2)*Math.cos(f2),FAL*Math.cos(a2)*Math.sin(f2)]);
   const h=add(w,[HND*s*Math.sin(a2),-HND*Math.cos(a2)*Math.cos(f2),HND*Math.cos(a2)*Math.sin(f2)]);
-  HP[s]=[(w[0]+h[0])/2,(w[1]+h[1])/2,(w[2]+h[2])/2];const sd=s<0?"L":"R";limb(proj(S0),proj(e),14,10.6,1.8,PS,K,[{k:"delt",t0:0,t1:.45,w:.85},{k:"arm",t0:.3,t1:.9,w:.55}],sd);limb(proj(e),proj(w),10.6,7.2,1.4,PS,K);limb(proj(w),proj(h),8.2,6.6,2.2,PS,K);
+  HP[s]=[(w[0]+h[0])/2,(w[1]+h[1])/2,(w[2]+h[2])/2];const sd=s<0?"L":"R";limb(proj(S0),proj(e),14,10.6,1.8,PS,K,[{k:"delt",t0:0,t1:.45,w:.85},{k:"arm",t0:.3,t1:.9,w:.55}],sd);limb(proj(e),proj(w),10.6,7.2,1.4,PS,K);limb(proj(w),proj(h),8.4,7.6,2.6,PS,K);
+  {const a=proj(w),b=proj(h),dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L;let nx=-uy,ny=ux;const tgt=(200-b.x)*nx+(0)*ny;if(tgt<0){nx=-nx;ny=-ny}
+   const fg=[],f1=n=>n.toFixed(1),sk2="#e9b28c",ol="#7d4631";
+   const seg=(x0,y0,x1,y1,wd)=>`<line x1="${f1(x0)}" y1="${f1(y0)}" x2="${f1(x1)}" y2="${f1(y1)}" stroke="${ol}" stroke-width="${wd+2.4}" stroke-linecap="round"/>`;
+   const seg2=(x0,y0,x1,y1,wd)=>`<line x1="${f1(x0)}" y1="${f1(y0)}" x2="${f1(x1)}" y2="${f1(y1)}" stroke="${sk2}" stroke-width="${wd}" stroke-linecap="round"/>`;
+   const lens=[11,13.5,13,10.5],cv=((A.el>40)?1:0);let o1="",o2="";
+   for(let i=0;i<4;i++){const off=(i-1.5)*3.7,x0=b.x+nx*off-ux*3,y0=b.y+ny*off-uy*3,ln=lens[i]*(1-.35*cv),sp=(i-1.5)*.1,dxn=ux+nx*sp,dyn=uy+ny*sp,x1=x0+dxn*ln,y1=y0+dyn*ln;o1+=seg(x0,y0,x1,y1,3.6);o2+=seg2(x0,y0,x1,y1,3.6)}
+   const tx0=a.x+ux*L*.35-nx*0+nx*7,ty0=a.y+uy*L*.35+ny*7,tx1=tx0+(ux*.7+nx*.75)*11,ty1=ty0+(uy*.7+ny*.75)*11;o1+=seg(tx0,ty0,tx1,ty1,4);o2+=seg2(tx0,ty0,tx1,ty1,4);
+   K.f+=o1+o2}
   return K.o+K.f};
  // positie van hoofd en vlechten
  const headW=add(hipW,[0,262*cl,262*sl+3]),hq=proj(headW),hx=hq.x,hy=hq.y;
@@ -873,10 +881,13 @@ function wUi(){fsSync();const s=W.segs[W.i],x=TEXT[lang],w=WT[lang],rounds=Math.
  $("wnext").hidden=!(s.type!=="work");$("wnimg").src=IMG[s.ex]||"";$("wnimg").style.display=IMG[s.ex]?"":"none";$("wnl").textContent=w.next;$("wnn").textContent=x.ex[s.ex];
  $("wclock").textContent=Math.floor((tot-done)/60)+":"+String(Math.floor((tot-done)%60)).padStart(2,"0");$("wclocl").textContent=w.left}
 const DN={on:false,t:0};
-function dancePose(T){const b=T*2*Math.PI/.78,s=Math.sin(b),c=Math.cos(b),h=Math.sin(b/2),u=x=>(x+1)/2,L=Math.max(0,s),Rr=Math.max(0,-s);
+function byePose(T){if(T<2.4){const w=Math.sin(T*9);return mk({lean:2,tilt:2*w,AR:{ab:128+14*w,fw:0,el:0,ab2:150+26*w},AL:{ab:6,fw:0,el:6}})}
+ const u=T-2.4,c=Math.sin(u*7.2),sx=Math.max(0,u)*95;
+ return mk({lean:3,sx,tilt:2*c,jump:1.5*Math.abs(c),L:{fl:30*c,kn:Math.max(0,-c)*34},R:{fl:-30*c,kn:Math.max(0,c)*34},AL:{ab:6,fw:-24*c,el:12},AR:{ab:6,fw:24*c,el:12}})}
+function dancePose(T){if(DN.bye)return byePose(T);const b=T*2*Math.PI/.78,s=Math.sin(b),c=Math.cos(b),h=Math.sin(b/2),u=x=>(x+1)/2,L=Math.max(0,s),Rr=Math.max(0,-s);
  const arm=(ph)=>{const a=u(ph*s);return{ab:35+125*a,fw:25*c*ph,el:70*(1-a)}};
  return mk({lean:5+4*Math.abs(c),tilt:7*s,tw:26*h,hy:30*h,jump:5+6*Math.abs(s),L:{ab:12,fl:34*L,kn:62*L,ab2:12},R:{ab:12,fl:34*Rr,kn:62*Rr,ab2:12},AL:arm(1),AR:arm(-1)})}
-function danceOn(on){DN.on=on;DN.t=0;const st=document.querySelector(".stage");if(st)st.classList.toggle("dn",on);$("wend").classList.toggle("dn",on)}
+function danceOn(on){DN.on=on;DN.t=0;DN.bye=!!(on&&W.mute);const st=document.querySelector(".stage");if(st)st.classList.toggle("dn",on);$("wend").classList.toggle("dn",on)}
 function wFinish(manual){if(manual)wLeave();W.on=false;wake(false);$("zmsg").hidden=true;window.scrollTo(0,0);beep(990,.8,.35);const w=WT[lang];vSay("done",w.done);
  const timer=Math.max(1,Math.round(W.total));const avg=HR.n>5?Math.round(HR.sum/HR.n):null;W.fit=buildFit({startMs:W.startMs,timer,laps:W.laps,records:W.records,avgHr:avg,maxHr:avg?HR.peak:null});
  $("wend").hidden=false;SV.msg="";SV.link=null;SV.ok=false;sUi();$("wendt").textContent=w.done;$("wends").textContent=w.time+": "+Math.floor(timer/60)+" min "+String(timer%60).padStart(2,"0")+" s · "+W.laps.length+" "+w.lapsl;
