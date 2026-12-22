@@ -323,7 +323,7 @@ const lerp=(x,y,k)=>x+(y-x)*k, ease=k=>.5-.5*Math.cos(Math.PI*k);
 const clone=o=>JSON.parse(JSON.stringify(o));
 // hoeken in graden. lean: romp voorover. Been: ab=zijwaarts, fl=heup naar voren, kn=knie buigt, ab2=onderbeen zijwaarts.
 // Arm: ab=zijwaarts omhoog, fw=schouder naar voren, el=elleboog buigt.
-const STAND={lean:0,jump:0,tilt:0,tw:0,
+const STAND={lean:0,jump:0,tilt:0,tw:0,sx:0,
  L:{ab:3,fl:0,kn:0,ab2:3,pt:0},R:{ab:3,fl:0,kn:0,ab2:3,pt:0},
  AL:{ab:8,fw:0,el:6},AR:{ab:8,fw:0,el:6}};
 function mk(over){const o=clone(STAND);for(const k in over){if(typeof over[k]==="object")Object.assign(o[k],over[k]);else o[k]=over[k]}return o}
@@ -403,7 +403,7 @@ function draw(p,dt){
   const kn=[hj[0]+T*s*Math.sin(a),-T*Math.cos(a)*Math.cos(f),T*Math.cos(a)*Math.sin(f)];
   const an=[kn[0]+S*s*Math.sin(a2),kn[1]-S*Math.cos(a2)*Math.cos(sh),kn[2]+S*Math.cos(a2)*Math.sin(sh)];return {hj,kn,an,sh,pt:Lg.pt||0}};
  const lL=lg(p.L,-1),lR=lg(p.R,1),low=lL.an[1]<=lR.an[1]?lL:lR;
- const hipW=[0,ANK-low.an[1]+p.jump,-low.an[2]];
+ const hipW=[p.sx||0,ANK-low.an[1]+p.jump,-low.an[2]];
  const W=v=>[v[0]+hipW[0],v[1]+hipW[1],v[2]+hipW[2]],add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
  defs="";gid=0;ACT=EX[ex].act?EX[ex].act(p):{};
  const legSvg=(Lg,s)=>{const K={o:"",f:""};const hj=proj(W(Lg.hj)),kn=proj(W(Lg.kn)),an=W(Lg.an);AP[s]=an;
@@ -500,7 +500,7 @@ boxing:{nl:{how:"Sta met zachte knieën en je vuisten voor je kin. Stoot om en o
 // ---------- keyframes ----------
 const side2=(f)=>[f("L"),f("R")];
 const RL=(side)=>{const fr={ab:3,fl:74,kn:86,ab2:3,pt:0},bk={ab:3,fl:-18,kn:104,ab2:3,pt:52};return mk({lean:8,L:side==="L"?bk:fr,R:side==="R"?bk:fr,AL:{ab:14,fw:55,el:120},AR:{ab:14,fw:55,el:120}})};
-const SL=(side)=>{const bent={ab:55,fl:36,kn:36,ab2:0},str={ab:43,fl:0,kn:0,ab2:43},ar={ab:-6,fw:38,el:112};return mk({lean:24,tilt:-4,L:side==="L"?bent:str,R:side==="R"?bent:str,AL:ar,AR:ar})};
+const SL=(side)=>{const bent={ab:50,fl:26,kn:26,ab2:0},str={ab:26,fl:0,kn:0,ab2:26},ar={ab:-6,fw:38,el:112};return mk({lean:20,tilt:side==="L"?4:-4,sx:side==="L"?-62:62,L:side==="L"?bent:str,R:side==="R"?bent:str,AL:ar,AR:ar})};
 const KB=(side)=>{const k={ab:4,fl:-40,kn:16,ab2:4};return mk({lean:14,L:side==="L"?k:{},R:side==="R"?k:{},AL:{ab:8,fw:78,el:0},AR:{ab:8,fw:78,el:0}})};
 const CR=(side)=>{const k={ab:12,fl:88,kn:104,ab2:10};return mk({lean:22,L:side==="L"?k:{},R:side==="R"?k:{},AL:{ab:-12,fw:35,el:120},AR:{ab:-12,fw:35,el:120}})};
 const SJ=(side)=>mk({L:side==="L"?{ab:24,ab2:24}:{},R:side==="R"?{ab:24,ab2:24}:{},AL:{ab:158,fw:0,el:0},AR:{ab:158,fw:0,el:0}});
@@ -559,8 +559,9 @@ const SJA=mk({lean:2,L:{ab:3,fl:0,kn:0,ab2:3,pt:40},R:{ab:3,fl:0,kn:0,ab2:3,pt:4
 EX.squatjump={keys:[{t:0,p:SJU},{t:.3,p:SJU},{t:.45,p:SJA},{t:.6,p:SJA},{t:.78,p:SJU},{t:1,p:SJU}],extra:(t,p)=>{p.jump=t>.38&&t<.7?30*Math.sin(Math.PI*(t-.38)/.32):0}};
 const CU=(side)=>{const sup={ab:3,fl:70,kn:84,ab2:3},bk={ab:-20,fl:-18,kn:104,ab2:-14,pt:52};return mk({lean:10,L:side==="L"?sup:bk,R:side==="R"?sup:bk,AL:{ab:6,fw:60,el:105},AR:{ab:6,fw:60,el:105}})};
 EX.curtsy=alt(CU);
-const BK=(side)=>mk({lean:6,L:side==="L"?{ab:3,fl:4,kn:125,ab2:3}:{},R:side==="R"?{ab:3,fl:4,kn:125,ab2:3}:{},AL:side==="L"?{ab:10,fw:-35,el:90}:{ab:10,fw:40,el:90},AR:side==="R"?{ab:10,fw:-35,el:90}:{ab:10,fw:40,el:90}});
-EX.buttkick={keys:[{t:0,p:BK("L")},{t:.5,p:BK("R")},{t:1,p:BK("L")}],extra:(t,p)=>{p.jump=7*(.5+.5*Math.cos(4*Math.PI*t))}};
+const BK=(side)=>mk({lean:2,L:side==="L"?{ab:3,fl:2,kn:128,ab2:3}:{},R:side==="R"?{ab:3,fl:2,kn:128,ab2:3}:{},AL:side==="L"?{ab:10,fw:-38,el:90}:{ab:10,fw:42,el:90},AR:side==="R"?{ab:10,fw:-38,el:90}:{ab:10,fw:42,el:90}});
+const BKM=mk({lean:2,L:{kn:30},R:{kn:30},AL:{ab:10,fw:2,el:90},AR:{ab:10,fw:2,el:90}});
+EX.buttkick={keys:[{t:0,p:BK("L")},{t:.25,p:BKM},{t:.5,p:BK("R")},{t:.75,p:BKM},{t:1,p:BK("L")}],extra:(t,p)=>{const w=Math.sin(2*Math.PI*t);p.jump=9*w*w}};
 const SKT=(side)=>{const sup={ab:6,fl:34,kn:56,ab2:6},tr={ab:-18,fl:-40,kn:74,ab2:-12,pt:40};return mk({lean:24,tilt:side==="L"?5:-5,L:side==="L"?sup:tr,R:side==="R"?sup:tr,AL:{ab:-8,fw:side==="L"?-30:55,el:60},AR:{ab:-8,fw:side==="R"?-30:55,el:60}})};
 EX.skater={keys:[{t:0,p:SKT("L")},{t:.5,p:SKT("R")},{t:1,p:SKT("L")}],extra:(t,p)=>{const w=Math.sin(2*Math.PI*t);p.jump=12*w*w}};
 const OB=(side)=>{const up={ab:48,fl:52,kn:100,ab2:6};return mk({lean:6,tilt:side==="L"?9:-9,L:side==="L"?up:{ab:6,ab2:6},R:side==="R"?up:{ab:6,ab2:6},AL:HBH,AR:HBH})};
