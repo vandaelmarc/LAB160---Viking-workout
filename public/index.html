@@ -163,7 +163,7 @@ footer#foot{margin-top:48px;color:#ffffff80;font-size:13px}footer#foot a{color:#
     <div class="link"><label><span id="maxhrl"></span><input id="maxhr" type="number" min="120" max="230"></label></div>
     <p class="keys" id="hrmsg"></p></div>
    <div class="row"><div class="lab">Strava</div>
-    <div class="link" style="margin-top:0"><button id="sbtn" class="ghost strava"></button></div>
+    <div class="link" style="margin-top:0"><button id="sbtn" class="ghost strava"></button> <button id="stest" class="ghost" hidden>Test Strava-types</button></div>
     <p class="keys" id="smsg"></p><a id="slink" class="keys" target="_blank" rel="noopener" hidden></a></div>
   </div>
  </div>
@@ -939,7 +939,7 @@ function sLoad(){try{SV.tok=JSON.parse(localStorage.getItem(SK_KEY))}catch(e){SV
 function sSave(t){SV.tok=t;try{t?localStorage.setItem(SK_KEY,JSON.stringify(t)):localStorage.removeItem(SK_KEY)}catch(e){}}
 function sUi(){const x=ST[lang],ok=stravaOk();
  $("sbtn").textContent=SV.tok?x.disc:x.connect;$("supl").textContent=SV.ok?x.upd:x.upl;$("supl").classList.toggle("ok",!!SV.ok);$("supl").disabled=!!SV.ok;$("supl").hidden=!(W.fit&&SV.tok&&ok);
- $("sbtn2").textContent=x.connect;$("sbtn2").hidden=!(W.fit&&!SV.tok&&ok);
+ $("sbtn2").textContent=x.connect;$("sbtn2").hidden=!(W.fit&&!SV.tok&&ok);$("stest").hidden=!(SV.tok&&ok&&/typetest/.test(location.search));
  $("smsg").textContent=SV.msg||(ok?(SV.tok?x.connected+(SV.tok.name?": "+SV.tok.name:""):""):x.only);
  $("slink").hidden=!SV.link;if(SV.link){$("slink").href=SV.link;$("slink").textContent=x.open}}
 function sConnect(){if(!stravaOk()){SV.msg=ST[lang].only;sUi();return}
@@ -971,6 +971,15 @@ async function sUpload(){const x=ST[lang];if(!W.fit)return;if(!SV.tok){SV.msg=x.
   SV.msg=x.proc}
  catch(e){SV.msg=x.err+": "+e.message}finally{$("supl").disabled=false;sUi()}}
 $("sbtn").onclick=()=>{if(SV.tok){sSave(null);SV.msg="";sUi()}else sConnect()};$("sbtn2").onclick=sConnect;$("supl").onclick=sUpload;
+const TT=["SUMO_SQUAT","PLIE_SQUAT","JUMP_SQUAT","SQUAT_JUMPS","CURTSY_LUNGE","BUTT_KICKS","BUTT_KICK","SKATER_HOPS","SKATER","LATERAL_BOUND","STANDING_OBLIQUE_CRUNCH","STANDING_SIDE_CRUNCH","STANDING_CROSSOVER_CRUNCH","ARM_CIRCLES","TORSO_TWIST","STANDING_TWIST","WOODCHOP","FRONT_KICK","GOOD_MORNING","PUSH_UP","PLANK","MOUNTAIN_CLIMBER","GLUTE_BRIDGE","BICYCLE_CRUNCH","SIT_UP","BURPEE","SUPERMAN","LEG_RAISE","DEAD_BUG","BIRD_DOG","FLUTTER_KICKS","PLANK_JACKS","SHOULDER_TAPS","CRUNCH","REVERSE_CRUNCH","RUSSIAN_TWIST","SIDE_PLANK","KNEE_PUSH_UP","INCHWORM","BEAR_CRAWL"];
+async function sTypeTest(){const tk=await sFresh();if(!tk){alert("Eerst verbinden met Strava");return}
+ const st=Date.now()-TT.length*30000,iso=ms=>new Date(Math.round(ms/1000)*1000).toISOString().replace(".000Z","Z");
+ const sets=TT.map((t,i)=>({exercise_type:t,repetitions:10,duration:20,start_time:iso(st+i*30000)}));
+ const o={version:"1.0",start_time:iso(st),utc_offset:-new Date(st).getTimezoneOffset()*60,elapsed_time:TT.length*30,sets};
+ const fd=new FormData();fd.append("file",new Blob([JSON.stringify(o)],{type:"application/json"}),"types.json");fd.append("data_type","json");fd.append("sport_type","Workout");fd.append("name","LAB160 types test");fd.append("description","Test van Strava exercise types: "+TT.join(", "));fd.append("external_id","lab160-types-"+Date.now());
+ const r=await fetch("/api/strava/upload",{method:"POST",headers:{Authorization:"Bearer "+tk},body:fd}),j=await r.json();
+ SV.msg=j.id_str||j.id?"Types-test geupload, kijk in Strava (verwerken duurt even)":"Mislukt: "+(j.error||j.message||r.status);sUi()}
+$("stest").onclick=sTypeTest;
 sLoad();
 (()=>{const p=new URLSearchParams(location.search),c=p.get("code");if(c&&p.get("scope")&&stravaOk()){SV.noWrite=!/activity:write/.test(p.get("scope"));history.replaceState(null,"",location.pathname);sToken(c)}})();
 
