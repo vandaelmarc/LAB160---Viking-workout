@@ -24,7 +24,22 @@
     "kbgoblet": "name_kbgoblet.mp3",
     "bandpull": "name_bandpull.mp3",
     "bandrow": "name_bandrow.mp3",
-    "bandcurl": "name_bandcurl.mp3"
+    "bandcurl": "name_bandcurl.mp3",
+    "sumo": "name_sumo.mp3",
+    "squatjump": "name_squatjump.mp3",
+    "curtsy": "name_curtsy.mp3",
+    "buttkick": "name_buttkick.mp3",
+    "skater": "name_skater.mp3",
+    "oblique": "name_oblique.mp3",
+    "armcircle": "name_armcircle.mp3",
+    "twist": "name_twist.mp3",
+    "frontkick": "name_frontkick.mp3",
+    "goodmorning": "name_goodmorning.mp3",
+    "plank": "name_plank.mp3",
+    "pushup": "name_pushup.mp3",
+    "climber": "name_climber.mp3",
+    "shouldertap": "name_shouldertap.mp3",
+    "burpee": "name_burpee.mp3"
    },
    "tips": {
     "squat": "tip_squat.mp3",
@@ -56,7 +71,12 @@
     "armcircle": "tip_armcircle.mp3",
     "twist": "tip_twist.mp3",
     "frontkick": "tip_frontkick.mp3",
-    "goodmorning": "tip_goodmorning.mp3"
+    "goodmorning": "tip_goodmorning.mp3",
+    "plank": "tip_plank.mp3",
+    "pushup": "tip_pushup.mp3",
+    "climber": "tip_climber.mp3",
+    "shouldertap": "tip_shouldertap.mp3",
+    "burpee": "tip_burpee.mp3"
    },
    "go": [
     "go_1.mp3",
@@ -269,7 +289,22 @@
     "kbgoblet": "name_kbgoblet.mp3",
     "bandpull": "name_bandpull.mp3",
     "bandrow": "name_bandrow.mp3",
-    "bandcurl": "name_bandcurl.mp3"
+    "bandcurl": "name_bandcurl.mp3",
+    "sumo": "name_sumo.mp3",
+    "squatjump": "name_squatjump.mp3",
+    "curtsy": "name_curtsy.mp3",
+    "buttkick": "name_buttkick.mp3",
+    "skater": "name_skater.mp3",
+    "oblique": "name_oblique.mp3",
+    "armcircle": "name_armcircle.mp3",
+    "twist": "name_twist.mp3",
+    "frontkick": "name_frontkick.mp3",
+    "goodmorning": "name_goodmorning.mp3",
+    "plank": "name_plank.mp3",
+    "pushup": "name_pushup.mp3",
+    "climber": "name_climber.mp3",
+    "shouldertap": "name_shouldertap.mp3",
+    "burpee": "name_burpee.mp3"
    },
    "tips": {
     "squat": "tip_squat.mp3",
@@ -301,7 +336,12 @@
     "armcircle": "tip_armcircle.mp3",
     "twist": "tip_twist.mp3",
     "frontkick": "tip_frontkick.mp3",
-    "goodmorning": "tip_goodmorning.mp3"
+    "goodmorning": "tip_goodmorning.mp3",
+    "plank": "tip_plank.mp3",
+    "pushup": "tip_pushup.mp3",
+    "climber": "tip_climber.mp3",
+    "shouldertap": "tip_shouldertap.mp3",
+    "burpee": "tip_burpee.mp3"
    },
    "go": [
     "go_1.mp3",
@@ -514,7 +554,22 @@
     "kbgoblet": "name_kbgoblet.mp3",
     "bandpull": "name_bandpull.mp3",
     "bandrow": "name_bandrow.mp3",
-    "bandcurl": "name_bandcurl.mp3"
+    "bandcurl": "name_bandcurl.mp3",
+    "sumo": "name_sumo.mp3",
+    "squatjump": "name_squatjump.mp3",
+    "curtsy": "name_curtsy.mp3",
+    "buttkick": "name_buttkick.mp3",
+    "skater": "name_skater.mp3",
+    "oblique": "name_oblique.mp3",
+    "armcircle": "name_armcircle.mp3",
+    "twist": "name_twist.mp3",
+    "frontkick": "name_frontkick.mp3",
+    "goodmorning": "name_goodmorning.mp3",
+    "plank": "name_plank.mp3",
+    "pushup": "name_pushup.mp3",
+    "climber": "name_climber.mp3",
+    "shouldertap": "name_shouldertap.mp3",
+    "burpee": "name_burpee.mp3"
    },
    "tips": {
     "squat": "tip_squat.mp3",
@@ -546,7 +601,12 @@
     "armcircle": "tip_armcircle.mp3",
     "twist": "tip_twist.mp3",
     "frontkick": "tip_frontkick.mp3",
-    "goodmorning": "tip_goodmorning.mp3"
+    "goodmorning": "tip_goodmorning.mp3",
+    "plank": "tip_plank.mp3",
+    "pushup": "tip_pushup.mp3",
+    "climber": "tip_climber.mp3",
+    "shouldertap": "tip_shouldertap.mp3",
+    "burpee": "tip_burpee.mp3"
    },
    "go": [
     "go_1.mp3",
@@ -759,7 +819,22 @@
     "kbgoblet": "name_kbgoblet.mp3",
     "bandpull": "name_bandpull.mp3",
     "bandrow": "name_bandrow.mp3",
-    "bandcurl": "name_bandcurl.mp3"
+    "bandcurl": "name_bandcurl.mp3",
+    "sumo": "name_sumo.mp3",
+    "squatjump": "name_squatjump.mp3",
+    "curtsy": "name_curtsy.mp3",
+    "buttkick": "name_buttkick.mp3",
+    "skater": "name_skater.mp3",
+    "oblique": "name_oblique.mp3",
+    "armcircle": "name_armcircle.mp3",
+    "twist": "name_twist.mp3",
+    "frontkick": "name_frontkick.mp3",
+    "goodmorning": "name_goodmorning.mp3",
+    "plank": "name_plank.mp3",
+    "pushup": "name_pushup.mp3",
+    "climber": "name_climber.mp3",
+    "shouldertap": "name_shouldertap.mp3",
+    "burpee": "name_burpee.mp3"
    },
    "tips": {
     "squat": "tip_squat.mp3",
@@ -791,7 +866,12 @@
     "armcircle": "tip_armcircle.mp3",
     "twist": "tip_twist.mp3",
     "frontkick": "tip_frontkick.mp3",
-    "goodmorning": "tip_goodmorning.mp3"
+    "goodmorning": "tip_goodmorning.mp3",
+    "plank": "tip_plank.mp3",
+    "pushup": "tip_pushup.mp3",
+    "climber": "tip_climber.mp3",
+    "shouldertap": "tip_shouldertap.mp3",
+    "burpee": "tip_burpee.mp3"
    },
    "go": [
     "go_1.mp3",
