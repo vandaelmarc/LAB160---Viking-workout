@@ -392,10 +392,10 @@ function draw(p,dt){
   return {d:proj(W(Lg.kn)).d,svg:K.o+K.f+footSvg(an,s,pitch)}};
  const tw=(p.tw||0)*R,sTt=Math.sin(VY-tw),cTt=Math.cos(VY-tw),wct=.5+.5*cTt;
  const sh=s=>add(hipW,[s*SHW*Math.cos(tw),192*cl,192*sl+s*SHW*Math.sin(tw)]);
- const armSvg=(A,s)=>{const K={o:"",f:""},a=A.ab*R,f=A.fw*R,f2=(A.fw+A.el)*R,S0=sh(s);
+ const armSvg=(A,s)=>{const K={o:"",f:""},a=A.ab*R,a2=(A.ab2===undefined?A.ab:A.ab2)*R,f=A.fw*R,f2=(A.fw+A.el)*R,S0=sh(s);
   const e=add(S0,[U*s*Math.sin(a),-U*Math.cos(a)*Math.cos(f),U*Math.cos(a)*Math.sin(f)]);
-  const w=add(e,[FAL*s*Math.sin(a),-FAL*Math.cos(a)*Math.cos(f2),FAL*Math.cos(a)*Math.sin(f2)]);
-  const h=add(w,[HND*s*Math.sin(a),-HND*Math.cos(a)*Math.cos(f2),HND*Math.cos(a)*Math.sin(f2)]);
+  const w=add(e,[FAL*s*Math.sin(a2),-FAL*Math.cos(a2)*Math.cos(f2),FAL*Math.cos(a2)*Math.sin(f2)]);
+  const h=add(w,[HND*s*Math.sin(a2),-HND*Math.cos(a2)*Math.cos(f2),HND*Math.cos(a2)*Math.sin(f2)]);
   HP[s]=[(w[0]+h[0])/2,(w[1]+h[1])/2,(w[2]+h[2])/2];const sd=s<0?"L":"R";limb(proj(S0),proj(e),14,10.6,1.8,PS,K,[{k:"delt",t0:0,t1:.45,w:.85},{k:"arm",t0:.3,t1:.9,w:.55}],sd);limb(proj(e),proj(w),10.6,7.2,1.4,PS,K);limb(proj(w),proj(h),8.2,6.6,2.2,PS,K);
   return K.o+K.f};
  // positie van hoofd en vlechten
@@ -479,7 +479,7 @@ boxing:{nl:{how:"Sta met zachte knieën en je vuisten voor je kin. Stoot om en o
 // ---------- keyframes ----------
 const side2=(f)=>[f("L"),f("R")];
 const RL=(side)=>{const fr={ab:3,fl:74,kn:86,ab2:3,pt:0},bk={ab:3,fl:-18,kn:104,ab2:3,pt:52};return mk({lean:8,L:side==="L"?bk:fr,R:side==="R"?bk:fr,AL:{ab:14,fw:55,el:120},AR:{ab:14,fw:55,el:120}})};
-const SL=(side)=>{const bent={ab:68,fl:0,kn:0,ab2:0},str={ab:47,fl:0,kn:0,ab2:47};return mk({lean:14,L:side==="L"?bent:str,R:side==="R"?bent:str,AL:{ab:20,fw:60,el:115},AR:{ab:20,fw:60,el:115}})};
+const SL=(side)=>{const bent={ab:55,fl:36,kn:36,ab2:0},str={ab:43,fl:0,kn:0,ab2:43},ar={ab:-6,fw:38,el:112};return mk({lean:24,tilt:-4,L:side==="L"?bent:str,R:side==="R"?bent:str,AL:ar,AR:ar})};
 const KB=(side)=>{const k={ab:4,fl:-40,kn:16,ab2:4};return mk({lean:14,L:side==="L"?k:{},R:side==="R"?k:{},AL:{ab:8,fw:78,el:0},AR:{ab:8,fw:78,el:0}})};
 const CR=(side)=>{const k={ab:12,fl:88,kn:104,ab2:10};return mk({lean:22,L:side==="L"?k:{},R:side==="R"?k:{},AL:{ab:-12,fw:35,el:120},AR:{ab:-12,fw:35,el:120}})};
 const SJ=(side)=>mk({L:side==="L"?{ab:24,ab2:24}:{},R:side==="R"?{ab:24,ab2:24}:{},AL:{ab:158,fw:0,el:0},AR:{ab:158,fw:0,el:0}});
@@ -535,7 +535,8 @@ const KBA={ab:-12},HG=(o)=>Object.assign({ab:6,fw:0,el:6},o);
 const arms2=(o)=>({AL:HG(o),AR:HG(o)});
 const HIN={ab:4,fl:26,kn:44,ab2:4};
 EX.dbcurl={keys:[{t:0,p:mk(arms2({fw:0,el:8}))},{t:.5,p:mk(arms2({fw:10,el:142}))},{t:1,p:mk(arms2({fw:0,el:8}))}],prop:"db"};
-EX.dbpress={keys:[{t:0,p:mk(arms2({ab:30,fw:30,el:150}))},{t:.5,p:mk(arms2({ab:12,fw:160,el:14}))},{t:1,p:mk(arms2({ab:30,fw:30,el:150}))}],prop:"db"};
+const DP0=mk(arms2({ab:60,fw:6,el:0,ab2:180})),DP1=mk(arms2({ab:152,fw:0,el:0,ab2:176}));
+EX.dbpress={keys:[{t:0,p:DP0},{t:.5,p:DP1},{t:1,p:DP0}],prop:"db"};
 EX.dbrow={keys:[{t:0,p:mk(Object.assign({lean:62,L:HIN,R:HIN},arms2({fw:0,el:0})))},{t:.5,p:mk(Object.assign({lean:62,L:HIN,R:HIN},arms2({fw:-52,el:52})))},{t:1,p:mk(Object.assign({lean:62,L:HIN,R:HIN},arms2({fw:0,el:0})))}],prop:"db"};
 EX.dblat={keys:[{t:0,p:mk(arms2({ab:8,fw:0,el:8}))},{t:.5,p:mk(arms2({ab:86,fw:0,el:8}))},{t:1,p:mk(arms2({ab:8,fw:0,el:8}))}],prop:"db",pax:"z"};
 const RDL0={ab:3,fl:8,kn:16,ab2:3},RDL1={ab:3,fl:20,kn:34,ab2:3};
@@ -551,7 +552,7 @@ EX.bandrow={keys:[{t:0,p:mk({AL:{ab:-4,fw:88,el:2},AR:{ab:-4,fw:88,el:2}})},{t:.
 EX.bandcurl={keys:[{t:0,p:mk(arms2({fw:0,el:8}))},{t:.5,p:mk(arms2({fw:10,el:142}))},{t:1,p:mk(arms2({fw:0,el:8}))}],prop:"bandcurl"};
 EX.dbcurl.act=EX.bandcurl.act=p=>{const e=cl01(p.AL.el/142);return{arm:.25+.75*e,core:.2,delt:.12+.1*e}};
 EX.dbcurl.m=EX.bandcurl.m=["arm","core"];
-EX.dbpress.act=p=>{const e=cl01((p.AL.fw-30)/130);return{delt:.3+.7*e,arm:.2+.5*e,core:.3}};
+EX.dbpress.act=p=>{const e=cl01((p.AL.ab-60)/92);return{delt:.3+.7*e,arm:.2+.5*e,core:.3}};
 EX.dbpress.m=["delt","arm","core"];
 EX.dbrow.act=p=>{const e=cl01(-p.AL.fw/52);return{back:.35+.65*e,arm:.25+.5*e,delt:.2+.4*e,core:.35,ham:.2,glute:.2}};
 EX.dbrow.m=["back","arm","delt"];
