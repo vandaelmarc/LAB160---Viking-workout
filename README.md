@@ -1,47 +1,40 @@
 # LAB160 Viking Workout
 
-Eigen workout-app om naar een groot scherm te casten (Chrome, "cast tab"), met Viking Claire als avatar, hartslag via Bluetooth en export naar Strava.
+Eigen workout-app om naar een groot scherm te casten (Chrome, "cast tab"). Claire, een zelfgemaakte SVG-avatar, doet de oefeningen voor. Hartslag via Bluetooth, export naar Strava.
 
-- `public/` is de site (één `index.html`, beelden in `public/img/`, icoon in `public/assets/`).
-- `functions/api/strava/` zijn vier kleine Cloudflare Pages Functions voor de Strava-koppeling. Het Client Secret staat alleen daar, nooit in de pagina.
+Live: https://lab160-workout.pages.dev
 
-## Online zetten op Cloudflare Pages
+## Opbouw
 
-1. Cloudflare, Workers & Pages, Create, Pages, **Connect to Git**, kies deze repo.
-2. Projectnaam: `lab160-workout` (dan wordt het adres `https://lab160-workout.pages.dev`).
-3. Build command: leeg laten. Build output directory: `public`. Opslaan en deployen.
-4. Project, Settings, Variables and Secrets, voeg toe en kies **Secret** (encrypted): `STRAVA_CLIENT_SECRET` = het Client Secret van je Strava-app. Deploy daarna opnieuw (Deployments, Retry).
-5. Strava, Settings, My API Application: Website `https://lab160-workout.pages.dev`, Authorization Callback Domain `lab160-workout.pages.dev`.
+- `public/index.html`: de hele app (één bestand). Foto's in `public/img/`, stemclips in `public/audio/<taal>/`.
+- `functions/api/strava/`: vier kleine Cloudflare Pages Functions voor de Strava-koppeling. Het Client Secret staat alleen daar.
+- `voice/`: script en generator (`make.mjs`) voor de ElevenLabs-stemclips van Claire. De API-sleutel staat in `.env` (staat in `.gitignore`, nooit committen).
 
-Het Client ID (309915) is openbaar en staat in `public/index.html`. Heb je een andere projectnaam gekozen, pas dan het callback-domein bij Strava aan.
+## Online zetten (Cloudflare Pages)
+
+1. Cloudflare, Pages, **Connect to Git**, kies deze repo. Projectnaam `lab160-workout`, build command leeg, output directory `public`.
+2. Settings, Variables and Secrets: secret `STRAVA_CLIENT_SECRET`. Daarna opnieuw deployen.
+3. Strava, My API Application: Website `https://lab160-workout.pages.dev`, callback-domein `lab160-workout.pages.dev`. Het Client ID (309915) is openbaar.
 
 ## Gebruik
 
-1. **Kies je workout** op de startpagina: duur (10, 20 of 30 min), niveau (rustig, gemiddeld, stevig) en soort training (intervallen of Zone 2).
-   - Rustig: 30 s werk, 30 s rust, zonder sprongen (9 oefeningen). Gemiddeld: 40/20. Stevig: 45/15 met sneller tempo.
-   - Zone 2: lichte oefeningen, 50 s werk en 10 s rust, trager tempo. Met een gekoppelde hartslagmeter zegt de app "iets rustiger" of "iets sneller" zodra je buiten 60 tot 70% van je maximale hartslag komt.
-2. **Start workout** of **Start op groot scherm** (meteen volledig scherm, handig om te casten: Chrome, menu, Opslaan, delen en casten, Casten).
-3. In het scherm: grote timerbalk onderaan met digitale timer, hartslag linksonder, uitleg (beeld, spieren, veelgemaakte fouten) rechts.
-4. Toetsen: spatie = pauze, pijl rechts = overslaan, pijl links = terug, M = geluid, F = volledig scherm.
-5. Na afloop: FIT-bestand downloaden of naar Strava uploaden (alleen voor jezelf zolang de Strava-app in Single Player Mode staat). De oefeningen met herhalingen en je hartslag gaan mee; je ziet ze in de Strava-app. Schaduwboksen heeft geen Strava-oefening en telt enkel in tijd en hartslag mee.
+- **Kies je workout:** duur (10 tot 60 min), niveau (rustig, gemiddeld, stevig, waanzin), programma (hele lichaam, benen, armen, buik en core, cardio), materiaal (halters, kettlebell, elastiek) en soort (intervallen of Zone 2 met hartslag).
+- **Start op groot scherm** gaat meteen naar volledig scherm. Op iPhone is dat een eigen schermvullende weergave met knoppen onderaan.
+- **Oefeningen bekijken** opent de bibliotheek: filters, miniaturen, animatie en uitleg per oefening.
+- Toetsen: spatie pauze, pijlen vooruit en terug, M geluid, F volledig scherm, V verteller.
+- Na afloop: FIT-bestand of upload naar Strava (alleen voor jezelf zolang de Strava-app in Single Player Mode staat).
+- Hartslag koppelen werkt in Chrome of Edge (Web Bluetooth), bijvoorbeeld met HeartCast voor een Apple Watch.
 
-Hartslag koppelen werkt in Chrome of Edge op computer of Android (Web Bluetooth), bijvoorbeeld met een Apple Watch via een relay-app zoals HeartCast.
+Talen: NL, EN, FR, DE. Alle teksten staan in `public/index.html` (`TEXT`, `UI`, `INFO` e.a.).
 
-## Materiaal
+## Strava-oefentypes
 
-Op de startpagina kies je wat je hebt (halters, kettlebell, elastiek). De app voegt er 10 extra oefeningen mee toe aan de training; zonder keuze blijft het lichaamsgewicht. In de animatie tekent Claire het materiaal mee.
+Sets gaan naar Strava met een `exercise_type`; die moet exact een bekende naam zijn, anders toont Strava "Unknown". Zonder `?typetest=1` gebeurt er niets extra. Met `?typetest=1` verschijnt een testknop die één activiteit met kandidaat-namen uploadt, zodat je ze daarna kunt uitlezen.
 
-## Programma's
-
-Kies hele lichaam, benen, armen en schouders, buik en core of cardio. De app combineert het programma met je niveau, je duur en het materiaal dat je hebt.
-
-## Talen
-
-NL, EN, FR en DE. Alle teksten staan in `public/index.html` (objecten `TEXT`, `UI`, `WT`, `HT`, `ST`, `PANEL`, `INFO`).
+Herkend: Air Squat, Jumping Jacks, High Knees, Reverse Lunge, Side Lunge, Donkey Kicks, Elbow to Knee, Standing Calf Raise, Kettlebell Swing, Goblet Squat, Sumo Squat, Curtsy Lunge, Arm Circles, Good Morning, Mountain Climber, Burpee, Plank Hold, Plank Shoulder Tap, Diamond Push Up, Oblique Crunch, Russian Twist.
 
 ## Nog te doen
 
-- Meer programma's (bijvoorbeeld rug en houding, stretch) en eigen programma's samenstellen.
-- Foto's (uitlegvak) voor de 10 nieuwste oefeningen genereren.
-- Controleren of Strava alle nieuwe oefennamen herkent (halters, kettlebell, elastiek); onbekende namen tonen daar als 'Unknown'.
-- Eigen stem van Claire in plaats van de spraaksynthese van de browser.
+- Stem van Claire voor de nieuwste oefeningen (ElevenLabs-credits zijn bijna op).
+- Meer programma's (rug en houding, stretch) en eigen programma's.
+- Controleren op echte hardware: tablet, tv en iPhone.
