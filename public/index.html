@@ -130,7 +130,7 @@ button.strava.ok,.wend .ctl button.strava.ok,.card button.strava.ok{background:#
 .wrap:fullscreen .info img{max-height:34vh;width:auto;max-width:100%;margin:0 auto;object-fit:contain}
 .wrap:fullscreen .info summary{font-size:clamp(20px,2.8vh,32px)}.wrap:fullscreen .info p,.wrap:fullscreen .info ul{font-size:clamp(15px,2vh,24px)}.wrap:fullscreen .info h4{font-size:clamp(12px,1.5vh,17px)}.wrap:fullscreen .info .chips{font-size:clamp(14px,1.9vh,22px)}
 .libbar{display:flex;justify-content:center;margin:26px 0 8px}.libbtn{background:#ffffff1f;color:#fff;border:1.5px solid #ffffff55;border-radius:999px;padding:14px 28px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}.libbtn:hover{background:#ffffff33}
-.libtop{display:none;margin:18px 0 6px;color:#fff}.libtop h2{margin:8px 0 2px;font-size:30px;letter-spacing:-.02em}.libtop p{margin:0;opacity:.75}.libback{background:none;border:0;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;padding:6px 0}
+.libtop{display:none;margin:18px 0 6px;color:#fff}.libtop .libbtn{margin-bottom:6px}.libtop h2{margin:8px 0 2px;font-size:30px;letter-spacing:-.02em}.libtop p{margin:0;opacity:.75}.libback{background:none;border:0;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;padding:6px 0}
 .libwrap{display:none;margin-top:20px}.libf{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.libf button{background:#ffffff1f;color:#fff;border:1px solid #ffffff40;border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.libf button.on{background:#fff;color:var(--ink);border-color:#fff}
 .libgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.lt{background:#ffffff14;border:1.5px solid #ffffff2e;border-radius:18px;padding:8px;color:#fff;font:inherit;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:8px}.lt:hover{background:#ffffff24}.lt.on{border-color:#fff;background:#ffffff30}.lt img,.lt .ph{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#ffffff12;display:block}.lt b{font-size:14px;padding:0 4px 4px;line-height:1.25}
 body:not(.lb):not(.wk) main>.wrap,body:not(.lb):not(.wk) main>.ctl,body:not(.lb):not(.wk) #wkeys{display:none}body.lb #hero,body.lb #setup,body.lb #libbar{display:none}body.lb .libtop,body.lb .libwrap{display:block}body.wk .libbar,body.wk .libtop,body.wk .libwrap{display:none}.exsel{display:none!important}
@@ -174,7 +174,7 @@ footer#foot{margin-top:48px;color:#ffffff80;font-size:13px}footer#foot a{color:#
  </div>
 </section>
 <div class="libbar libhead" id="libbar"><button id="libopen" class="libbtn"></button></div>
-<div class="libtop" id="libtop"><button id="libback" class="libback"></button><h2 id="libh"></h2><p id="libsub"></p></div>
+<div class="libtop" id="libtop"><button id="libback" class="libbtn"></button><h2 id="libh"></h2><p id="libsub"></p></div>
 <div class="wrap">
 <section class="stage">
   <div class="top"><div class="hud"><div class="ex" id="exname"></div><div class="cue" id="cue"></div><div class="mus" id="mus"></div></div>
@@ -721,7 +721,7 @@ const LIBL={nl:{open:"Oefeningen bekijken",back:"Terug",title:"Oefeningen",sub:"
 const FLOORX=["plank","pushup","climber","shouldertap","burpee"];
 let libF="all";
 function libMatch(e,f){if(f==="all")return true;if(f==="floor")return FLOORX.includes(e);if(EQ[f])return EQ[f].includes(e);const p=PROG[f];return !!p&&(p.b.includes(e)||p.x.includes(e))}
-function libUi(){const L=LIBL[lang],N=PRN[lang].n;$("libopen").textContent=L.open+"  ›";$("libback").textContent="‹ "+L.back;$("libh").textContent=L.title;$("libsub").textContent=L.sub;
+function libUi(){const L=LIBL[lang],N=PRN[lang].n;$("libopen").textContent=L.open+"  ›";$("libback").textContent="‹  "+L.back;$("libh").textContent=L.title;$("libsub").textContent=L.sub;
  const fs=[["all",L.all],["legs",N.legs],["arms",N.arms],["core",N.core],["cardio",N.cardio],["floor",L.floor],["db",L.db],["kb",L.kb],["band",L.band]];
  $("libf").innerHTML=fs.map(([k,n])=>`<button data-f="${k}" class="${k===libF?"on":""}">${n}</button>`).join("");
  for(const b of $("libf").children)b.onclick=()=>{libF=b.dataset.f;libUi()};
