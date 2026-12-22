@@ -42,5 +42,6 @@ NL, EN, FR en DE. Alle teksten staan in `public/index.html` (objecten `TEXT`, `U
 ## Nog te doen
 
 - Meer programma's (bijvoorbeeld rug en houding, stretch) en eigen programma's samenstellen.
+- Foto's (uitlegvak) voor de 10 nieuwste oefeningen genereren.
 - Controleren of Strava alle nieuwe oefennamen herkent (halters, kettlebell, elastiek); onbekende namen tonen daar als 'Unknown'.
 - Eigen stem van Claire in plaats van de spraaksynthese van de browser.

@@ -46,7 +46,17 @@
     "kbgoblet": "tip_kbgoblet.mp3",
     "bandpull": "tip_bandpull.mp3",
     "bandrow": "tip_bandrow.mp3",
-    "bandcurl": "tip_bandcurl.mp3"
+    "bandcurl": "tip_bandcurl.mp3",
+    "sumo": "tip_sumo.mp3",
+    "squatjump": "tip_squatjump.mp3",
+    "curtsy": "tip_curtsy.mp3",
+    "buttkick": "tip_buttkick.mp3",
+    "skater": "tip_skater.mp3",
+    "oblique": "tip_oblique.mp3",
+    "armcircle": "tip_armcircle.mp3",
+    "twist": "tip_twist.mp3",
+    "frontkick": "tip_frontkick.mp3",
+    "goodmorning": "tip_goodmorning.mp3"
    },
    "go": [
     "go_1.mp3",
@@ -112,7 +122,15 @@
     "jokes_19.mp3",
     "jokes_20.mp3",
     "jokes_21.mp3",
-    "jokes_22.mp3"
+    "jokes_22.mp3",
+    "jokes_23.mp3",
+    "jokes_24.mp3",
+    "jokes_25.mp3",
+    "jokes_26.mp3",
+    "jokes_27.mp3",
+    "jokes_28.mp3",
+    "jokes_29.mp3",
+    "jokes_30.mp3"
    ],
    "fun": [
     "fun_1.mp3",
@@ -123,7 +141,11 @@
     "fun_6.mp3",
     "fun_7.mp3",
     "fun_8.mp3",
-    "fun_9.mp3"
+    "fun_9.mp3",
+    "fun_10.mp3",
+    "fun_11.mp3",
+    "fun_12.mp3",
+    "fun_13.mp3"
    ],
    "cheer": [
     "cheer_1.mp3",
@@ -135,7 +157,19 @@
     "cheer_7.mp3",
     "cheer_8.mp3",
     "cheer_9.mp3",
-    "cheer_10.mp3"
+    "cheer_10.mp3",
+    "cheer_11.mp3",
+    "cheer_12.mp3",
+    "cheer_13.mp3",
+    "cheer_14.mp3",
+    "cheer_15.mp3",
+    "cheer_16.mp3",
+    "cheer_17.mp3",
+    "cheer_18.mp3",
+    "cheer_19.mp3",
+    "cheer_20.mp3",
+    "cheer_21.mp3",
+    "cheer_22.mp3"
    ],
    "sg_first": [
     "sg_first_1.mp3",
@@ -190,7 +224,15 @@
     "sg_shout_19.mp3",
     "sg_shout_20.mp3",
     "sg_shout_21.mp3",
-    "sg_shout_22.mp3"
+    "sg_shout_22.mp3",
+    "sg_shout_23.mp3",
+    "sg_shout_24.mp3",
+    "sg_shout_25.mp3",
+    "sg_shout_26.mp3",
+    "sg_shout_27.mp3",
+    "sg_shout_28.mp3",
+    "sg_shout_29.mp3",
+    "sg_shout_30.mp3"
    ],
    "sg_jokes": [
     "sg_jokes_1.mp3",
@@ -249,7 +291,17 @@
     "kbgoblet": "tip_kbgoblet.mp3",
     "bandpull": "tip_bandpull.mp3",
     "bandrow": "tip_bandrow.mp3",
-    "bandcurl": "tip_bandcurl.mp3"
+    "bandcurl": "tip_bandcurl.mp3",
+    "sumo": "tip_sumo.mp3",
+    "squatjump": "tip_squatjump.mp3",
+    "curtsy": "tip_curtsy.mp3",
+    "buttkick": "tip_buttkick.mp3",
+    "skater": "tip_skater.mp3",
+    "oblique": "tip_oblique.mp3",
+    "armcircle": "tip_armcircle.mp3",
+    "twist": "tip_twist.mp3",
+    "frontkick": "tip_frontkick.mp3",
+    "goodmorning": "tip_goodmorning.mp3"
    },
    "go": [
     "go_1.mp3",
@@ -315,7 +367,15 @@
     "jokes_19.mp3",
     "jokes_20.mp3",
     "jokes_21.mp3",
-    "jokes_22.mp3"
+    "jokes_22.mp3",
+    "jokes_23.mp3",
+    "jokes_24.mp3",
+    "jokes_25.mp3",
+    "jokes_26.mp3",
+    "jokes_27.mp3",
+    "jokes_28.mp3",
+    "jokes_29.mp3",
+    "jokes_30.mp3"
    ],
    "fun": [
     "fun_1.mp3",
@@ -326,7 +386,11 @@
     "fun_6.mp3",
     "fun_7.mp3",
     "fun_8.mp3",
-    "fun_9.mp3"
+    "fun_9.mp3",
+    "fun_10.mp3",
+    "fun_11.mp3",
+    "fun_12.mp3",
+    "fun_13.mp3"
    ],
    "cheer": [
     "cheer_1.mp3",
@@ -338,7 +402,19 @@
     "cheer_7.mp3",
     "cheer_8.mp3",
     "cheer_9.mp3",
-    "cheer_10.mp3"
+    "cheer_10.mp3",
+    "cheer_11.mp3",
+    "cheer_12.mp3",
+    "cheer_13.mp3",
+    "cheer_14.mp3",
+    "cheer_15.mp3",
+    "cheer_16.mp3",
+    "cheer_17.mp3",
+    "cheer_18.mp3",
+    "cheer_19.mp3",
+    "cheer_20.mp3",
+    "cheer_21.mp3",
+    "cheer_22.mp3"
    ],
    "sg_first": [
     "sg_first_1.mp3",
@@ -393,7 +469,15 @@
     "sg_shout_19.mp3",
     "sg_shout_20.mp3",
     "sg_shout_21.mp3",
-    "sg_shout_22.mp3"
+    "sg_shout_22.mp3",
+    "sg_shout_23.mp3",
+    "sg_shout_24.mp3",
+    "sg_shout_25.mp3",
+    "sg_shout_26.mp3",
+    "sg_shout_27.mp3",
+    "sg_shout_28.mp3",
+    "sg_shout_29.mp3",
+    "sg_shout_30.mp3"
    ],
    "sg_jokes": [
     "sg_jokes_1.mp3",
@@ -452,7 +536,17 @@
     "kbgoblet": "tip_kbgoblet.mp3",
     "bandpull": "tip_bandpull.mp3",
     "bandrow": "tip_bandrow.mp3",
-    "bandcurl": "tip_bandcurl.mp3"
+    "bandcurl": "tip_bandcurl.mp3",
+    "sumo": "tip_sumo.mp3",
+    "squatjump": "tip_squatjump.mp3",
+    "curtsy": "tip_curtsy.mp3",
+    "buttkick": "tip_buttkick.mp3",
+    "skater": "tip_skater.mp3",
+    "oblique": "tip_oblique.mp3",
+    "armcircle": "tip_armcircle.mp3",
+    "twist": "tip_twist.mp3",
+    "frontkick": "tip_frontkick.mp3",
+    "goodmorning": "tip_goodmorning.mp3"
    },
    "go": [
     "go_1.mp3",
@@ -518,7 +612,15 @@
     "jokes_19.mp3",
     "jokes_20.mp3",
     "jokes_21.mp3",
-    "jokes_22.mp3"
+    "jokes_22.mp3",
+    "jokes_23.mp3",
+    "jokes_24.mp3",
+    "jokes_25.mp3",
+    "jokes_26.mp3",
+    "jokes_27.mp3",
+    "jokes_28.mp3",
+    "jokes_29.mp3",
+    "jokes_30.mp3"
    ],
    "fun": [
     "fun_1.mp3",
@@ -529,7 +631,11 @@
     "fun_6.mp3",
     "fun_7.mp3",
     "fun_8.mp3",
-    "fun_9.mp3"
+    "fun_9.mp3",
+    "fun_10.mp3",
+    "fun_11.mp3",
+    "fun_12.mp3",
+    "fun_13.mp3"
    ],
    "cheer": [
     "cheer_1.mp3",
@@ -541,7 +647,19 @@
     "cheer_7.mp3",
     "cheer_8.mp3",
     "cheer_9.mp3",
-    "cheer_10.mp3"
+    "cheer_10.mp3",
+    "cheer_11.mp3",
+    "cheer_12.mp3",
+    "cheer_13.mp3",
+    "cheer_14.mp3",
+    "cheer_15.mp3",
+    "cheer_16.mp3",
+    "cheer_17.mp3",
+    "cheer_18.mp3",
+    "cheer_19.mp3",
+    "cheer_20.mp3",
+    "cheer_21.mp3",
+    "cheer_22.mp3"
    ],
    "sg_first": [
     "sg_first_1.mp3",
@@ -596,7 +714,15 @@
     "sg_shout_19.mp3",
     "sg_shout_20.mp3",
     "sg_shout_21.mp3",
-    "sg_shout_22.mp3"
+    "sg_shout_22.mp3",
+    "sg_shout_23.mp3",
+    "sg_shout_24.mp3",
+    "sg_shout_25.mp3",
+    "sg_shout_26.mp3",
+    "sg_shout_27.mp3",
+    "sg_shout_28.mp3",
+    "sg_shout_29.mp3",
+    "sg_shout_30.mp3"
    ],
    "sg_jokes": [
     "sg_jokes_1.mp3",
@@ -655,7 +781,17 @@
     "kbgoblet": "tip_kbgoblet.mp3",
     "bandpull": "tip_bandpull.mp3",
     "bandrow": "tip_bandrow.mp3",
-    "bandcurl": "tip_bandcurl.mp3"
+    "bandcurl": "tip_bandcurl.mp3",
+    "sumo": "tip_sumo.mp3",
+    "squatjump": "tip_squatjump.mp3",
+    "curtsy": "tip_curtsy.mp3",
+    "buttkick": "tip_buttkick.mp3",
+    "skater": "tip_skater.mp3",
+    "oblique": "tip_oblique.mp3",
+    "armcircle": "tip_armcircle.mp3",
+    "twist": "tip_twist.mp3",
+    "frontkick": "tip_frontkick.mp3",
+    "goodmorning": "tip_goodmorning.mp3"
    },
    "go": [
     "go_1.mp3",
@@ -721,7 +857,15 @@
     "jokes_19.mp3",
     "jokes_20.mp3",
     "jokes_21.mp3",
-    "jokes_22.mp3"
+    "jokes_22.mp3",
+    "jokes_23.mp3",
+    "jokes_24.mp3",
+    "jokes_25.mp3",
+    "jokes_26.mp3",
+    "jokes_27.mp3",
+    "jokes_28.mp3",
+    "jokes_29.mp3",
+    "jokes_30.mp3"
    ],
    "fun": [
     "fun_1.mp3",
@@ -732,7 +876,11 @@
     "fun_6.mp3",
     "fun_7.mp3",
     "fun_8.mp3",
-    "fun_9.mp3"
+    "fun_9.mp3",
+    "fun_10.mp3",
+    "fun_11.mp3",
+    "fun_12.mp3",
+    "fun_13.mp3"
    ],
    "cheer": [
     "cheer_1.mp3",
@@ -744,7 +892,19 @@
     "cheer_7.mp3",
     "cheer_8.mp3",
     "cheer_9.mp3",
-    "cheer_10.mp3"
+    "cheer_10.mp3",
+    "cheer_11.mp3",
+    "cheer_12.mp3",
+    "cheer_13.mp3",
+    "cheer_14.mp3",
+    "cheer_15.mp3",
+    "cheer_16.mp3",
+    "cheer_17.mp3",
+    "cheer_18.mp3",
+    "cheer_19.mp3",
+    "cheer_20.mp3",
+    "cheer_21.mp3",
+    "cheer_22.mp3"
    ],
    "sg_first": [
     "sg_first_1.mp3",
@@ -799,7 +959,15 @@
     "sg_shout_19.mp3",
     "sg_shout_20.mp3",
     "sg_shout_21.mp3",
-    "sg_shout_22.mp3"
+    "sg_shout_22.mp3",
+    "sg_shout_23.mp3",
+    "sg_shout_24.mp3",
+    "sg_shout_25.mp3",
+    "sg_shout_26.mp3",
+    "sg_shout_27.mp3",
+    "sg_shout_28.mp3",
+    "sg_shout_29.mp3",
+    "sg_shout_30.mp3"
    ],
    "sg_jokes": [
     "sg_jokes_1.mp3",

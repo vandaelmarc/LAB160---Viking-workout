@@ -65,7 +65,15 @@
    "[whispers] Als niemand kijkt, mag je stiekem iets rustiger. [laughs] Grapje. Ik kijk altijd.",
    "Weet je hoeveel calorieën lachen verbrandt? Ik ook niet, maar we proberen het toch.",
    "Er zijn twee soorten mensen: zij die nu trainen, en zij die in de zetel zitten. Jij bent de goeie soort.",
-   "Als je tablet nu omvalt, val ik ook om. Dus doe voorzichtig met me."
+   "Als je tablet nu omvalt, val ik ook om. Dus doe voorzichtig met me.",
+   "[playfully] Ik zou met je meedoen, maar ik heb geen knieën. Voordelen van tekenen.",
+   "Weet je wat een Viking zegt na zijn training? Geen idee, hij ligt nog op de grond.",
+   "[laughs] Mijn vlechten wegen meer dan jouw halters. Dat is geen compliment voor de halters.",
+   "Zweet is gewoon je lichaam dat applaudisseert. Hoor je dat?",
+   "[whispers] Niemand kijkt. Maar als ze keken, zouden ze onder de indruk zijn.",
+   "Ik tel mee, maar ik ben eerlijk gezegd al drie herhalingen kwijt.",
+   "[laughs] Ik ben maar een tekening, en ik word al moe van jou kijken.",
+   "Als dit makkelijk was, deed iedereen het. En dan was er geen plek op je tv."
   ],
   "fun": [
    "[shouting] Hú! [shouting] Hú! [shouting] Hú!",
@@ -76,7 +84,11 @@
    "[whistles a marching tune] Links, rechts, links!",
    "[shouting] Hú! [laughs] Daar krijg ik nooit genoeg van.",
    "[whistles] Dat fluitje was voor jou.",
-   "[hums] Mmm... dat liedje zit al de hele dag in mijn hoofd."
+   "[hums] Mmm... dat liedje zit al de hele dag in mijn hoofd.",
+   "[whistles] Fluit-fluit, daar gaan we!",
+   "[shouting] Odin kijkt mee!",
+   "[hums a short Viking melody] Hmm, hmm, hmm, hey!",
+   "[shouting] Jaaa! [laughs] Zo is het genoeg gejuicht."
   ],
   "tips": {
    "squat": "Let op je knieën: duw ze lichtjes naar buiten, ze mogen niet naar binnen zakken.",
@@ -98,7 +110,17 @@
    "kbgoblet": "Borst omhoog, knieën naar buiten, hielen op de grond.",
    "bandpull": "Houd je armen gestrekt en je schouders laag.",
    "bandrow": "Blijf rechtop zitten of staan, en laat het elastiek niet terugschieten.",
-   "bandcurl": "Ellebogen blijven op hun plaats. Houd spanning op het elastiek."
+   "bandcurl": "Ellebogen blijven op hun plaats. Houd spanning op het elastiek.",
+   "sumo": "Knieën volgen je tenen naar buiten en zak recht naar beneden, niet voorover.",
+   "squatjump": "Land zacht en ga meteen weer diep zitten. Geen stijve benen.",
+   "curtsy": "Zet je voorste knie boven je voet en houd je borst omhoog.",
+   "buttkick": "Je knieën blijven naar beneden wijzen. Alleen je hielen gaan omhoog.",
+   "skater": "Maak een grote sprong opzij en land zacht op één been.",
+   "oblique": "Trek niet aan je nek, de beweging komt uit je zij.",
+   "armcircle": "Grote cirkels en schouders laag. Niet optrekken.",
+   "twist": "Je heupen blijven vooruit kijken, enkel je romp draait.",
+   "frontkick": "Trek je been na de trap meteen terug en houd je guard hoog.",
+   "goodmorning": "Rug plat, heupen naar achter. Je buigt vanuit je heupen, niet vanuit je rug."
   },
   "cheer": [
    "Mooi zo!",
@@ -110,7 +132,19 @@
    "Nog even, jij kan dit.",
    "Heerlijk tempo.",
    "Odin zou trots zijn.",
-   "[laughs] Kijk jou eens gaan!"
+   "[laughs] Kijk jou eens gaan!",
+   "Sterk bezig!",
+   "Kin omhoog, blik vooruit.",
+   "Dit is jouw moment.",
+   "Voel hoe je sterker wordt.",
+   "Niet stoppen, bijna daar.",
+   "Wat een controle!",
+   "Je ziet er krachtig uit.",
+   "Houd je buik aangespannen.",
+   "Elke herhaling telt.",
+   "Zo, dat was een mooie.",
+   "Adem uit bij de inspanning.",
+   "Je bent een machine, krijger."
   ],
   "sg_first": [
    "[stern] Aandacht! Geen pauzes, geen genade. We beginnen met:",
@@ -165,7 +199,15 @@
    "[shouting] Huilen mag. Na de workout!",
    "[shouting] Mijn bijl is scherper dan jouw focus!",
    "[shouting] Je zweet? Mooi! Meer!",
-   "[shouting] Er kwam net een schildpad voorbij. Hij keek met medelijden naar jou!"
+   "[shouting] Er kwam net een schildpad voorbij. Hij keek met medelijden naar jou!",
+   "[shouting] Geen excuses!",
+   "[shouting] Nog één! Nog één!",
+   "[shouting] Pijn is tijdelijk, trots is eeuwig!",
+   "[shouting] Sneller, je ouders kijken!",
+   "[shouting] Diep door je knieën, krijger!",
+   "[shouting] Adem, adem, adem!",
+   "[shouting] Je kan slapen als je dood bent!",
+   "[shouting] Geef alles, nu!"
   ],
   "sg_jokes": [
    "[stern] Je vraagt je af waarom er geen rust is? Rust is voor mensen in de zetel.",
@@ -246,7 +288,15 @@
    "[whispers] If nobody's watching, you can secretly slow down. [laughs] Kidding. I'm always watching.",
    "Do you know how many calories laughing burns? Me neither, but let's try anyway.",
    "There are two kinds of people: those training right now, and those on the sofa. You're the good kind.",
-   "If your tablet tips over now, I fall over too. So be gentle with me."
+   "If your tablet tips over now, I fall over too. So be gentle with me.",
+   "[playfully] I'd join you, but I don't have knees. Perks of being a drawing.",
+   "You know what a Viking says after training? No idea, he's still lying on the floor.",
+   "[laughs] My braids weigh more than your dumbbells. That's not a compliment to the dumbbells.",
+   "Sweat is just your body applauding. Can you hear it?",
+   "[whispers] Nobody's watching. But if they were, they'd be impressed.",
+   "I'm counting along, but honestly I've lost three reps already.",
+   "[laughs] I'm only a drawing, and watching you already tires me out.",
+   "If this were easy, everyone would do it. And there'd be no room on your TV."
   ],
   "fun": [
    "[shouting] Hoo! [shouting] Hoo! [shouting] Hoo!",
@@ -257,7 +307,11 @@
    "[whistles a marching tune] Left, right, left!",
    "[shouting] Hoo! [laughs] I never get tired of that.",
    "[whistles] That whistle was for you.",
-   "[hums] Mmm... that tune has been stuck in my head all day."
+   "[hums] Mmm... that tune has been stuck in my head all day.",
+   "[whistles] Whistle-whistle, here we go!",
+   "[shouting] Odin is watching!",
+   "[hums a short Viking melody] Hmm, hmm, hmm, hey!",
+   "[shouting] Yeah! [laughs] Okay, that's enough cheering."
   ],
   "tips": {
    "squat": "Watch your knees: push them slightly outwards, don't let them cave in.",
@@ -279,7 +333,17 @@
    "kbgoblet": "Chest up, knees out, heels on the floor.",
    "bandpull": "Keep your arms straight and your shoulders low.",
    "bandrow": "Stay upright, and don't let the band snap back.",
-   "bandcurl": "Elbows stay where they are. Keep tension on the band."
+   "bandcurl": "Elbows stay where they are. Keep tension on the band.",
+   "sumo": "Knees follow your toes outwards, and sink straight down, not forward.",
+   "squatjump": "Land softly and go straight back into a deep squat. No stiff legs.",
+   "curtsy": "Keep your front knee over your foot and your chest up.",
+   "buttkick": "Your knees keep pointing down. Only your heels go up.",
+   "skater": "Bound wide to the side and land softly on one leg.",
+   "oblique": "Don't pull on your neck, the movement comes from your side.",
+   "armcircle": "Big circles with your shoulders low. Don't shrug.",
+   "twist": "Your hips keep facing forward, only your torso rotates.",
+   "frontkick": "Snap the leg back right after the kick and keep your guard high.",
+   "goodmorning": "Flat back, hips back. You hinge from the hips, not from the back."
   },
   "cheer": [
    "Nice!",
@@ -291,7 +355,19 @@
    "Just a bit more, you've got this.",
    "Lovely pace.",
    "Odin would be proud.",
-   "[laughs] Look at you go!"
+   "[laughs] Look at you go!",
+   "Strong work!",
+   "Chin up, eyes forward.",
+   "This is your moment.",
+   "Feel yourself getting stronger.",
+   "Don't stop, almost there.",
+   "What control!",
+   "You look powerful.",
+   "Keep your core tight.",
+   "Every rep counts.",
+   "Yes, that was a good one.",
+   "Breathe out on the effort.",
+   "You're a machine, warrior."
   ],
   "sg_first": [
    "[stern] Attention! No breaks, no mercy. We start with:",
@@ -346,7 +422,15 @@
    "[shouting] You may cry. After the workout!",
    "[shouting] My axe is sharper than your focus!",
    "[shouting] You're sweating? Good! More!",
-   "[shouting] A tortoise just walked past. It looked at you with pity!"
+   "[shouting] A tortoise just walked past. It looked at you with pity!",
+   "[shouting] No excuses!",
+   "[shouting] One more! One more!",
+   "[shouting] Pain is temporary, pride is forever!",
+   "[shouting] Faster, your parents are watching!",
+   "[shouting] Deep through those knees, warrior!",
+   "[shouting] Breathe, breathe, breathe!",
+   "[shouting] You can sleep when you're dead!",
+   "[shouting] Give everything, now!"
   ],
   "sg_jokes": [
    "[stern] Wondering why there's no rest? Rest is for people on the sofa.",
@@ -427,7 +511,15 @@
    "[whispers] Si personne ne regarde, tu peux ralentir en cachette. [laughs] Je plaisante. Je regarde toujours.",
    "Tu sais combien de calories on brûle en riant ? Moi non plus, mais essayons quand même.",
    "Il y a deux sortes de gens : ceux qui s'entraînent maintenant, et ceux qui sont dans le canapé. Tu es de la bonne sorte.",
-   "Si ta tablette tombe maintenant, je tombe aussi. Alors fais attention à moi."
+   "Si ta tablette tombe maintenant, je tombe aussi. Alors fais attention à moi.",
+   "[playfully] Je m'entraînerais avec toi, mais je n'ai pas de genoux. Les avantages d'être un dessin.",
+   "Tu sais ce que dit un Viking après l'entraînement ? Aucune idée, il est encore par terre.",
+   "[laughs] Mes tresses pèsent plus lourd que tes haltères. Ce n'est pas un compliment pour les haltères.",
+   "La sueur, c'est ton corps qui applaudit. Tu l'entends ?",
+   "[whispers] Personne ne regarde. Mais si on te regardait, on serait impressionné.",
+   "Je compte avec toi, mais j'ai déjà perdu trois répétitions.",
+   "[laughs] Je ne suis qu'un dessin, et te regarder me fatigue déjà.",
+   "Si c'était facile, tout le monde le ferait. Et il n'y aurait plus de place devant ta télé."
   ],
   "fun": [
    "[shouting] Hou ! [shouting] Hou ! [shouting] Hou !",
@@ -438,7 +530,11 @@
    "[whistles a marching tune] Gauche, droite, gauche !",
    "[shouting] Hou ! [laughs] Je ne m'en lasse jamais.",
    "[whistles] Ce sifflement, c'était pour toi.",
-   "[hums] Mmm... cet air me trotte dans la tête depuis ce matin."
+   "[hums] Mmm... cet air me trotte dans la tête depuis ce matin.",
+   "[whistles] Fiou-fiou, c'est parti !",
+   "[shouting] Odin regarde !",
+   "[hums a short Viking melody] Hmm, hmm, hmm, hé !",
+   "[shouting] Ouais ! [laughs] Bon, assez crié."
   ],
   "tips": {
    "squat": "Attention aux genoux : pousse-les un peu vers l'extérieur, ils ne doivent pas rentrer.",
@@ -460,7 +556,17 @@
    "kbgoblet": "Poitrine haute, genoux vers l'extérieur, talons au sol.",
    "bandpull": "Garde les bras tendus et les épaules basses.",
    "bandrow": "Garde le buste droit, et ne laisse pas l'élastique revenir d'un coup.",
-   "bandcurl": "Les coudes restent en place. Garde l'élastique tendu."
+   "bandcurl": "Les coudes restent en place. Garde l'élastique tendu.",
+   "sumo": "Les genoux suivent les orteils vers l'extérieur, et descends droit, pas vers l'avant.",
+   "squatjump": "Réceptionne en douceur et replonge aussitôt. Pas de jambes raides.",
+   "curtsy": "Genou avant au-dessus du pied, poitrine haute.",
+   "buttkick": "Les genoux restent pointés vers le bas. Seuls les talons montent.",
+   "skater": "Fais un grand bond latéral et réceptionne en douceur sur une jambe.",
+   "oblique": "Ne tire pas sur ta nuque, le mouvement vient du flanc.",
+   "armcircle": "De grands cercles, épaules basses. Ne les hausse pas.",
+   "twist": "Les hanches restent face à l'avant, seul le buste pivote.",
+   "frontkick": "Ramène la jambe aussitôt après le coup et garde la garde haute.",
+   "goodmorning": "Dos plat, hanches en arrière. Tu plies depuis les hanches, pas depuis le dos."
   },
   "cheer": [
    "Très bien !",
@@ -472,7 +578,19 @@
    "Encore un peu, tu peux le faire.",
    "Super rythme.",
    "Odin serait fier de toi.",
-   "[laughs] Regarde-toi !"
+   "[laughs] Regarde-toi !",
+   "Beau travail !",
+   "Menton haut, regard devant.",
+   "C'est ton moment.",
+   "Sens que tu deviens plus fort.",
+   "Ne t'arrête pas, presque là.",
+   "Quel contrôle !",
+   "Tu as l'air puissant.",
+   "Garde le ventre gainé.",
+   "Chaque répétition compte.",
+   "Voilà, c'était une belle.",
+   "Expire pendant l'effort.",
+   "Tu es une machine, guerrier."
   ],
   "sg_first": [
    "[stern] Garde-à-vous ! Pas de pause, pas de pitié. On commence par :",
@@ -527,7 +645,15 @@
    "[shouting] Tu as le droit de pleurer. Après l'entraînement !",
    "[shouting] Ma hache est plus affûtée que ta concentration !",
    "[shouting] Tu transpires ? Parfait ! Encore !",
-   "[shouting] Une tortue vient de passer. Elle t'a regardé avec pitié !"
+   "[shouting] Une tortue vient de passer. Elle t'a regardé avec pitié !",
+   "[shouting] Pas d'excuses !",
+   "[shouting] Encore une ! Encore une !",
+   "[shouting] La douleur est temporaire, la fierté est éternelle !",
+   "[shouting] Plus vite, tes parents regardent !",
+   "[shouting] Bien profond sur les genoux, guerrier !",
+   "[shouting] Respire, respire, respire !",
+   "[shouting] Tu dormiras quand tu seras mort !",
+   "[shouting] Donne tout, maintenant !"
   ],
   "sg_jokes": [
    "[stern] Tu te demandes pourquoi il n'y a pas de repos ? Le repos, c'est pour les gens dans le canapé.",
@@ -608,7 +734,15 @@
    "[whispers] Wenn keiner hinschaut, darfst du heimlich langsamer machen. [laughs] Spaß. Ich schaue immer.",
    "Weißt du, wie viele Kalorien Lachen verbrennt? Ich auch nicht, aber wir versuchen es trotzdem.",
    "Es gibt zwei Arten von Menschen: die, die jetzt trainieren, und die auf dem Sofa. Du bist die gute Sorte.",
-   "Wenn dein Tablet jetzt umfällt, falle ich auch um. Also sei vorsichtig mit mir."
+   "Wenn dein Tablet jetzt umfällt, falle ich auch um. Also sei vorsichtig mit mir.",
+   "[playfully] Ich würde mitmachen, aber ich habe keine Knie. Vorteile einer Zeichnung.",
+   "Weißt du, was ein Wikinger nach dem Training sagt? Keine Ahnung, er liegt noch am Boden.",
+   "[laughs] Meine Zöpfe wiegen mehr als deine Hanteln. Das ist kein Kompliment für die Hanteln.",
+   "Schweiß ist nur dein Körper, der applaudiert. Hörst du es?",
+   "[whispers] Niemand schaut zu. Aber wenn doch, wären sie beeindruckt.",
+   "Ich zähle mit, aber ehrlich gesagt habe ich schon drei Wiederholungen verloren.",
+   "[laughs] Ich bin nur eine Zeichnung und werde schon müde, wenn ich dir zuschaue.",
+   "Wäre das leicht, würde es jeder tun. Und dein Fernseher wäre überfüllt."
   ],
   "fun": [
    "[shouting] Huh! [shouting] Huh! [shouting] Huh!",
@@ -619,7 +753,11 @@
    "[whistles a marching tune] Links, rechts, links!",
    "[shouting] Huh! [laughs] Davon bekomme ich nie genug.",
    "[whistles] Der Pfiff war für dich.",
-   "[hums] Mmm... das Lied geht mir schon den ganzen Tag nicht aus dem Kopf."
+   "[hums] Mmm... das Lied geht mir schon den ganzen Tag nicht aus dem Kopf.",
+   "[whistles] Pfeif-pfeif, los geht's!",
+   "[shouting] Odin schaut zu!",
+   "[hums a short Viking melody] Hmm, hmm, hmm, hey!",
+   "[shouting] Jaaa! [laughs] So, genug gejubelt."
   ],
   "tips": {
    "squat": "Achte auf deine Knie: drück sie leicht nach außen, sie dürfen nicht nach innen fallen.",
@@ -641,7 +779,17 @@
    "kbgoblet": "Brust raus, Knie nach außen, Fersen am Boden.",
    "bandpull": "Arme gestreckt und Schultern tief.",
    "bandrow": "Bleib aufrecht und lass das Band nicht zurückschnellen.",
-   "bandcurl": "Die Ellbogen bleiben, wo sie sind. Halt Spannung auf dem Band."
+   "bandcurl": "Die Ellbogen bleiben, wo sie sind. Halt Spannung auf dem Band.",
+   "sumo": "Die Knie folgen den Zehen nach außen, und sinke gerade nach unten, nicht nach vorn.",
+   "squatjump": "Weich landen und sofort wieder tief gehen. Keine steifen Beine.",
+   "curtsy": "Das vordere Knie über dem Fuß, die Brust bleibt oben.",
+   "buttkick": "Die Knie zeigen nach unten. Nur die Fersen gehen hoch.",
+   "skater": "Spring weit zur Seite und lande weich auf einem Bein.",
+   "oblique": "Zieh nicht am Nacken, die Bewegung kommt aus der Seite.",
+   "armcircle": "Große Kreise mit tiefen Schultern. Nicht hochziehen.",
+   "twist": "Die Hüfte schaut weiter nach vorn, nur der Oberkörper dreht.",
+   "frontkick": "Zieh das Bein nach dem Tritt sofort zurück und halte die Deckung oben.",
+   "goodmorning": "Rücken gerade, Hüfte zurück. Du beugst aus der Hüfte, nicht aus dem Rücken."
   },
   "cheer": [
    "Sehr gut!",
@@ -653,7 +801,19 @@
    "Noch ein bisschen, du schaffst das.",
    "Herrliches Tempo.",
    "Odin wäre stolz.",
-   "[laughs] Schau dich an!"
+   "[laughs] Schau dich an!",
+   "Starke Arbeit!",
+   "Kinn hoch, Blick nach vorn.",
+   "Das ist dein Moment.",
+   "Spür, wie du stärker wirst.",
+   "Nicht aufhören, fast geschafft.",
+   "Was für eine Kontrolle!",
+   "Du siehst kraftvoll aus.",
+   "Bauch bleibt angespannt.",
+   "Jede Wiederholung zählt.",
+   "So, das war eine schöne.",
+   "Atme bei der Anstrengung aus.",
+   "Du bist eine Maschine, Krieger."
   ],
   "sg_first": [
    "[stern] Achtung! Keine Pausen, keine Gnade. Wir beginnen mit:",
@@ -708,7 +868,15 @@
    "[shouting] Weinen darfst du. Nach dem Workout!",
    "[shouting] Meine Axt ist schärfer als dein Fokus!",
    "[shouting] Du schwitzt? Gut! Mehr!",
-   "[shouting] Gerade ist eine Schildkröte vorbeigelaufen. Sie hat dich mitleidig angesehen!"
+   "[shouting] Gerade ist eine Schildkröte vorbeigelaufen. Sie hat dich mitleidig angesehen!",
+   "[shouting] Keine Ausreden!",
+   "[shouting] Noch eine! Noch eine!",
+   "[shouting] Schmerz ist vorübergehend, Stolz ist ewig!",
+   "[shouting] Schneller, deine Eltern schauen zu!",
+   "[shouting] Tief in die Knie, Krieger!",
+   "[shouting] Atmen, atmen, atmen!",
+   "[shouting] Schlafen kannst du, wenn du tot bist!",
+   "[shouting] Gib alles, jetzt!"
   ],
   "sg_jokes": [
    "[stern] Du fragst dich, warum es keine Pause gibt? Pausen sind für Leute auf dem Sofa.",
