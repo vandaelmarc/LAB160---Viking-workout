@@ -120,7 +120,12 @@
    "armcircle": "Grote cirkels en schouders laag. Niet optrekken.",
    "twist": "Je heupen blijven vooruit kijken, enkel je romp draait.",
    "frontkick": "Trek je been na de trap meteen terug en houd je guard hoog.",
-   "goodmorning": "Rug plat, heupen naar achter. Je buigt vanuit je heupen, niet vanuit je rug."
+   "goodmorning": "Rug plat, heupen naar achter. Je buigt vanuit je heupen, niet vanuit je rug.",
+   "plank": "Houd je heupen op één lijn met schouders en hielen, niet doorzakken en niet omhoog piepen.",
+   "pushup": "Ellebogen dicht bij je lichaam, borst naar je handen en je buik blijft strak.",
+   "climber": "Schouders boven je handen en trek je knieën echt onder je borst, zonder met je billen te wippen.",
+   "shouldertap": "Zet je voeten iets breder en houd je heupen stil terwijl je tikt.",
+   "burpee": "Land zacht met gebogen knieën, houd je buik strak in de plank en spring echt omhoog."
   },
   "cheer": [
    "Mooi zo!",
@@ -343,7 +348,12 @@
    "armcircle": "Big circles with your shoulders low. Don't shrug.",
    "twist": "Your hips keep facing forward, only your torso rotates.",
    "frontkick": "Snap the leg back right after the kick and keep your guard high.",
-   "goodmorning": "Flat back, hips back. You hinge from the hips, not from the back."
+   "goodmorning": "Flat back, hips back. You hinge from the hips, not from the back.",
+   "plank": "Keep your hips in line with your shoulders and heels. Don't sag, and don't pike up.",
+   "pushup": "Elbows close to your body, chest toward your hands, and keep your abs tight.",
+   "climber": "Shoulders over your hands, and drive your knees under your chest without bouncing your hips.",
+   "shouldertap": "Set your feet a little wider and keep your hips still while you tap.",
+   "burpee": "Land softly with bent knees, keep your abs tight in the plank, and really jump up."
   },
   "cheer": [
    "Nice!",
@@ -566,7 +576,12 @@
    "armcircle": "De grands cercles, épaules basses. Ne les hausse pas.",
    "twist": "Les hanches restent face à l'avant, seul le buste pivote.",
    "frontkick": "Ramène la jambe aussitôt après le coup et garde la garde haute.",
-   "goodmorning": "Dos plat, hanches en arrière. Tu plies depuis les hanches, pas depuis le dos."
+   "goodmorning": "Dos plat, hanches en arrière. Tu plies depuis les hanches, pas depuis le dos.",
+   "plank": "Garde les hanches alignées avec les épaules et les talons. Ne creuse pas le dos et ne monte pas les fesses.",
+   "pushup": "Coudes près du corps, poitrine vers les mains, et garde le ventre serré.",
+   "climber": "Épaules au-dessus des mains, et ramène les genoux sous la poitrine sans faire rebondir le bassin.",
+   "shouldertap": "Écarte un peu les pieds et garde les hanches immobiles pendant que tu tapes.",
+   "burpee": "Réceptionne-toi en douceur genoux fléchis, ventre serré en planche, et saute vraiment."
   },
   "cheer": [
    "Très bien !",
@@ -789,7 +804,12 @@
    "armcircle": "Große Kreise mit tiefen Schultern. Nicht hochziehen.",
    "twist": "Die Hüfte schaut weiter nach vorn, nur der Oberkörper dreht.",
    "frontkick": "Zieh das Bein nach dem Tritt sofort zurück und halte die Deckung oben.",
-   "goodmorning": "Rücken gerade, Hüfte zurück. Du beugst aus der Hüfte, nicht aus dem Rücken."
+   "goodmorning": "Rücken gerade, Hüfte zurück. Du beugst aus der Hüfte, nicht aus dem Rücken.",
+   "plank": "Halte die Hüfte in einer Linie mit Schultern und Fersen. Nicht durchhängen und den Po nicht hochstrecken.",
+   "pushup": "Ellbogen nah am Körper, Brust zu den Händen und den Bauch fest anspannen.",
+   "climber": "Schultern über den Händen, und zieh die Knie unter die Brust, ohne mit dem Po zu wippen.",
+   "shouldertap": "Stell die Füße etwas breiter und halte die Hüfte ruhig, während du tippst.",
+   "burpee": "Lande weich mit gebeugten Knien, halte den Bauch in der Plank fest und spring wirklich hoch."
   },
   "cheer": [
    "Sehr gut!",

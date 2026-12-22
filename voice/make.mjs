@@ -37,7 +37,7 @@ function exerciseNames() {
       else if (s[k] === "}" && !--d) return Function("return (" + s.slice(j, k + 1) + ")")();
     }
   };
-  const T = grab("TEXT"), N = grab("NAMES"), M = grab("NEWN");
+  const T = grab("TEXT"), N = grab("NAMES"), M = grab("NEWN"), M2 = grab("NN2") || {}, M3 = grab("NN3") || {};
   const tool = {
     nl: { halters: "met halters", kettlebell: "met kettlebell", elastiek: "met elastiek" },
     en: { dumbbells: "with dumbbells", kettlebell: "with a kettlebell", band: "with a band" },
@@ -46,7 +46,7 @@ function exerciseNames() {
   };
   const out = {};
   for (const l of LANGS) {
-    const ex = Object.assign({}, T[l].ex, N[l], M[l]);
+    const ex = Object.assign({}, T[l].ex, N[l], M[l], M2[l], M3[l]);
     out[l] = {};
     for (const k in ex) out[l][k] = ex[k].replace(/\s*\(([^)]+)\)/, (m, t) => " " + (tool[l][t] || t)) + ".";
   }
