@@ -60,7 +60,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .sec{font-size:clamp(24px,3.4vw,34px);font-weight:850;letter-spacing:-.03em;margin:56px 0 6px;font-style:italic}.secsub{color:#ffffffb0;margin:0 0 16px}
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:18px;align-items:start;margin-top:16px}
 .wrap:has(details:not([open])){grid-template-columns:minmax(0,1fr) auto}
-.stage{background:linear-gradient(#fbfdfea6,#e9f1f3b4),url(img/gym.jpg) center bottom/cover #e9f1f3;color:var(--ink);border-radius:30px;border-top:6px solid var(--cy);overflow:hidden;position:relative;box-shadow:0 26px 70px #0007}
+.stage{background:linear-gradient(#f4f8fa,#e4edf0);color:var(--ink);border-radius:30px;border-top:6px solid var(--cy);overflow:hidden;position:relative;box-shadow:0 26px 70px #0007}
 .stage svg{display:block;width:100%;height:auto}
 .top{display:flex;justify-content:space-between;align-items:flex-start;padding:18px 24px 0;gap:12px}
 .ex{font-size:32px;font-weight:850;letter-spacing:-.03em;line-height:1.1}
@@ -618,7 +618,7 @@ EX.climber={keys:[{t:0,p:CL(CLF,CLB)},{t:.5,p:CL(CLB,CLF)},{t:1,p:CL(CLF,CLB)}]}
 const TAPA={ab:6,fw:70,el:85};
 EX.shouldertap={keys:[{t:0,p:PK(61,{AL:TAPA})},{t:.25,p:PK(61)},{t:.5,p:PK(61,{AR:TAPA})},{t:.75,p:PK(61)},{t:1,p:PK(61,{AL:TAPA})}]};
 const BCR=mk({lean:48,L:{fl:75,kn:125},R:{fl:75,kn:125},AL:{ab:6,fw:25,el:0},AR:{ab:6,fw:25,el:0}}),BJU=mk({jump:16,L:{fl:4,kn:10},R:{fl:4,kn:10},AL:{ab:165,fw:0,el:0},AR:{ab:165,fw:0,el:0}});
-EX.burpee={keys:[{t:0,p:STAND},{t:.14,p:BCR},{t:.34,p:PK(60,{sx:-90})},{t:.52,p:BCR},{t:.72,p:BJU},{t:.86,p:BJU},{t:1,p:STAND}]};
+EX.burpee={keys:[{t:0,p:STAND},{t:.14,p:BCR},{t:.34,p:PK(60,{sx:-90})},{t:.52,p:BCR},{t:.68,p:BJU},{t:.86,p:BJU},{t:1,p:STAND}],extra:(t,p)=>{p.jump=t>.6&&t<.92?48*Math.sin(Math.PI*(t-.6)/.32):0}};
 A2("plank",p=>({core:.8,delt:.5,arm:.3,glute:.3,quad:.2}));EX.plank.m=["core","delt"];
 A2("pushup",p=>{const e=cl01((p.lean-66)/11);return{delt:.35+.5*e,arm:.3+.6*e,core:.5,glute:.2,quad:.15}});EX.pushup.m=["arm","delt","core"];
 A2("climber",p=>({core:.7,quad:.4,delt:.4,glute:.3,calf:.2}));EX.climber.m=["core","quad"];
