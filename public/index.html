@@ -418,13 +418,13 @@ function draw(p,dt){
   const w=add(e,[FAL*s*Math.sin(a2),-FAL*Math.cos(a2)*Math.cos(f2),FAL*Math.cos(a2)*Math.sin(f2)]);
   const h=add(w,[HND*s*Math.sin(a2),-HND*Math.cos(a2)*Math.cos(f2),HND*Math.cos(a2)*Math.sin(f2)]);
   HP[s]=[(w[0]+h[0])/2,(w[1]+h[1])/2,(w[2]+h[2])/2];const sd=s<0?"L":"R";limb(proj(S0),proj(e),14,10.6,1.8,PS,K,[{k:"delt",t0:0,t1:.45,w:.85},{k:"arm",t0:.3,t1:.9,w:.55}],sd);limb(proj(e),proj(w),10.6,7.2,1.4,PS,K);limb(proj(w),proj(h),8.4,7.6,2.6,PS,K);
-  {const a=proj(w),b=proj(h),dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L;let nx=-uy,ny=ux;const tgt=(200-b.x)*nx+(0)*ny;if(tgt<0){nx=-nx;ny=-ny}
-   const fg=[],f1=n=>n.toFixed(1),sk2="#e9b28c",ol="#7d4631";
-   const seg=(x0,y0,x1,y1,wd)=>`<line x1="${f1(x0)}" y1="${f1(y0)}" x2="${f1(x1)}" y2="${f1(y1)}" stroke="#c99677" stroke-width="${wd+1.2}" stroke-linecap="round" opacity=".8"/>`;
+  {const a=proj(w),b=proj(h),dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,sg=s<0?-1:1,nx=-uy*sg,ny=ux*sg;
+   const f1=n=>n.toFixed(1),sk2="#e9b28c",ol="#c99677";
+   const seg=(x0,y0,x1,y1,wd)=>`<line x1="${f1(x0)}" y1="${f1(y0)}" x2="${f1(x1)}" y2="${f1(y1)}" stroke="${ol}" stroke-width="${wd+1.4}" stroke-linecap="round" opacity=".85"/>`;
    const seg2=(x0,y0,x1,y1,wd)=>`<line x1="${f1(x0)}" y1="${f1(y0)}" x2="${f1(x1)}" y2="${f1(y1)}" stroke="${sk2}" stroke-width="${wd}" stroke-linecap="round"/>`;
-   const cv=((A.el>40)?1:0);let o1="",o2="";
-   {const x0=b.x-ux*3,y0=b.y-uy*3,ln=15*(1-.3*cv),x1=x0+ux*ln,y1=y0+uy*ln;o1+=seg(x0,y0,x1,y1,10.5);o2+=seg2(x0,y0,x1,y1,10.5)}
-   const tx0=a.x+ux*L*.35+nx*5.5,ty0=a.y+uy*L*.35+ny*5.5,tx1=tx0+(ux*.7+nx*.75)*10,ty1=ty0+(uy*.7+ny*.75)*10;o1+=seg(tx0,ty0,tx1,ty1,4.4);o2+=seg2(tx0,ty0,tx1,ty1,4.4);
+   const lens=[11,13,12.5,10],cv=((A.el>40)?1:0);let o1="",o2="";
+   for(let i=0;i<4;i++){const off=(i-1.5)*3,x0=b.x+nx*off-ux*3,y0=b.y+ny*off-uy*3,ln=lens[i]*(1-.3*cv),x1=x0+ux*ln,y1=y0+uy*ln;o1+=seg(x0,y0,x1,y1,3.6);o2+=seg2(x0,y0,x1,y1,3.6)}
+   const tx0=a.x+ux*L*.35+nx*6,ty0=a.y+uy*L*.35+ny*6,tx1=tx0+(ux*.7+nx*.75)*10,ty1=ty0+(uy*.7+ny*.75)*10;o1+=seg(tx0,ty0,tx1,ty1,4);o2+=seg2(tx0,ty0,tx1,ty1,4);
    K.f+=o1+o2}
   return K.o+K.f};
  // positie van hoofd en vlechten
@@ -978,7 +978,7 @@ async function sToken(code){try{const r=await fetch("/api/strava/token",{method:
 async function sFresh(){const t=SV.tok;if(!t)return null;if(t.e>Date.now()/1000+60)return t.a;
  const r=await fetch("/api/strava/refresh",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({refresh_token:t.r})});const j=await r.json();
  if(!j.access_token){sSave(null);return null}sSave({a:j.access_token,r:j.refresh_token,e:j.expires_at,name:t.name});return j.access_token}
-const SMAP={plank:null,pushup:null,climber:"MOUNTAIN_CLIMBER",shouldertap:null,plankjack:null,sumo:"SUMO_SQUAT",squatjump:null,curtsy:"CURTSY_LUNGE",buttkick:null,skater:null,oblique:null,armcircle:"ARM_CIRCLES",twist:null,frontkick:null,goodmorning:"GOOD_MORNING",squat:"AIR_SQUAT",jack:"JUMPING_JACKS",knee:"HIGH_KNEES",stepjack:"JUMPING_JACKS",revlunge:"REVERSE_LUNGE",sidelunge:"SIDE_LUNGE",kickback:"DONKEY_KICKS",crunch:"ELBOW_TO_KNEE",calf:"STANDING_CALF_RAISE",boxing:null,dbcurl:"DUMBBELL_BICEPS_CURL",dbpress:"DUMBBELL_SHOULDER_PRESS",dbrow:"BENT_OVER_ROW_WITH_DUMBBELL",dblat:"DUMBBELL_LATERAL_RAISE",dbrdl:"ROMANIAN_DEADLIFT",kbswing:"KETTLEBELL_SWING",kbgoblet:"GOBLET_SQUAT",bandpull:"BAND_PULL_APART",bandrow:"BAND_ROW",bandcurl:"BICEPS_CURL"};
+const SMAP={plank:"PLANK_HOLD",pushup:null,climber:"MOUNTAIN_CLIMBER",shouldertap:"PLANK_SHOULDER_TAP",plankjack:null,sumo:"SUMO_SQUAT",squatjump:null,curtsy:"CURTSY_LUNGE",buttkick:null,skater:null,oblique:"OBLIQUE_CRUNCH",armcircle:"ARM_CIRCLES",twist:null,frontkick:null,goodmorning:"GOOD_MORNING",squat:"AIR_SQUAT",jack:"JUMPING_JACKS",knee:"HIGH_KNEES",stepjack:"JUMPING_JACKS",revlunge:"REVERSE_LUNGE",sidelunge:"SIDE_LUNGE",kickback:"DONKEY_KICKS",crunch:"ELBOW_TO_KNEE",calf:"STANDING_CALF_RAISE",boxing:null,dbcurl:"DUMBBELL_BICEPS_CURL",dbpress:"DUMBBELL_SHOULDER_PRESS",dbrow:"BENT_OVER_ROW_WITH_DUMBBELL",dblat:"DUMBBELL_LATERAL_RAISE",dbrdl:"ROMANIAN_DEADLIFT",kbswing:"KETTLEBELL_SWING",kbgoblet:"GOBLET_SQUAT",bandpull:"BAND_PULL_APART",bandrow:"BAND_ROW",bandcurl:"BICEPS_CURL"};
 const ALT=new Set(["stepjack","revlunge","sidelunge","kickback","crunch","boxing"]);
 function stravaJson(){const iso=ms=>new Date(Math.round(ms/1000)*1000).toISOString().replace(".000Z","Z");
  const sets=[];for(const l of W.laps){const t=SMAP[l.ex];if(!t)continue;const reps=Math.max(1,Math.round(l.dur/l.per*(ALT.has(l.ex)?2:1)));sets.push({exercise_type:t,repetitions:reps,duration:Math.round(l.dur),start_time:iso(l.startMs)})}
