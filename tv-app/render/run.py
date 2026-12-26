@@ -2,7 +2,7 @@ import sys,subprocess,os,time
 from base import *
 ins=int(sys.argv[1]);only=sys.argv[2:] ;out=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../assets/'+('w' if ins else 'n'));os.makedirs(out,exist_ok=True);port=serve()
 def enc(name):
-    return subprocess.Popen(['ffmpeg','-v','error','-y','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-vf','scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p','-c:v','libx264','-profile:v','high','-level','4.0','-preset','slow','-tune','animation','-crf','26','-bf','2','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+faststart',f'{out}/{name}.mp4'],stdin=subprocess.PIPE)
+    return subprocess.Popen(['ffmpeg','-v','error','-y','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-vf','scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p','-c:v','libx264','-profile:v','high','-level','4.0','-preset','slow','-tune','animation','-crf','26','-bf','0','-x264-params','keyint=9999:min-keyint=9999:scenecut=0','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-movflags','+frag_keyframe+empty_moov+default_base_moof',f'{out}/{name}.mp4'],stdin=subprocess.PIPE)
 with sync_playwright() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':W,'height':H});g.goto(f'http://127.0.0.1:{port}/');g.wait_for_timeout(300);g.evaluate(PREP,[W,H,ins])
     ids,per=g.evaluate("[IDS,PER]");t0=time.time()

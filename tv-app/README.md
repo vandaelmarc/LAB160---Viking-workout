@@ -2,7 +2,7 @@
 
 Kleine APK die https://lab160-workout.pages.dev opent op de tv, met bediening via de afstandsbediening.
 
-- `src/` de app zelf: een WebView die de toetsen doorgeeft
+- `src/` de app zelf: een WebView die de toetsen doorgeeft, en de hartslag via Bluetooth (`HeartRate.java`)
 - `assets/tv.js` tv-indeling, bediening en het afspelen van de filmpjes
 - `assets/n/` filmpjes van Claire, `assets/w/` dezelfde met Vikinghelm (niveau Waanzin)
 - `render/` maakt de filmpjes uit de animaties in `public/index.html`
@@ -33,3 +33,7 @@ De sleutel `sleutel.jks` staat bewust niet in deze openbare repo. Zet hem in `tv
     KS_PASS=... tv-app/build.sh
 
 Bewaar de sleutel goed: zonder dezelfde sleutel kan een geïnstalleerde app niet bijgewerkt worden.
+
+## Hartslag
+
+De WebView kent geen Web Bluetooth. `HeartRate.java` praat daarom zelf met een standaard hartslagmeter (borstband of HeartCast) en geeft de waarden door aan `tv.js`. Android 11 vraagt daarvoor de locatietoestemming; de app gebruikt de locatie niet.

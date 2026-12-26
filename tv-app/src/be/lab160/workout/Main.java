@@ -1,9 +1,13 @@
 package be.lab160.workout;
 
+import android.Manifest;
 import android.app.Activity;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.KeyEvent;
@@ -24,20 +28,23 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.HashMap;
+import org.json.JSONObject;
 
 /** Toont de LAB160-workoutapp op tv en vertaalt de afstandsbediening naar tv.js. */
-public class Main extends Activity {
+public class Main extends Activity implements HeartRate.Listener {
     private static final String HOST = "lab160-workout.pages.dev";
     private static final String URL = "https://" + HOST + "/";
 
     private WebView web;
     private TextView msg;
-    private boolean ready, failed;
+    private boolean ready, failed, hrWanted, resumed;
+    private HeartRate hr;
 
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        hr = new HeartRate(this, this);
         FrameLayout root = new FrameLayout(this);
         web = new WebView(this);
         web.setBackgroundColor(0xFF0A1D21);
@@ -63,6 +70,15 @@ public class Main extends Activity {
                 Uri u = r.getUrl();
                 String p = u.getPath();
                 if (!HOST.equals(u.getHost()) || p == null || !p.startsWith("/__tv/")) return null;
+                if (p.startsWith("/__tv/hr/")) {
+                    final boolean start = p.endsWith("start");
+                    runOnUiThread(new Runnable() {
+                        public void run() {
+                            if (start) hrStart(); else hrStop();
+                        }
+                    });
+                    return new WebResourceResponse("text/plain", "utf-8", new ByteArrayInputStream(new byte[0]));
+                }
                 try {
                     return new WebResourceResponse("video/mp4", null, getAssets().open(p.substring(6)));
                 } catch (IOException e) {
@@ -150,6 +166,63 @@ public class Main extends Activity {
         return true;
     }
 
+    // ---------- hartslag ----------
+    private void hrStart() {
+        if (!ours()) return;
+        hrWanted = true;
+        // Android 11 laat apps pas naar Bluetooth-toestellen zoeken met locatietoestemming.
+        if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[] {Manifest.permission.ACCESS_FINE_LOCATION}, 1);
+        } else if (Build.VERSION.SDK_INT < 31 && Settings.Secure.getInt(getContentResolver(),
+                Settings.Secure.LOCATION_MODE, 0) == 0) {
+            hrWanted = false;
+            state("noloc", "");
+        } else {
+            hr.start();
+        }
+    }
+
+    private void hrStop() {
+        hrWanted = false;
+        hr.stop();
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] p, int[] res) {
+        if (res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED) {
+            hrStart();
+        } else {
+            hrWanted = false;
+            state("noperm", "");
+        }
+    }
+
+    @Override
+    public void state(String st, String name) {
+        Log.i("LAB160TV", "hartslag " + st + " " + name);
+        if (ready && ours()) {
+            web.evaluateJavascript("LTV.hr('" + st + "'," + JSONObject.quote(name) + ")", null);
+        }
+    }
+
+    @Override
+    public void bpm(int n) {
+        if (ready && ours()) web.evaluateJavascript("LTV.bpm(" + n + ")", null);
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (hrWanted && ready && ours()
+            && checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) hr.start();
+    }
+
+    @Override
+    protected void onStop() {
+        hr.stop();
+        super.onStop();
+    }
+
     private void back() {
         if (!ready) {
             finish();
@@ -166,15 +239,26 @@ public class Main extends Activity {
 
     @Override
     protected void onPause() {
-        if (ready && ours()) web.evaluateJavascript("LTV.hold()", null);
-        web.onPause();
+        resumed = false;
+        // Eerst de workout pauzeren en de video loslaten, dan pas de pagina stilleggen.
+        if (ready && ours()) {
+            web.evaluateJavascript("LTV.hold()", new ValueCallback<String>() {
+                public void onReceiveValue(String r) {
+                    if (!resumed && !isDestroyed()) web.onPause();
+                }
+            });
+        } else {
+            web.onPause();
+        }
         super.onPause();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        resumed = true;
         web.onResume();
+        if (ready && ours()) web.evaluateJavascript("LTV.wake()", null);
     }
 
     @Override
