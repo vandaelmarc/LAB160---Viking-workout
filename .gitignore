@@ -1,2 +1,8 @@
 # Local secrets written by `elevenlabs onboard`
 /.env
+
+# tv-app: ondertekensleutel en bouwresultaten
+*.jks
+tv-app/out/
+tv-app/*.apk
+__pycache__/
