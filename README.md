@@ -6,8 +6,9 @@ Live: https://lab160-workout.pages.dev
 
 ## Opbouw
 
-- `public/index.html`: de hele app (één bestand). Foto's in `public/img/`, stemclips in `public/audio/<taal>/`.
+- `public/index.html`: de hele app (één bestand). Foto's in `public/img/`, stemclips in `public/audio/<taal>/`, filmpjes voor de tv-app in `public/tv/`.
 - `functions/api/strava/`: vier kleine Cloudflare Pages Functions voor de Strava-koppeling. Het Client Secret staat alleen daar.
+- `tv-app/`: APK voor Google TV (zie `tv-app/README.md`).
 - `voice/`: script en generator (`make.mjs`) voor de ElevenLabs-stemclips van Claire. De API-sleutel staat in `.env` (staat in `.gitignore`, nooit committen).
 
 ## Online zetten (Cloudflare Pages)
@@ -35,6 +36,5 @@ Herkend: Air Squat, Jumping Jacks, High Knees, Reverse Lunge, Side Lunge, Donkey
 
 ## Nog te doen
 
-- Stem van Claire voor de nieuwste oefeningen (ElevenLabs-credits zijn bijna op).
 - Meer programma's (rug en houding, stretch) en eigen programma's.
 - Controleren op echte hardware: tablet, tv en iPhone.

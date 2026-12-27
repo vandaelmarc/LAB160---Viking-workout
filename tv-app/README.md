@@ -4,21 +4,21 @@ Kleine APK die https://lab160-workout.pages.dev opent op de tv, met bediening vi
 
 - `src/` de app zelf: een WebView die de toetsen doorgeeft, en de hartslag via Bluetooth (`HeartRate.java`)
 - `assets/tv.js` tv-indeling, bediening en het afspelen van de filmpjes
-- `assets/n/` filmpjes van Claire, `assets/w/` dezelfde met Vikinghelm (niveau Waanzin)
+- de filmpjes van Claire staan op de website: `public/tv/n/` gewoon, `public/tv/w/` met Vikinghelm (niveau Waanzin)
 - `render/` maakt de filmpjes uit de animaties in `public/index.html`
 - `build.sh` bouwt `LAB160-Workout.apk`
 
 ## Wanneer moet er een nieuwe APK komen?
 
-Teksten, stem en programma's komen vanzelf mee met de website. Een nieuwe APK is nodig als:
+Teksten, stem, programma's en de filmpjes van Claire komen vanzelf mee met de website. Een nieuwe APK is nodig als:
 
-- Claire anders beweegt of eruitziet: eerst de filmpjes opnieuw maken
-- er een oefening bijkomt: die werkt meteen, maar wordt trager live getekend tot er een filmpje is
 - het webadres of de knoppen (id's) in `public/index.html` wijzigen: pas dan ook `Main.java` of `tv.js` aan
 
 Verhoog bij elke nieuwe versie `versionCode` en `versionName` in `AndroidManifest.xml`.
 
 ## Filmpjes maken
+
+Na elke wijziging aan de animaties of bij een nieuwe oefening: filmpjes opnieuw maken en pushen. Zonder filmpje tekent de app live, wat trager is op de tv.
 
 Nodig: Python met Playwright (Chromium) en ffmpeg.
 
