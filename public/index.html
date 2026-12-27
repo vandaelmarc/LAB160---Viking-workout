@@ -249,40 +249,6 @@ function braidShape(x,y,len,sw,flip){
 // ---------- romp als gestapelde doorsneden (breedte a, diepte b per hoogte h boven het bekken) ----------
 const PRF=[[-8,42,28],[0,44,30],[30,47,31],[56,40,27],[74,35,24],[100,38,26],[124,45,30],[148,52,38],[166,54,40],[184,50,32],[198,56,28],[212,40,20],[222,17,14]];
 function prf(h){for(let i=0;i<PRF.length-1;i++){const p=PRF[i],q=PRF[i+1];if(h<=q[0]){const k=(h-p[0])/(q[0]-p[0]||1);return[p[1]+(q[1]-p[1])*k,p[2]+(q[2]-p[2])*k]}}return[PRF[PRF.length-1][1],PRF[PRF.length-1][2]]}
-function torso(turn=0,core=0){
- const sT=turn,cT=Math.sqrt(Math.max(0,1-sT*sT)),wc=.5+.5*cT;
- const Wd=h=>{const[a,b]=prf(h);return Math.sqrt((a*cT)**2+(b*sT)**2)/wc};   // halve breedte op het scherm
- const Cx=h=>prf(h)[1]*sT/wc;                                                  // waar het midden van de voorkant ligt
- const f=v=>v.toFixed(1);
- const band=(h0,h1,pad=0,st=6)=>{const Lp=[],Rp=[];for(let h=h0;h<h1+st-.01;h+=st){const hh=Math.min(h,h1),w=Wd(hh)+pad;Lp.push(f(-w)+" "+f(-hh));Rp.push(f(w)+" "+f(-hh))}return"M"+Lp.join(" L")+" L"+Rp.reverse().join(" L")+"Z"};
- const SK='stroke="#7d4631" stroke-width="1.3" stroke-linejoin="round"';
- // hals
- const neck=`<g transform="translate(${f(Cx(222)*.8)} 0)"><path d="M-19 -262 C-19 -246 -18 -230 -20 -214 L20 -214 C18 -230 19 -246 19 -262 Z" fill="url(#gSkin)" ${SK}/><path d="M-12 -240 C-6 -232 6 -232 12 -240 L12 -262 L-12 -262 Z" fill="#8a5238" opacity=".2"/><path d="M-12 -250 L-5 -218 M12 -250 L5 -218" stroke="#b9785a" stroke-width="1.4" opacity=".5"/></g>`;
- // huid-silhouet met vormschaduw en een zachte glans langs de voorkant
- const skinD=band(40,222);
- const sheen=(()=>{let d="";for(let h=60;h<=190;h+=10)d+=(d?" L":"M")+f(Cx(h)+ (sT>=0?-3:3))+" "+f(-h);return`<path d="${d}" stroke="#fff3e2" stroke-width="13" fill="none" opacity=".26" stroke-linecap="round" filter="url(#fb)"/>`})();
- const skin=`<path d="${skinD}" fill="url(#gSkin)" ${SK}/><path d="${skinD}" fill="url(#gShade)"/>${sheen}`;
- // sleutelbeenderen
- const clav=`<g transform="translate(${f(Cx(200))} 0)"><path d="M-8 -203 C-20 -199 -32 -201 -44 -205 M8 -203 C20 -199 32 -201 44 -205" stroke="#b9785a" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".6"/></g>`;
- // buik
- const aOff=Cx(94);
- const abs=`<g transform="translate(${f(aOff)} 0)"><path d="M0 -108 L0 -74" stroke="#a15f3f" stroke-width="2" opacity=".65"/><path d="M-13 -103 C-17 -94 -16 -86 -14 -78 M13 -103 C17 -94 16 -86 14 -78 M-12 -90 H-1 M12 -90 H1 M-12 -80 H-1 M12 -80 H1" stroke="#a15f3f" stroke-width="1.6" fill="none" opacity=".55" stroke-linecap="round"/><path d="M-20 -105 h17 M3 -105 h17 M-19 -92 h16 M3 -92 h16" stroke="#fbe2c8" stroke-width="2.6" opacity=".42" stroke-linecap="round"/><ellipse cx="0" cy="-70" rx="2.6" ry="3.4" fill="#a86a48"/></g>`;
- const ca=Math.min(.9,core*.95),blk=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/>`;
- const coreOv=core<.04?"":`<g transform="translate(${f(aOff)} 0)" filter="url(#fb)" fill="#ef2433" opacity="${ca.toFixed(2)}">${blk(-22,-108,19,12)}${blk(3,-108,19,12)}${blk(-21,-94,18,12)}${blk(3,-94,18,12)}${blk(-20,-80,17,9)}${blk(3,-80,17,9)}<ellipse cx="-25" cy="-92" rx="4.5" ry="14"/><ellipse cx="25" cy="-92" rx="4.5" ry="14"/></g>`;
- // legging-band
- const waistD=band(-8,76),wbD=band(62,76);
- const waist=`<path d="${waistD}" fill="url(#gLeg)" stroke="#0f1013" stroke-width="1.3" stroke-linejoin="round"/><path d="${wbD}" fill="#1f2226" opacity=".85"/><path d="${waistD}" fill="url(#gShade)" opacity=".7"/><path d="M${f(Cx(66)-1)} -76 C${f(Cx(40))} -50 ${f(Cx(20))} -20 ${f(Cx(8))} 6" stroke="#14161a" stroke-width="1.6" fill="none" opacity=".5"/>`;
- // sportbeha: onderband, lijf, cups als bollen, schouderbandjes
- const bw=h=>Wd(h)+1.4;
- const braD=`M${f(-bw(110))} -110 L${f(bw(110))} -110 L${f(bw(180))} -180 Q 0 ${-(168)} ${f(-bw(180))} -180 Z`;
- const bodyD=`M${f(-bw(108))} -108`+" "+[124,148,172,184].map(h=>`L${f(-bw(h))} ${-h}`).join(" ")+` Q ${f(Cx(172)*0)} -164 ${f(bw(184))} -184 `+[172,148,124,108].map(h=>`L${f(bw(h))} ${-h}`).join(" ")+" Z";
- const underband=band(104,122,1.6,6);
- const cup=(sg)=>{const z=prf(150)[1]*.9,cxs=(sg*19*cT+z*sT)/wc,r=17;return`<ellipse cx="${f(cxs)}" cy="-148" rx="${f(r/wc)}" ry="${r}" fill="url(#gCup)" opacity=".95"/><path d="M${f(cxs-r/wc)} -142 C${f(cxs-r/wc*.4)} -130 ${f(cxs+r/wc*.5)} -130 ${f(cxs+r/wc)} -142" stroke="#0b0c0e" stroke-width="2.2" fill="none" opacity=".55" stroke-linecap="round"/><ellipse cx="${f(cxs-r/wc*.35)}" cy="-155" rx="${f(r/wc*.35)}" ry="5" fill="#ffffff" opacity=".22" transform="rotate(-20 ${f(cxs-r/wc*.35)} -155)"/>`};
- const strap=(sg)=>`<path d="M${f(sg*(Wd(198)-17))} -204 L${f(sg*(Wd(178)-13))} -176" stroke="#0f1013" stroke-width="12.5" stroke-linecap="round" fill="none"/><path d="M${f(sg*(Wd(198)-17))} -204 L${f(sg*(Wd(178)-13))} -176" stroke="#2b2e34" stroke-width="10" stroke-linecap="round" fill="none"/>`;
- const emb=Cx(146),pat=`<g transform="translate(${f(emb)} 0)"><path d="M-26 -128 L0 -146 L26 -128 M-18 -170 L0 -152 L18 -170" fill="none" stroke="#0f1013" stroke-width="1.8" opacity=".6"/><g transform="translate(0 -146)"><path d="M0 -9 L8 -4.5 L8 4.5 L0 9 L-8 4.5 L-8 -4.5 Z" fill="#2a2d33" stroke="#8b93a1" stroke-width="1.2"/><path d="M-4.5 -2.2 L4.5 2.2 M4.5 -2.2 L-4.5 2.2 M0 -4.5 V4.5" stroke="#8b93a1" stroke-width="1.1"/></g></g>`;
- const runes=`<g transform="translate(${f(Cx(113))} 0)"><path d="M-22 -119 l3 6 m0 -6 l-3 6 M-13 -119 v7 l4 -3.5 M-5 -120 l4 4 l-4 4 M5 -120 l4 4 l-4 4 M13 -119 v7 M17 -119 l3 6 m0 -6 l-3 6" stroke="#0f1013" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".85"/></g>`;
- const bra=`<path d="${bodyD}" fill="url(#gBra)" stroke="#0f1013" stroke-width="1.2" stroke-linejoin="round"/>`+pat+`<path d="${underband}" fill="#24272c" stroke="#0f1013" stroke-width="1"/>`+runes+strap(-1)+strap(1)+`<path d="${bodyD}" fill="url(#gShade)" opacity=".7"/>`;
- return neck+skin+clav+abs+coreOv+waist+bra}
 // ---------- hoofd (3/4 weergave met draaihoek; oorsprong = midden gezicht) ----------
 function wzOn(){try{return CFG.mode!=="z2"&&!!(LV[CFG.lvl]||{}).insane}catch(e){return false}}
 const FACE={cl:{"-1":0,"1":0},open:0,tm:2.2,bt:-1,ws:1,angry:false,tape:false,talk:false,now:0};
@@ -405,6 +371,53 @@ function footSvg(an,s,pitch,yaw){
  g+=`<path d="${poly(sole)}" fill="#eceef2" stroke="${O}" stroke-width="1.4" stroke-linejoin="round"/>`;
  for(const z of [26,33,40]){const y=1-.2*(z-22);const a=P3(-8,y,z),b=P3(8,y,z);g+=`<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)} L${b[0].toFixed(1)} ${b[1].toFixed(1)}" stroke="#aeb4bf" stroke-width="2.2" stroke-linecap="round"/>`}
  return g}
+// ---------- romp als echt volume: ellipsringen in 3D, met heupen die niet meedraaien ----------
+function torso3(hipW,lean,tw,rl,core,back){
+ const cl=Math.cos(lean),sl=Math.sin(lean),cr=Math.cos(rl),sr=Math.sin(rl),sT=Math.sin(VY),cT=Math.cos(VY),f=v=>v.toFixed(1),AX=.88;
+ const dir=(x,y,z,h)=>{const w=tw*cl01((h-24)/110),c=Math.cos(w),s=Math.sin(w),a=x*cr+y*sr,b=y*cr-x*sr;return[a*c-z*s*cl,b*cl-z*sl,b*sl+a*s+z*c*cl]};
+ const P=(x,y,z)=>{const v=dir(x,y,z,y);return proj([hipW[0]+v[0],hipW[1]+v[1],hipW[2]+v[2]])};
+ const face=(x,y,z,h)=>{const v=dir(x,y,z,h),n=Math.hypot(v[0],v[1],v[2])||1;return(v[2]*cT-v[0]*sT+.16*v[1])/n};
+ const ell=(h,pad)=>{const q=prf(Math.max(-8,Math.min(222,h)));return[q[0]*AX+pad,q[1]+pad]};
+ const ring=(h,pad)=>{const[a,b]=ell(h,pad),o=[];for(let i=0;i<18;i++){const t=i/18*2*Math.PI,p=P(a*Math.sin(t),h,b*Math.cos(t));o.push([p.x,p.y])}return o};
+ const tube=(h0,h1,pad,n)=>{let r=ring(h0,pad),d="",all=r;for(let i=1;i<=n;i++){const q=ring(h0+(h1-h0)*i/n,pad);d+=poly(hull(r.concat(q)));r=q;all=all.concat(q)}return{d,all}};
+ // verloop dwars op de as van de romp, zoals bij armen en benen
+ const p0=P(0,0,0),p1=P(0,190,0);let nx=-(p1.y-p0.y),ny=p1.x-p0.x;const nl=Math.hypot(nx,ny)||1;nx/=nl;ny/=nl;if(nx<0||(nx===0&&ny<0)){nx=-nx;ny=-ny}
+ const grad=(all,pal)=>{let lo=1e9,hi=-1e9,cx=0,cy=0;for(const p of all){const k=p[0]*nx+p[1]*ny;lo=Math.min(lo,k);hi=Math.max(hi,k);cx+=p[0];cy+=p[1]}cx/=all.length;cy/=all.length;const k=cx*nx+cy*ny,id="lg"+gid++;
+  defs+=`<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${f(cx+nx*(lo-k))}" y1="${f(cy+ny*(lo-k))}" x2="${f(cx+nx*(hi-k))}" y2="${f(cy+ny*(hi-k))}">${pal}</linearGradient>`;return`url(#${id})`};
+ const out=(d,c,w)=>`<path d="${d}" fill="${c}" stroke="${c}" stroke-width="${w||2.6}" stroke-linejoin="round"/>`,fill=(t,pal)=>`<path d="${t.d}" fill="${grad(t.all,pal)}"/>`;
+ const sk3="#7d4631",dk3="#0f1013";
+ // lijn of vlak op de huid, enkel waar het oppervlak naar de kijker wijst
+ const sf=(h,deg,pad)=>{const[a,b]=ell(h,pad||0),t=deg*R,x=a*Math.sin(t),z=b*Math.cos(t);return{p:P(x,h,z),v:face(Math.sin(t)/a,0,Math.cos(t)/b,h)}};
+ const line=(pts,st,pad)=>{let d="",on=false;for(const[h,a]of pts){const q=sf(h,a,pad);if(q.v>.06){d+=(on?" L":"M")+f(q.p.x)+" "+f(q.p.y);on=true}else on=false}return d?`<path d="${d}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${st}/>`:""};
+ const patch=(h0,h1,a0,a1,pad)=>{const A=[],B=[];for(let a=a0;a<=a1;a+=10){const q=sf(h0,a,pad),r=sf(h1,a,pad);if(q.v>0)A.push([q.p.x,q.p.y]);if(r.v>0)B.push([r.p.x,r.p.y])}return A.length+B.length>3?poly(A.concat(B.reverse())):""};
+ const clip=(t)=>{const id="cp"+gid++;defs+=`<clipPath id="${id}"><path d="${t.d}"/></clipPath>`;return`clip-path="url(#${id})"`};
+ const pants=tube(-10,70,0,6),wb=tube(61,73,.8,1),belly=tube(66,114,0,5),bra=tube(118,187,1.4,8),ub=tube(105,120,2.4,2),top=tube(183,219,0,6);
+ let s="";
+ const n0=P(0,204,-2),n1=P(0,250,3),K={o:"",f:""};limb(n0,n1,16,13.5,0,PS,K);
+ s+=out(pants.d,dk3)+out(belly.d,sk3)+out(top.d,sk3)+K.o;
+ s+=fill(pants,PL)+`<path d="${wb.d}" fill="#17191c" opacity=".85"/>`+line([[60,0],[40,0],[20,0],[2,0]],'stroke="#14161a" stroke-width="1.6" opacity=".5"');
+ s+=fill(belly,PS);
+ // buikspieren
+ const al='stroke="#a15f3f" stroke-width="1.7" opacity=".55"';
+ s+=line([[106,0],[90,0],[76,0]],al)+line([[104,24],[92,27],[78,24]],al)+line([[104,-24],[92,-27],[78,-24]],al);for(const h of[92,81])s+=line([[h,-22],[h,-12],[h,-3]],al)+line([[h,3],[h,12],[h,22]],al);
+ if(core>.04){const d=patch(71,107,-110,110,0),d2=patch(73,105,-40,40,0);s+=`<g ${clip(belly)}><g filter="url(#fb)" fill="#ef2433"><path d="${d}" opacity="${(Math.pow(core,1.7)*.62).toFixed(2)}"/><path d="${d2}" opacity="${(Math.pow(core,1.7)*.66).toFixed(2)}"/></g></g>`}
+ // sportbeha met cups, daarboven borst en schouders
+ s+=out(ub.d,dk3,2.2)+fill(ub,PL)+`<path d="${ub.d}" fill="#17191c" opacity=".45"/>`;
+ const cups=[-1,1].map(g=>({g,q:P(g*19,148,prf(148)[1]*.52)}));
+ s+=out(bra.d,dk3)+cups.map(c=>`<circle cx="${f(c.q.x)}" cy="${f(c.q.y)}" r="19.4" fill="${dk3}"/>`).join("")+fill(bra,PL)+cups.map(c=>`<circle cx="${f(c.q.x)}" cy="${f(c.q.y)}" r="18" fill="#30343b"/>`).join("");
+ const fr=face(0,0,1,148),vis=cl01((fr-.05)/.3);
+ for(const c of cups){const v=cl01((face(c.g*.45,0,.9,148)-.02)/.3);if(v>0)s+=`<circle cx="${f(c.q.x)}" cy="${f(c.q.y)}" r="17.5" fill="url(#gCup)" opacity="${(v*.95).toFixed(2)}"/>`+line([[141,c.g*4],[134,c.g*14],[132,c.g*26],[136,c.g*42]],'stroke="#0b0c0e" stroke-width="2.2" opacity=".55"',3)}
+ s+=line([[128,-32],[137,-16],[145,0],[137,16],[128,32]],'stroke="#0f1013" stroke-width="1.7" opacity=".55"',2)+line([[172,-26],[160,-12],[151,0],[160,12],[172,26]],'stroke="#0f1013" stroke-width="1.7" opacity=".55"',2);
+ if(vis>0){const o=P(0,148,prf(148)[1]+3),ax=P(10,148,prf(148)[1]+3),ay=P(0,158,prf(148)[1]+3);s+=`<g opacity="${vis.toFixed(2)}" transform="matrix(${((ax.x-o.x)/10).toFixed(3)} ${((ax.y-o.y)/10).toFixed(3)} ${((o.x-ay.x)/10).toFixed(3)} ${((o.y-ay.y)/10).toFixed(3)} ${f(o.x)} ${f(o.y)})"><path d="M0 -9 L8 -4.5 L8 4.5 L0 9 L-8 4.5 L-8 -4.5 Z" fill="#2a2d33" stroke="#8b93a1" stroke-width="1.2"/><path d="M-4.5 -2.2 L4.5 2.2 M4.5 -2.2 L-4.5 2.2 M0 -4.5 V4.5" stroke="#8b93a1" stroke-width="1.1"/></g>`}
+ for(let a=-60;a<=60;a+=15)s+=line(a%30?[[115,a-2],[108,a+2]]:[[115,a-3],[111.5,a+2],[108,a-3]],'stroke="#0a0b0d" stroke-width="1.4" opacity=".8"',2.6);
+ if(back>.04)s+=`<g ${clip(bra)}><path d="${patch(118,184,95,265,1)}" fill="#ef2433" opacity="${(back*.8).toFixed(2)}" filter="url(#fb)"/></g>`;
+ s+=K.f+fill(top,PS);
+ // halslijn, sleutelbeenderen en bandjes
+ const sc=[];for(let a=-44;a<=44;a+=11){const q=sf(187-15*Math.cos(a/44*Math.PI/2),a,1.6);if(q.v>0)sc.push([q.p.x,q.p.y])}for(let a=44;a>=-44;a-=11){const q=sf(192,a,.4);if(q.v>0)sc.push([q.p.x,q.p.y])}
+ if(sc.length>4)s+=`<path d="${poly(sc)}" fill="#ecbd98"/>`;
+ for(const g of[-1,1])s+=line([[205,g*12],[203,g*30],[206,g*50]],'stroke="#b9785a" stroke-width="1.8" opacity=".55"');
+ for(const g of[-1,1])for(const[w,c]of[[12,dk3],[9.6,"#2b2e34"]])s+=line([[178,g*40],[187,g*42],[196,g*46],[203,g*56],[208,g*72],[208,g*100],[200,g*126],[186,g*140]],`stroke="${c}" stroke-width="${w}"`,1);
+ return`<g id="tors">${s}</g>`}
 // ---------- rig ----------
 // Twee botten naar een vast punt: hand of voet blijft waar hij hoort, elleboog of knie wijst naar de pool.
 function ik2(a,b,l1,l2,pole){const v=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],D0=Math.hypot(v[0],v[1],v[2])||1,D=Math.max(Math.abs(l1-l2)+1,Math.min(l1+l2-.5,D0)),u=v.map(x=>x/D0);
@@ -455,19 +468,13 @@ function draw(p,dt){
  if(prevH){const vx=(hx-prevH.x)/Math.max(dt,.001),vy=(hy-prevH.y)/Math.max(dt,.001);const tgt=-vy*.0007;swayL+=(tgt-swayL)*Math.min(1,dt*8);swayR=swayL}prevH={x:hx,y:hy};
  const far=sT>=0?1:-1,near=-far;
  const braid=(s)=>{const r=proj(add(headW,[s*36,8,-6]));return braidShape(r.x,r.y+2,Math.max(50,Math.min(148,FLOOR+r.d*.16-r.y-14)),(s<0?swayL+.03:swayR-.03),s>0)};
- // torso-matrix: kunst (x, y omhoog negatief) -> scherm
- const hp=proj(hipW),sel=.16,cel=.987;
- const ma=wct,mb=-sTt*sel,mc=-sl*sTt,md=cl*cel-sl*cTt*sel;
- const M=`matrix(${(ma*cr+mc*sr).toFixed(3)} ${(mb*cr+md*sr).toFixed(3)} ${(mc*cr-ma*sr).toFixed(3)} ${(md*cr-mb*sr).toFixed(3)} ${hp.x.toFixed(1)} ${hp.y.toFixed(1)})`;
+ const hp=proj(hipW);
  const legs={"-1":legSvg(lL,-1),"1":legSvg(lR,1)};
  let s="";
  s+=armSvg(p[far<0?"AL":"AR"],far);
  s+=braid(far);
  s+=legs[far].svg;
- // diep voorover zie je de zijkant van de romp: geef hem dikte
- if(p.lean>40){const K={o:"",f:""},c=y=>proj(add(hipW,tv(0,y,-4))),g=Math.min(1,(p.lean-40)/22),co=[{k:"core",t0:.05,t1:.95,w:.7}];
-  limb(c(40),c(128),17*g,19*g,0,PS,K,co);limb(c(4),c(50),22*g,18*g,0,PL,K);limb(c(112),c(182),20*g,23*g,2,PL,K);s+=K.o+K.f}
- s+=`<g transform="${M}">${torso(sTt,ACT.core||0)}</g>`;
+ s+=torso3(hipW,l,tw,rl,ACT.core||0,ACT.back||0);
  s+=legs[near].svg;
  const nArm=armSvg(p[near<0?"AL":"AR"],near);
  if(EX[ex].hb)s+=nArm;
