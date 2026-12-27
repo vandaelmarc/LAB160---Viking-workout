@@ -464,7 +464,7 @@ function draw(p,dt){
    K.f+=o1+o2}
   return K.o+K.f};
  // positie van hoofd en vlechten
- const headW=add(hipW,tv(0,262,3)),hq=proj(headW),hx=hq.x,hy=hq.y;
+ const headW=add(hipW,p.hd?tv(...p.hd):tv(0,262,3)),hq=proj(headW),hx=hq.x,hy=hq.y;
  if(prevH){const vx=(hx-prevH.x)/Math.max(dt,.001),vy=(hy-prevH.y)/Math.max(dt,.001);const tgt=-vy*.0007;swayL+=(tgt-swayL)*Math.min(1,dt*8);swayR=swayL}prevH={x:hx,y:hy};
  const far=sT>=0?1:-1,near=-far;
  const braid=(s)=>{const r=proj(add(headW,[s*36,8,-6]));return braidShape(r.x,r.y+2,Math.max(50,Math.min(148,FLOOR+r.d*.16-r.y-14)),(s<0?swayL+.03:swayR-.03),s>0)};
@@ -692,9 +692,10 @@ EX.twist.extra=(t,p)=>{p.H=CLASP(1)};
 EX.oblique.hb=1;EX.oblique.fn=t=>{const{s,k}=half(t),p=mk({rl:24*s*k});p.u=k;p.w=s;Object.assign(s>0?p.R:p.L,{ab:3+69*k,fl:92*k,kn:112*k,ab2:3+9*k});p.sx=-s*10*k;
  p.H=NECK();p.H[s>0?"R":"L"].k=[s,.1-1.5*k,-.15+.3*k];return p};
 EX.oblique.act=p=>{const m=p.u||0;return{core:.35+.65*m,quad:.15,["quad"+(p.w>0?"R":"L")]:.15+.45*m,arm:.1,delt:.1}};
-// knie naar elleboog: tegenoverliggende elleboog en knie raken elkaar
-EX.crunch.hb=1;EX.crunch.fn=t=>{const{s,k}=half(t),p=mk({lean:4+34*k,tw:-s*38*k,hy:0});p.u=k;p.w=s;Object.assign(s>0?p.R:p.L,{ab:3-9*k,fl:116*k,kn:124*k,ab2:3-6*k});
- p.H=NECK();const o=-s;const q=p.H[s>0?"L":"R"];q.t=[o*40,258-32*k,-26+72*k];q.k=[o*(1-1.25*k),.1-1.4*k,-.15+.9*k];q.d=[-o,.1+k,-.2];return p};
+// knie naar elleboog: handen aan de slapen, kin naar de borst, tegenoverliggende elleboog naar de knie
+EX.crunch.fn=t=>{const{s,k}=half(t),p=mk({lean:3+45*k,tw:-s*34*k,tilt:20*k});p.u=k;p.w=s;Object.assign(s>0?p.R:p.L,{ab:3-8*k,fl:109*k,kn:118*k,ab2:3-5*k});
+ p.hd=[0,262-14*k,3+20*k];const o=-s,T=(g,m)=>({t:[g*(50-4*m),252-16*m,2+21*m],k:[g*(1-.95*m),-.25-.75*m,.1+.7*m],d:[-g*.35,1,-.25]}),A=T(o,k),B=T(s,k*.35);
+ B.t[1]=252-10*k;B.t[2]=2+14*k;p.H=s>0?{L:A,R:B}:{R:A,L:B};return p};
 EX.crunch.act=p=>{const m=p.u||0;return{core:.3+.7*m,quad:.2,["quad"+(p.w>0?"R":"L")]:.2+.6*m,arm:.2,glute:.2}};
 // plankfamilie: tenen en handen blijven op de grond staan, het lichaam is een rechte lijn
 const FT=57,ZS=214,PLK=(ys,o)=>{o=o||{};const a=Math.asin((ys-FT)/470),zf=ZS-447,p=mk({lean:90-a/R}),fx=o.fx||24;
