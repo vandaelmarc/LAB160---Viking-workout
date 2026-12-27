@@ -142,7 +142,14 @@ footer#foot{margin-top:48px;color:#ffffff80;font-size:13px}footer#foot a{color:#
 .wrap.fsx{position:fixed;inset:0;z-index:100;width:100vw;height:100vh;height:100dvh;margin:0}
 @media(max-width:820px){.wrap.fsx{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto;padding:8px;gap:8px;--hb:96px}
 .wrap.fsx .info details{display:none}.wrap.fsx .info{overflow:visible}.wrap.fsx .fsc{margin:0 0 4px;gap:6px}.wrap.fsx .stage .ex{font-size:26px}.wrap.fsx .stage .cue{font-size:15px}.wrap.fsx .stage .mus{font-size:12px}.wrap.fsx .dtime{font-size:40px}.wrap.fsx .dbarw{height:26px}.wrap.fsx .dtot{font-size:12px}.wrap.fsx .dtot b{font-size:18px}.wrap.fsx .dock{padding:8px 14px 6px;gap:12px}.wrap.fsx .dtl{margin:0 14px 10px}.wrap.fsx .hr b{font-size:34px}.wrap.fsx .wnext{display:none}.wrap.fsx .zmsg{font-size:16px;bottom:calc(var(--hb) + 70px)}}
-#tvb{display:none}body.wk #tvb:not([hidden]){display:flex;position:absolute;right:26px;top:92px;flex-direction:column;align-items:flex-end;gap:10px;z-index:5}#tvb button{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:99px;background:#0a1d21;color:#fff;font:700 18px Inter,sans-serif;padding:9px 18px}#tvb i{font-style:normal;color:#ffb020}#tvb svg{width:22px;height:22px;fill:currentColor}#tvb button.off{background:#c9d5d9;color:#33484e}#tvb button.off i{color:#33484e}
+/* icoonknoppen: tijdens de workout altijd in beeld, onder de uitleg */
+body.wk .wrap .info .fsc{display:flex!important}body.wk:has(#wend:not([hidden])) .wrap .info .fsc{display:none!important}
+body.wk #play,body.wk #wmute,body.wk #wstop{display:none!important}
+.wrap:fullscreen .info details,.wrap.fsx .info details{overflow:hidden auto;scrollbar-width:none}
+@media(max-height:820px){.wrap:fullscreen .info img,.wrap.fsx .info img{max-height:25vh}.wrap:fullscreen .info h4,.wrap.fsx .info h4{margin-top:9px}.wrap:fullscreen .info summary,.wrap.fsx .info summary{padding:8px 0}}
+@media(min-width:821px){body.wk .wrap:not(:fullscreen):not(.fsx) .info{position:sticky;top:12px;align-self:start;display:flex;flex-direction:column;max-height:calc(100vh - 104px)}body.wk .wrap:not(:fullscreen):not(.fsx) .info details{flex:1;min-height:0;overflow:hidden auto;scrollbar-width:thin}body.wk .wrap:not(:fullscreen):not(.fsx) .info img{max-height:30vh;width:auto;max-width:100%;margin:0 auto}body.wk .wrap:not(:fullscreen):not(.fsx) .fsc{gap:10px;margin-top:12px;flex:none}}
+@media(max-width:820px){body.wk .wrap:not(.fsx) .info .fsc{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:20;gap:6px;background:#fff;border-radius:99px;padding:7px;box-shadow:0 8px 30px #0007}body.wk main{padding-bottom:96px}}
+.ltv .fsc button{flex-direction:column;gap:3px;border-radius:22px;height:clamp(58px,9vh,96px)}.ltv .fsc button svg{width:26px;height:26px}.ltv .fsc button::after{content:attr(data-k);font:700 14px/1 Inter,sans-serif;opacity:.75}
 .stage.dn svg{overflow:visible}
 </style>
 </head>
@@ -248,7 +255,7 @@ function braidShape(x,y,len,sw,flip){
  `<path d="M${(px-4).toFixed(1)} ${(py+2.5).toFixed(1)} C${(px-6).toFixed(1)} ${(py+15).toFixed(1)} ${(px+6).toFixed(1)} ${(py+15).toFixed(1)} ${(px+4).toFixed(1)} ${(py+2.5).toFixed(1)} Z" fill="#b08a5c" ${sk('stroke-width=".8"')} transform="rotate(${(ang*57.3).toFixed(0)} ${px.toFixed(1)} ${py.toFixed(1)})"/>`;
  return s}
 // ---------- romp als gestapelde doorsneden (breedte a, diepte b per hoogte h boven het bekken) ----------
-const PRF=[[-8,42,28],[0,44,30],[30,47,31],[56,40,27],[74,35,24],[100,38,26],[124,45,30],[148,52,38],[166,54,40],[184,50,32],[198,56,28],[212,40,20],[222,17,14]];
+const PRF=[[-8,42,28],[0,44,30],[30,47,31],[56,40,27],[74,35,24],[100,38,26],[124,45,27],[148,51,29],[166,53,29],[184,50,28],[198,56,28],[212,40,20],[222,17,14]];
 function prf(h){for(let i=0;i<PRF.length-1;i++){const p=PRF[i],q=PRF[i+1];if(h<=q[0]){const k=(h-p[0])/(q[0]-p[0]||1);return[p[1]+(q[1]-p[1])*k,p[2]+(q[2]-p[2])*k]}}return[PRF[PRF.length-1][1],PRF[PRF.length-1][2]]}
 // ---------- hoofd (3/4 weergave met draaihoek; oorsprong = midden gezicht) ----------
 function wzOn(){try{return CFG.mode!=="z2"&&!!(LV[CFG.lvl]||{}).insane}catch(e){return false}}
@@ -404,12 +411,10 @@ function torso3(hipW,lean,tw,rl,core,back){
  const al='stroke="#a15f3f" stroke-width="1.7" opacity=".55"';
  s+=line([[106,0],[90,0],[76,0]],al)+line([[104,24],[92,27],[78,24]],al)+line([[104,-24],[92,-27],[78,-24]],al);for(const h of[92,81])s+=line([[h,-22],[h,-12],[h,-3]],al)+line([[h,3],[h,12],[h,22]],al);
  if(core>.04){const d=patch(71,107,-110,110,0),d2=patch(73,105,-40,40,0);s+=`<g ${clip(belly)}><g filter="url(#fb)" fill="#ef2433"><path d="${d}" opacity="${(Math.pow(core,1.7)*.62).toFixed(2)}"/><path d="${d2}" opacity="${(Math.pow(core,1.7)*.66).toFixed(2)}"/></g></g>`}
- // sportbeha met cups, daarboven borst en schouders
+ // sporttop, vlak van voren, daarboven borst en schouders
  s+=out(ub.d,dk3,2.2)+fill(ub,PL)+`<path d="${ub.d}" fill="#17191c" opacity=".45"/>`;
- const cups=[-1,1].map(g=>({g,q:P(g*19,148,prf(148)[1]*.52)}));
- s+=out(bra.d,dk3)+cups.map(c=>`<circle cx="${f(c.q.x)}" cy="${f(c.q.y)}" r="19.4" fill="${dk3}"/>`).join("")+fill(bra,PL)+cups.map(c=>`<circle cx="${f(c.q.x)}" cy="${f(c.q.y)}" r="18" fill="#30343b"/>`).join("");
+ s+=out(bra.d,dk3)+fill(bra,PL);
  const fr=face(0,0,1,148),vis=cl01((fr-.05)/.3);
- for(const c of cups){const v=cl01((face(c.g*.45,0,.9,148)-.02)/.3);if(v>0)s+=`<circle cx="${f(c.q.x)}" cy="${f(c.q.y)}" r="17.5" fill="url(#gCup)" opacity="${(v*.95).toFixed(2)}"/>`+line([[141,c.g*4],[134,c.g*14],[132,c.g*26],[136,c.g*42]],'stroke="#0b0c0e" stroke-width="2.2" opacity=".55"',3)}
  s+=line([[128,-32],[137,-16],[145,0],[137,16],[128,32]],'stroke="#0f1013" stroke-width="1.7" opacity=".55"',2)+line([[172,-26],[160,-12],[151,0],[160,12],[172,26]],'stroke="#0f1013" stroke-width="1.7" opacity=".55"',2);
  if(vis>0){const o=P(0,148,prf(148)[1]+3),ax=P(10,148,prf(148)[1]+3),ay=P(0,158,prf(148)[1]+3);s+=`<g opacity="${vis.toFixed(2)}" transform="matrix(${((ax.x-o.x)/10).toFixed(3)} ${((ax.y-o.y)/10).toFixed(3)} ${((o.x-ay.x)/10).toFixed(3)} ${((o.y-ay.y)/10).toFixed(3)} ${f(o.x)} ${f(o.y)})"><path d="M0 -9 L8 -4.5 L8 4.5 L0 9 L-8 4.5 L-8 -4.5 Z" fill="#2a2d33" stroke="#8b93a1" stroke-width="1.2"/><path d="M-4.5 -2.2 L4.5 2.2 M4.5 -2.2 L-4.5 2.2 M0 -4.5 V4.5" stroke="#8b93a1" stroke-width="1.1"/></g>`}
  for(let a=-60;a<=60;a+=15)s+=line(a%30?[[115,a-2],[108,a+2]]:[[115,a-3],[111.5,a+2],[108,a-3]],'stroke="#0a0b0d" stroke-width="1.4" opacity=".8"',2.6);
@@ -1081,10 +1086,9 @@ $("wfit").onclick=wDownload;$("wclose").onclick=()=>{danceOn(false);$("wend").hi
 const ICO={prev:'<svg viewBox="0 0 24 24"><path d="M6 5h2.4v14H6zM20 5.5v13a1 1 0 0 1-1.6.8L9.6 12.8a1 1 0 0 1 0-1.6l8.8-6.5a1 1 0 0 1 1.6.8z"/></svg>',next:'<svg viewBox="0 0 24 24"><path d="M15.6 5H18v14h-2.4zM4 5.5v13a1 1 0 0 0 1.6.8l8.8-6.5a1 1 0 0 0 0-1.6L5.6 4.7A1 1 0 0 0 4 5.5z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M6 4.5h4v15H6zM14 4.5h4v15h-4z"/></svg>',play:'<svg viewBox="0 0 24 24"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.9l12-7.4a1 1 0 0 0 0-1.8l-12-7.4A1 1 0 0 0 7 4.6z"/></svg>',vol:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.6l4.9 4.1a.8.8 0 0 0 1.3-.6V6a.8.8 0 0 0-1.3-.6L7.6 9.5zM16.5 8.3a5 5 0 0 1 0 7.4l-1.4-1.4a3 3 0 0 0 0-4.6zM19 5.8a8.6 8.6 0 0 1 0 12.4l-1.4-1.4a6.6 6.6 0 0 0 0-9.6z"/></svg>',mute:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.6l4.9 4.1a.8.8 0 0 0 1.3-.6V6a.8.8 0 0 0-1.3-.6L7.6 9.5zM16.2 9.6l1.9 1.9 1.9-1.9 1.3 1.3-1.9 1.9 1.9 1.9-1.3 1.3-1.9-1.9-1.9 1.9-1.3-1.3 1.9-1.9-1.9-1.9z"/></svg>',stop:'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.2"/></svg>'};
 // Tv-app: filmpjes van Claire komen van de website (zo blijft de APK bij), met die in de APK als reserve.
 {const of=window.fetch;window.fetch=function(u,o){if(typeof u==="string"&&/^\/__tv\/[nw]\/.+\.mp4$/.test(u))if(DN.bye)u=u.replace("dance.mp4","bye.mp4");return of("/tv/"+u.slice(6),o).then(r=>{if(!r.ok||!/video/.test(r.headers.get("content-type")||""))throw 0;return r}).catch(()=>of(u,o));return of.apply(this,arguments)}}
-// Tv-app: zichtbare knoppen voor geluid en verteller, met de pijl van de afstandsbediening erbij
-function tvBtns(){if(!window.LTV)return;const tv=$("tvv");if(tv&&!tv.dataset.b){tv.dataset.b=1;tv.addEventListener("playing",()=>{if(DN.on&&DN.bye)tv.loop=false})}let b=$("tvb");if(!b){b=document.createElement("div");b.id="tvb";b.innerHTML='<button type="button" tabindex="-1"></button><button type="button" tabindex="-1"></button>';document.querySelector(".stage").appendChild(b);b.children[0].onclick=()=>{$("wmute").click();fsSync()};b.children[1].onclick=()=>$("wnarr").click()}
- b.hidden=!W.on;const w=WT[lang],set=(e,h,off)=>{if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}e.classList.toggle("off",off)};
- set(b.children[0],"<i>▲</i>"+ICO[W.mute?"mute":"vol"]+"<span>"+(W.mute?w.muted:w.mute)+"</span>",!!W.mute);set(b.children[1],"<i>▼</i><span>"+(W.narr?w.narr:w.narroff)+"</span>",!W.narr)}
+// Tv-app: bij de icoonknoppen staat welke toets van de afstandsbediening ze bedient
+function tvBtns(){if(!window.LTV)return;const tv=$("tvv");if(tv&&!tv.dataset.b){tv.dataset.b=1;tv.addEventListener("playing",()=>{if(DN.on&&DN.bye)tv.loop=false})}
+ document.body.classList.add("ltv");const bk={nl:"Terug",en:"Back",fr:"Retour",de:"Zurück"}[lang];for(const[id,k]of[["fprev","◀"],["fplay","OK"],["fnext","▶"],["fmute","▲"],["fstop",bk]])$(id).dataset.k=k}
 function fsSync(){tvBtns();const w=WT[lang],k=(id,ic,on,tt)=>{const b=$(id),sig=ic+on;if(b.dataset.sg!==sig){b.dataset.sg=sig;b.innerHTML=ICO[ic];b.dataset.on=on?"1":"0"}b.title=tt;b.setAttribute("aria-label",tt)};
  k("fprev","prev",0,"◀");k("fnext","next",0,"▶");k("fplay",playing?"pause":"play",0,playing?"Pause":"Play");k("fmute",W.mute?"mute":"vol",W.mute,W.mute?w.muted:w.mute);k("fstop","stop",0,w.stop)}
 $("fprev").onclick=()=>{if(W.on)wPrev()};$("fnext").onclick=()=>{if(W.on)wNext()};$("fplay").onclick=()=>{$("play").click();fsSync()};$("fmute").onclick=()=>{$("wmute").click();fsSync()};$("fstop").onclick=()=>$("wstop").click();
