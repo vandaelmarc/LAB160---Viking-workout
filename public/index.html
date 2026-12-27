@@ -143,6 +143,7 @@ footer#foot{margin-top:48px;color:#ffffff80;font-size:13px}footer#foot a{color:#
 @media(max-width:820px){.wrap.fsx{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto;padding:8px;gap:8px;--hb:96px}
 .wrap.fsx .info details{display:none}.wrap.fsx .info{overflow:visible}.wrap.fsx .fsc{margin:0 0 4px;gap:6px}.wrap.fsx .stage .ex{font-size:26px}.wrap.fsx .stage .cue{font-size:15px}.wrap.fsx .stage .mus{font-size:12px}.wrap.fsx .dtime{font-size:40px}.wrap.fsx .dbarw{height:26px}.wrap.fsx .dtot{font-size:12px}.wrap.fsx .dtot b{font-size:18px}.wrap.fsx .dock{padding:8px 14px 6px;gap:12px}.wrap.fsx .dtl{margin:0 14px 10px}.wrap.fsx .hr b{font-size:34px}.wrap.fsx .wnext{display:none}.wrap.fsx .zmsg{font-size:16px;bottom:calc(var(--hb) + 70px)}}
 #tvb{display:none}body.wk #tvb:not([hidden]){display:flex;position:absolute;right:26px;top:92px;flex-direction:column;align-items:flex-end;gap:10px;z-index:5}#tvb button{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:99px;background:#0a1d21;color:#fff;font:700 18px Inter,sans-serif;padding:9px 18px}#tvb i{font-style:normal;color:#ffb020}#tvb svg{width:22px;height:22px;fill:currentColor}#tvb button.off{background:#c9d5d9;color:#33484e}#tvb button.off i{color:#33484e}
+.stage.dn svg{overflow:visible}
 </style>
 </head>
 <body>
@@ -372,9 +373,11 @@ function footSvg(an,s,pitch,yaw){
  for(const z of [26,33,40]){const y=1-.2*(z-22);const a=P3(-8,y,z),b=P3(8,y,z);g+=`<path d="M${a[0].toFixed(1)} ${a[1].toFixed(1)} L${b[0].toFixed(1)} ${b[1].toFixed(1)}" stroke="#aeb4bf" stroke-width="2.2" stroke-linecap="round"/>`}
  return g}
 // ---------- romp als echt volume: ellipsringen in 3D, met heupen die niet meedraaien ----------
+// ruggengraat als boog: koorde rl, bovenaan 2x rl gekanteld
+function spine(x,y,rl){const h=Math.max(0,Math.min(192,y)),c=rl*h/192,e=2*c,u=y-h;return[h*Math.sin(c)+x*Math.cos(e)+u*Math.sin(e),h*Math.cos(c)-x*Math.sin(e)+u*Math.cos(e)]}
 function torso3(hipW,lean,tw,rl,core,back){
- const cl=Math.cos(lean),sl=Math.sin(lean),cr=Math.cos(rl),sr=Math.sin(rl),sT=Math.sin(VY),cT=Math.cos(VY),f=v=>v.toFixed(1),AX=.88;
- const dir=(x,y,z,h)=>{const w=tw*cl01((h-24)/110),c=Math.cos(w),s=Math.sin(w),a=x*cr+y*sr,b=y*cr-x*sr;return[a*c-z*s*cl,b*cl-z*sl,b*sl+a*s+z*c*cl]};
+ const cl=Math.cos(lean),sl=Math.sin(lean),sT=Math.sin(VY),cT=Math.cos(VY),f=v=>v.toFixed(1),AX=.88;
+ const dir=(x,y,z,h)=>{const w=tw*cl01((h-24)/110),c=Math.cos(w),s=Math.sin(w),e=2*rl*cl01(h/192),[a,b]=y===h?spine(x,y,rl):[x*Math.cos(e)+y*Math.sin(e),y*Math.cos(e)-x*Math.sin(e)];return[a*c-z*s*cl,b*cl-z*sl,b*sl+a*s+z*c*cl]};
  const P=(x,y,z)=>{const v=dir(x,y,z,y);return proj([hipW[0]+v[0],hipW[1]+v[1],hipW[2]+v[2]])};
  const face=(x,y,z,h)=>{const v=dir(x,y,z,h),n=Math.hypot(v[0],v[1],v[2])||1;return(v[2]*cT-v[0]*sT+.16*v[1])/n};
  const ell=(h,pad)=>{const q=prf(Math.max(-8,Math.min(222,h)));return[q[0]*AX+pad,q[1]+pad]};
@@ -426,12 +429,13 @@ function ik2(a,b,l1,l2,pole){const v=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],D0=Math.hyp
 const fig=document.getElementById("fig");
 let swayL=0,swayR=0,prevH=null;
 function draw(p,dt){
+ VY=(45+(p.yaw||0))*R;
  const sT=Math.sin(VY),cT=Math.cos(VY),wc=.5+.5*cT,l=p.lean*R,sl=Math.sin(l),cl=Math.cos(l);
  const lg=(Lg,s)=>{const a=Lg.ab*R,f=Lg.fl*R,sh=(Lg.fl-Lg.kn)*R,a2=Lg.ab2*R,hj=[s*HIP,0,0];
   const kn=[hj[0]+T*s*Math.sin(a),-T*Math.cos(a)*Math.cos(f),T*Math.cos(a)*Math.sin(f)];
   const an=[kn[0]+S*s*Math.sin(a2),kn[1]-S*Math.cos(a2)*Math.cos(sh),kn[2]+S*Math.cos(a2)*Math.sin(sh)];return {hj,kn,an,sh,pt:Lg.pt||0}};
  const lL=lg(p.L,-1),lR=lg(p.R,1),low=lL.an[1]<=lR.an[1]?lL:lR;
- const hipW=p.hip?[p.hip[0],p.hip[1]+p.jump,p.hip[2]]:[p.sx||0,ANK-low.an[1]+p.jump,-low.an[2]];
+ const hipW=p.hip?[p.hip[0],p.hip[1]+p.jump,p.hip[2]]:[p.sx||0,ANK-low.an[1]+p.jump,p.hz!==undefined?p.hz:-low.an[2]];
  if(p.F)for(const[Lg,s,f]of[[lL,-1,p.F.L],[lR,1,p.F.R]]){const g=ik2(Lg.hj,[f.a[0]-hipW[0],f.a[1]+p.jump-hipW[1],f.a[2]-hipW[2]],T,S,f.k||[s*.12,.1,1]);Lg.kn=g.m;Lg.an=g.e;Lg.sh=Math.atan2(g.e[2]-g.m[2],g.m[1]-g.e[1]);Lg.fp=f.p||0;Lg.yw=f.y}
  const W=v=>[v[0]+hipW[0],v[1]+hipW[1],v[2]+hipW[2]],add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]];
  defs="";gid=0;ACT=EX[ex].act?EX[ex].act(p):{};
@@ -441,9 +445,10 @@ function draw(p,dt){
   const pitch=Lg.fp!==undefined?Lg.fp*R:Math.max(Math.max(0,Math.min(1,(an[1]-ANK)/40))*22,Lg.pt||0)*R;
   return {d:proj(W(Lg.kn)).d,svg:K.o+K.f+footSvg(an,s,pitch,Lg.yw===undefined?EX[ex].yaw:Lg.yw)}};
  const tw=(p.tw||0)*R,sTt=Math.sin(VY-tw),cTt=Math.cos(VY-tw),wct=.5+.5*cTt;
- const rl=(p.rl||0)*R,cr=Math.cos(rl),sr=Math.sin(rl),ctw=Math.cos(tw),stw=Math.sin(tw);
+ const rl=(p.rl||0)*R,ctw=Math.cos(tw),stw=Math.sin(tw);
  // rompassen: opzij, omhoog, vooruit (met leunen, draaien en zijwaarts buigen)
- const tv=(x,y,z)=>{const a=x*cr+y*sr,b=y*cr-x*sr;return[a*ctw-z*stw*cl,b*cl-z*sl,b*sl+a*stw+z*ctw*cl]};
+ const tv=(x,y,z)=>{const[a,b]=spine(x,y,rl);return[a*ctw-z*stw*cl,b*cl-z*sl,b*sl+a*stw+z*ctw*cl]},
+  td=(x,y,z)=>{const c2=Math.cos(2*rl),s2=Math.sin(2*rl),a=x*c2+y*s2,b=y*c2-x*s2;return[a*ctw-z*stw*cl,b*cl-z*sl,b*sl+a*stw+z*ctw*cl]};
  const sh=s=>add(hipW,tv(s*SHW,192,0));
  const armSvg=(A,s)=>{const K={o:"",f:""},a=A.ab*R,a2=(A.ab2===undefined?A.ab:A.ab2)*R,f=A.fw*R,f2=(A.fw+A.el)*R,S0=sh(s);
   const ar=v=>EX[ex].at?[v[0]*ctw-v[2]*stw,v[1],v[0]*stw+v[2]*ctw]:v;
@@ -451,7 +456,7 @@ function draw(p,dt){
   let w=add(e,ar([FAL*s*Math.sin(a2),-FAL*Math.cos(a2)*Math.cos(f2),FAL*Math.cos(a2)*Math.sin(f2)]));
   let h=add(w,ar([HND*s*Math.sin(a2),-HND*Math.cos(a2)*Math.cos(f2),HND*Math.cos(a2)*Math.sin(f2)]));
   const Hh=p.H&&p.H[s<0?"L":"R"];
-  if(Hh){const tg=Hh.t?add(hipW,tv(...Hh.t)):Hh.w,pl=Hh.t?tv(...Hh.k):Hh.k,g=ik2(S0,tg,U,FAL,pl);let hd=Hh.d?(Hh.t?tv(...Hh.d):Hh.d):[g.e[0]-g.m[0],g.e[1]-g.m[1],g.e[2]-g.m[2]];const q=Math.hypot(hd[0],hd[1],hd[2])||1,m=Hh.m===undefined?1:Hh.m,mx=(x,y)=>x.map((v,i)=>v+(y[i]-v)*m);
+  if(Hh){const tg=Hh.t?add(hipW,tv(...Hh.t)):Hh.w,pl=Hh.t?td(...Hh.k):Hh.k,g=ik2(S0,tg,U,FAL,pl);let hd=Hh.d?(Hh.t?td(...Hh.d):Hh.d):[g.e[0]-g.m[0],g.e[1]-g.m[1],g.e[2]-g.m[2]];const q=Math.hypot(hd[0],hd[1],hd[2])||1,m=Hh.m===undefined?1:Hh.m,mx=(x,y)=>x.map((v,i)=>v+(y[i]-v)*m);
    const h2=[0,1,2].map(i=>g.e[i]+hd[i]/q*HND);e=mx(e,g.m);w=mx(w,g.e);h=mx(h,h2)}
   HP[s]=[(w[0]+h[0])/2,(w[1]+h[1])/2,(w[2]+h[2])/2];const sd=s<0?"L":"R";limb(proj(S0),proj(e),14,10.6,1.8,PS,K,[{k:"delt",t0:0,t1:.45,w:.85},{k:"arm",t0:.3,t1:.9,w:.55}],sd);limb(proj(e),proj(w),10.6,7.2,1.4,PS,K);limb(proj(w),proj(h),8.4,7.6,2.6,PS,K);
   {const a=proj(w),b=proj(h),dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,sg=s<0?-1:1,nx=-uy*sg,ny=ux*sg;
@@ -480,9 +485,9 @@ function draw(p,dt){
  if(EX[ex].hb)s+=nArm;
  s+=braid(near);
  const hyaw=.62*(VY-.6*tw+(p.hy||0)*R),roll=Math.max(-5,Math.min(5,swayL*14));
- s+=`<g transform="translate(${hx.toFixed(1)} ${hy.toFixed(1)}) rotate(${(p.tilt+roll+(p.rl||0)*.8).toFixed(2)})">${head(Math.sin(hyaw))}</g>`;
+ s+=`<g transform="translate(${hx.toFixed(1)} ${hy.toFixed(1)}) rotate(${(p.tilt+roll+(p.rl||0)*1.5).toFixed(2)})">${head(Math.sin(hyaw))}</g>`;
  if(!EX[ex].hb)s+=nArm;
- s+=propSvg(EX[ex],hipW);
+ s+=propSvg(EX[ex],hipW);if(p.tape)s+=tapeSvg(p.tape,hx,hy);
  fig.innerHTML=`<defs>${defs}</defs>`+s;
  const sc=document.getElementById("shadow");sc.setAttribute("cx",hp.x.toFixed(1));sc.setAttribute("rx",((p.lean>62&&hipW[1]<200?190:104)-p.jump*.8).toFixed(0));sc.setAttribute("opacity",(1-p.jump*.014).toFixed(2));
 }
@@ -688,9 +693,18 @@ EX.sidelunge.act=p=>{const e=p.u||0,g=p.w>0?"R":"L";return{["quad"+g]:.2+.8*e,qu
 EX.sumo.yaw=38;EX.sumo.extra=(t,p)=>{p.H=CLASP(sm(.1,.8,cl01(p.L.fl/66)))};
 EX.goodmorning.hb=1;EX.goodmorning.extra=(t,p)=>{p.H=NECK()};
 EX.twist.extra=(t,p)=>{p.H=CLASP(1)};
-// zijwaartse knie-crunch: handen in de nek, romp buigt naar de knie
-EX.oblique.hb=1;EX.oblique.fn=t=>{const{s,k}=half(t),p=mk({rl:24*s*k});p.u=k;p.w=s;Object.assign(s>0?p.R:p.L,{ab:3+69*k,fl:92*k,kn:112*k,ab2:3+9*k});p.sx=-s*10*k;
- p.H=NECK();p.H[s>0?"R":"L"].k=[s,.1-1.5*k,-.15+.3*k];return p};
+// joggen: elk been heeft steunfase en zwaaifase, met een zweefmoment ertussen
+const JOG=(t,o)=>{const p=mk({lean:o.lean,hz:0}),leg=f=>{f=((f%1)+1)%1;const sw=f<.42?0:Math.pow(Math.sin(Math.PI*(f-.42)/.58),1.15),g=f/.42,off=sm(.3,.46,f)*(1-sm(.5,.8,f));
+  const fl=f<.42?o.f0-(o.f0+o.f1)*g:-o.f1+(o.f0+o.f1)*sm(.5,1,f)+o.fw*sw;return{ab:3,ab2:3,fl:fl+8,kn:(f<.42?18+10*Math.sin(Math.PI*g):18)+o.kn*sw,pt:34*off+o.pt*sw}};
+ p.L=leg(t);p.R=leg(t+.5);const c=Math.cos(2*Math.PI*(t-.34)),arm=x=>({ab:12,ab2:-16,fw:4+44*x,el:96+10*x});p.AL=arm(c);p.AR=arm(-c);
+ p.tw=-9*c;p.hy=5*c;p.tilt=1.5*c;const b=Math.sin(2*Math.PI*(t-.21));p.jump=o.h*b*b;return p};
+EX.buttkick.fn=t=>JOG(t,{lean:9,f0:4,f1:5,fw:-7,kn:118,pt:22,h:17});
+// zijwaartse knie-crunch: handen in de nek, ruggengraat kromt zijwaarts tot elleboog en knie elkaar raken
+EX.oblique.hb=1;EX.oblique.fn=t=>{const{s,k}=half(t),p=mk({rl:32*s*k});p.u=k;p.w=s;const hx=-s*34*k,hy=299;p.hip=[hx,hy,0];
+ // knie recht opzij omhoog, onderbeen hangt eronder
+ const v=[.9,.62,s>0?.26:-.24],n=Math.hypot(...v),K=[hx+s*(24+T*v[0]/n),hy+16+T*v[1]/n,T*v[2]/n],A=[K[0]-s*28,K[1]-130,K[2]-28];
+ p.F=two(s,{a:mix([s*HX,G0,0],A,k),k:[s,.45,s>0?.3:-.05],p:18*k,y:12+30*k},{a:[-s*HX,G0,0],k:[-s*.1,.1,1]});
+ p.H=NECK();const h=p.H[s>0?"R":"L"];h.t=[s*(40-18*k),258,-26-6*k];h.k=[s,.1-.25*k,-.15+.5*k];return p};
 EX.oblique.act=p=>{const m=p.u||0;return{core:.35+.65*m,quad:.15,["quad"+(p.w>0?"R":"L")]:.15+.45*m,arm:.1,delt:.1}};
 // knie naar elleboog: handen aan de slapen, kin naar de borst, tegenoverliggende elleboog naar de knie
 EX.crunch.fn=t=>{const{s,k}=half(t),p=mk({lean:3+45*k,tw:-s*34*k,tilt:20*k});p.u=k;p.w=s;Object.assign(s>0?p.R:p.L,{ab:3-8*k,fl:109*k,kn:118*k,ab2:3-5*k});
@@ -879,7 +893,7 @@ const WT={nl:{narr:"Verteller: aan",narroff:"Verteller: uit",slower:"Iets rustig
  fr:{narr:"Narratrice : oui",narroff:"Narratrice : non",slower:"Un peu plus doucement",faster:"Un peu plus vite",inz:"Zone 2",left:"restant",start:"Démarrer",stop:"Stop",min:"min",ready:"Prépare-toi",work:"Effort",rest:"Repos",next:"Ensuite",round:"Tour",done:"Bravo !",fit:"Télécharger le fichier FIT",mute:"Son activé",muted:"Son coupé",fs:"Plein écran",keys:"Espace = pause · → passer · ← retour · M = son · F = plein écran · V = narratrice",time:"Durée",lapsl:"exercices",close:"Fermer",half:"À mi-chemin",last:"Dix secondes",first:"Premier exercice",speech:"fr-FR"},
  de:{narr:"Erzählerin: an",narroff:"Erzählerin: aus",slower:"Etwas ruhiger",faster:"Etwas schneller",inz:"Zone 2",left:"gesamt übrig",start:"Workout starten",stop:"Stopp",min:"Min.",ready:"Mach dich bereit",work:"Belastung",rest:"Pause",next:"Als Nächstes",round:"Runde",done:"Gut gemacht!",fit:"FIT-Datei herunterladen",mute:"Ton an",muted:"Ton aus",fs:"Vollbild",keys:"Leertaste = Pause · → überspringen · ← zurück · M = Ton · F = Vollbild · V = Erzählerin",time:"Trainingszeit",lapsl:"Übungen",close:"Schließen",half:"Halbzeit",last:"Noch zehn Sekunden",first:"Erste Übung",speech:"de-DE"}};
 const PER={squat:4,jack:2,knee:1.5,stepjack:3,revlunge:5,sidelunge:5,kickback:5,crunch:3,calf:3,boxing:2};
-Object.assign(PER,{plank:4,pushup:3,climber:1.4,shouldertap:2.4,burpee:4.8,sumo:4,squatjump:3,curtsy:5,buttkick:1.6,skater:2.4,oblique:3,armcircle:5,twist:4,frontkick:4,goodmorning:5,dbcurl:4,dbpress:4,dbrow:4,dblat:4,dbrdl:5,kbswing:2.4,kbgoblet:4,bandpull:3,bandrow:3.5,bandcurl:4});
+Object.assign(PER,{plank:4,pushup:3,climber:1.4,shouldertap:2.4,burpee:4.8,sumo:4,squatjump:3,curtsy:5,buttkick:.9,skater:2.4,oblique:3,armcircle:5,twist:4,frontkick:4,goodmorning:5,dbcurl:4,dbpress:4,dbrow:4,dblat:4,dbrdl:5,kbswing:2.4,kbgoblet:4,bandpull:3,bandrow:3.5,bandcurl:4});
 const WORK=40,REST=20,READY=10;
 const UI={
  nl:{hero:"Beweeg mee.",sub:"Een workout voor thuis. Cast hem naar je tv en train samen.",t1:"Kies je workout",ldur:"Duur",llvl:"Niveau",lmode:"Soort training",lvl:["Rustig","Gemiddeld","Stevig","Waanzin"],lvld:["30 s werk, 30 s rust, zonder sprongen.","40 s werk, 20 s rust.","45 s werk, 15 s rust, sneller tempo.","60 s werk, 0 s rust. Claire wordt drillsergeant. Geen genade."],mode:["Intervallen","Zone 2"],moded:["Werk en rust wisselen af. Een hartslagmeter is optioneel.","Rustige cardio voor vetverbranding, met lichte oefeningen. Met je hartslag coacht de app je in zone 2 (60 tot 70% van je maximum)."],plan:"{n} oefeningen, {r} {rr} · {w} s werk, {s} s rust · ongeveer {m} min",round1:"ronde",roundN:"rondes",startfs:"Start op groot scherm",tip:"Tip voor de tv: cast dit tabblad met Chrome (menu ⋮, Opslaan, delen en casten, Casten), kies je tv en klik op Start op groot scherm.",t2:"Koppel je hartslag en Strava",t2o:"(optioneel)",lhr:"Hartslag",libt:"Oefeningen bekijken",libs:"Kies een oefening om de animatie en de uitleg te zien."},
@@ -1018,13 +1032,26 @@ function wUi(){fsSync();const s=W.segs[W.i],x=TEXT[lang],w=WT[lang],rounds=Math.
  $("wnext").hidden=!(s.type!=="work");$("wnimg").src=IMG[s.ex]||"";$("wnimg").style.display=IMG[s.ex]?"":"none";$("wnl").textContent=w.next;$("wnn").textContent=x.ex[s.ex];
  $("wclock").textContent=Math.floor((tot-done)/60)+":"+String(Math.floor((tot-done)%60)).padStart(2,"0");$("wclocl").textContent=w.left}
 const DN={on:false,t:0};
-function byePose(T){if(T<2.4){const w=Math.sin(T*9);return mk({lean:2,tilt:2*w,AR:{ab:128+14*w,fw:0,el:0,ab2:150+26*w},AL:{ab:6,fw:0,el:6}})}
- const u=T-2.4,c=Math.sin(u*7.2),sx=Math.max(0,u)*95;
- return mk({lean:3,sx,tilt:2*c,jump:1.5*Math.abs(c),L:{fl:30*c,kn:Math.max(0,-c)*34},R:{fl:-30*c,kn:Math.max(0,c)*34},AL:{ab:6,fw:-24*c,el:12},AR:{ab:6,fw:24*c,el:12}})}
+// Gedempt klaar: plakband van de mond trekken, even zwaaien en vlot het beeld uit joggen
+const RIP=.62,WAVE=1.05,GO=2.05;
+function byePose(T){const tape=T<RIP;FACE.tape=tape;FACE.angry=T<RIP+.55;FACE.open=T<RIP?0:Math.max(0,1-(T-RIP)/.5)*.9;
+ if(T>=GO){const u=T-GO,go=sm(0,.35,u),p=JOG(u/.62+.12,{lean:12*go,f0:22*go,f1:24*go,fw:20*go,kn:62,pt:16,h:15*go});p.yaw=40*go;
+  p.hz=470*(u<.35?u*u/.7:u-.175);p.hy=0;return Object.assign(p,{tape:tapeAt(T)})}
+ // hand naar de mond, ruk opzij, terug
+ const up=sm(.02,.34,T),rip=sm(RIP-.05,RIP+.1,T),dn=sm(RIP+.35,RIP+.75,T),tug=T<RIP?Math.sin(T*46)*2.2*sm(.34,.45,T):0,
+  wv=sm(WAVE-.1,WAVE+.15,T)*(1-sm(GO-.2,GO,T)),w=Math.sin((T-WAVE)*15);
+ const p=mk({lean:2,tilt:tug*.8+(-9*rip*(1-sm(RIP+.12,RIP+.6,T)))+2.5*w*wv,AR:{ab:8+118*wv+9*w*wv,ab2:8+134*wv+26*w*wv,fw:0,el:6},AL:{ab:8,fw:0,el:6}});
+ const m=[-52,226,42+tug],o=[-150,214,78],h=[0,1,2].map(i=>m[i]+(o[i]-m[i])*rip);h[1]+=16*Math.sin(Math.PI*rip);
+ p.H={L:{t:h,k:[-1,-.8,.1],d:[1-1.5*rip,.35,-.1],m:up*(1-dn)}};p.tape=tapeAt(T);return p}
+// losgetrokken plakband: eerst in de hand, dan dwarrelt het naar de grond
+function tapeAt(T){if(T<RIP+.02||T>RIP+2.2)return null;const u=T-RIP-.3;return{hold:u<0,u:Math.max(0,u),a:u<0?1:1-sm(1.2,1.9,u)}}
+function tapeSvg(q,hx,hy){if(q.hold&&HP[-1]){const h=proj(HP[-1]);DN.tp=[h.x-6,h.y-4]}const o=DN.tp;if(!o)return"";
+ const x=o[0]-58*Math.min(q.u,.75)+9*Math.sin(q.u*9),y=Math.min(FLOOR+14,o[1]-70*q.u+620*q.u*q.u),r=q.hold?-24:-24+Math.min(q.u,.85)*330;
+ return`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(0)})" opacity="${q.a.toFixed(2)}"><path d="M-16 -6 Q0 -12 16 -5 l-3 3 l3 3 l-3 3 l3 3 Q0 2 -16 8 l3 -3 l-3 -3 l3 -3 Z" fill="#c9ced6" stroke="#6f7782" stroke-width="1.5"/></g>`}
 function dancePose(T){if(DN.bye)return byePose(T);const b=T*2*Math.PI/.78,s=Math.sin(b),c=Math.cos(b),h=Math.sin(b/2),u=x=>(x+1)/2,L=Math.max(0,s),Rr=Math.max(0,-s);
  const arm=(ph)=>{const a=u(ph*s);return{ab:35+125*a,fw:25*c*ph,el:70*(1-a)}};
  return mk({lean:5+4*Math.abs(c),tilt:7*s,tw:26*h,hy:30*h,jump:5+6*Math.abs(s),L:{ab:12,fl:34*L,kn:62*L,ab2:12},R:{ab:12,fl:34*Rr,kn:62*Rr,ab2:12},AL:arm(1),AR:arm(-1)})}
-function danceOn(on){DN.on=on;DN.t=0;DN.bye=!!(on&&W.mute);const st=document.querySelector(".stage");if(st)st.classList.toggle("dn",on);$("wend").classList.toggle("dn",on)}
+function danceOn(on){DN.on=on;DN.t=0;DN.tp=null;DN.bye=!!(on&&W.mute);const st=document.querySelector(".stage");if(st)st.classList.toggle("dn",on);$("wend").classList.toggle("dn",on)}
 function wFinish(manual){if(manual)wLeave();W.on=false;wake(false);$("zmsg").hidden=true;window.scrollTo(0,0);beep(990,.8,.35);const w=WT[lang];vSay("done",w.done);
  const timer=Math.max(1,Math.round(W.total));const avg=HR.n>5?Math.round(HR.sum/HR.n):null;W.fit=buildFit({startMs:W.startMs,timer,laps:W.laps,records:W.records,avgHr:avg,maxHr:avg?HR.peak:null});
  $("wend").hidden=false;SV.msg="";SV.link=null;SV.ok=false;sUi();$("wendt").textContent=w.done;$("wends").textContent=w.time+": "+Math.floor(timer/60)+" min "+String(timer%60).padStart(2,"0")+" s · "+W.laps.length+" "+w.lapsl;
@@ -1053,9 +1080,9 @@ $("wfs").onclick=()=>fsToggle(false);
 $("wfit").onclick=wDownload;$("wclose").onclick=()=>{danceOn(false);$("wend").hidden=true;document.body.classList.remove("wk");if(document.fullscreenElement)document.exitFullscreen();document.querySelector(".wrap").classList.remove("fsx");document.body.style.overflow="";window.scrollTo(0,0)};
 const ICO={prev:'<svg viewBox="0 0 24 24"><path d="M6 5h2.4v14H6zM20 5.5v13a1 1 0 0 1-1.6.8L9.6 12.8a1 1 0 0 1 0-1.6l8.8-6.5a1 1 0 0 1 1.6.8z"/></svg>',next:'<svg viewBox="0 0 24 24"><path d="M15.6 5H18v14h-2.4zM4 5.5v13a1 1 0 0 0 1.6.8l8.8-6.5a1 1 0 0 0 0-1.6L5.6 4.7A1 1 0 0 0 4 5.5z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M6 4.5h4v15H6zM14 4.5h4v15h-4z"/></svg>',play:'<svg viewBox="0 0 24 24"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.9l12-7.4a1 1 0 0 0 0-1.8l-12-7.4A1 1 0 0 0 7 4.6z"/></svg>',vol:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.6l4.9 4.1a.8.8 0 0 0 1.3-.6V6a.8.8 0 0 0-1.3-.6L7.6 9.5zM16.5 8.3a5 5 0 0 1 0 7.4l-1.4-1.4a3 3 0 0 0 0-4.6zM19 5.8a8.6 8.6 0 0 1 0 12.4l-1.4-1.4a6.6 6.6 0 0 0 0-9.6z"/></svg>',mute:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.6l4.9 4.1a.8.8 0 0 0 1.3-.6V6a.8.8 0 0 0-1.3-.6L7.6 9.5zM16.2 9.6l1.9 1.9 1.9-1.9 1.3 1.3-1.9 1.9 1.9 1.9-1.3 1.3-1.9-1.9-1.9 1.9-1.3-1.3 1.9-1.9-1.9-1.9z"/></svg>',stop:'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.2"/></svg>'};
 // Tv-app: filmpjes van Claire komen van de website (zo blijft de APK bij), met die in de APK als reserve.
-{const of=window.fetch;window.fetch=function(u,o){if(typeof u==="string"&&/^\/__tv\/[nw]\/.+\.mp4$/.test(u))return of("/tv/"+u.slice(6),o).then(r=>{if(!r.ok||!/video/.test(r.headers.get("content-type")||""))throw 0;return r}).catch(()=>of(u,o));return of.apply(this,arguments)}}
+{const of=window.fetch;window.fetch=function(u,o){if(typeof u==="string"&&/^\/__tv\/[nw]\/.+\.mp4$/.test(u))if(DN.bye)u=u.replace("dance.mp4","bye.mp4");return of("/tv/"+u.slice(6),o).then(r=>{if(!r.ok||!/video/.test(r.headers.get("content-type")||""))throw 0;return r}).catch(()=>of(u,o));return of.apply(this,arguments)}}
 // Tv-app: zichtbare knoppen voor geluid en verteller, met de pijl van de afstandsbediening erbij
-function tvBtns(){if(!window.LTV)return;let b=$("tvb");if(!b){b=document.createElement("div");b.id="tvb";b.innerHTML='<button type="button" tabindex="-1"></button><button type="button" tabindex="-1"></button>';document.querySelector(".stage").appendChild(b);b.children[0].onclick=()=>{$("wmute").click();fsSync()};b.children[1].onclick=()=>$("wnarr").click()}
+function tvBtns(){if(!window.LTV)return;const tv=$("tvv");if(tv&&!tv.dataset.b){tv.dataset.b=1;tv.addEventListener("playing",()=>{if(DN.on&&DN.bye)tv.loop=false})}let b=$("tvb");if(!b){b=document.createElement("div");b.id="tvb";b.innerHTML='<button type="button" tabindex="-1"></button><button type="button" tabindex="-1"></button>';document.querySelector(".stage").appendChild(b);b.children[0].onclick=()=>{$("wmute").click();fsSync()};b.children[1].onclick=()=>$("wnarr").click()}
  b.hidden=!W.on;const w=WT[lang],set=(e,h,off)=>{if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}e.classList.toggle("off",off)};
  set(b.children[0],"<i>▲</i>"+ICO[W.mute?"mute":"vol"]+"<span>"+(W.mute?w.muted:w.mute)+"</span>",!!W.mute);set(b.children[1],"<i>▼</i><span>"+(W.narr?w.narr:w.narroff)+"</span>",!W.narr)}
 function fsSync(){tvBtns();const w=WT[lang],k=(id,ic,on,tt)=>{const b=$(id),sig=ic+on;if(b.dataset.sg!==sig){b.dataset.sg=sig;b.innerHTML=ICO[ic];b.dataset.on=on?"1":"0"}b.title=tt;b.setAttribute("aria-label",tt)};
