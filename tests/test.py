@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Controleert de app voor een commit. Nodig: Python met Playwright (Chromium of Chrome).
+
+    python3 tests/test.py
+"""
+import functools, http.server, json, os, re, subprocess, sys, threading
+from playwright.sync_api import sync_playwright
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PUB = os.path.join(ROOT, "public")
+LANGS = ["nl", "en", "fr", "de"]
+fouten = []
+
+
+def check(naam, problemen):
+    print(("ok    " if not problemen else "FOUT  ") + naam)
+    for p in list(problemen)[:10]:
+        print("        " + str(p))
+    if problemen:
+        fouten.append(naam)
+
+
+class Stil(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Stil, directory=PUB))
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+URL = f"http://127.0.0.1:{srv.server_address[1]}/"
+
+# 1. geen geheimen of rommel in git
+files = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], cwd=ROOT, capture_output=True, text=True).stdout.split("\n")
+files = [f for f in files if f and os.path.exists(os.path.join(ROOT, f))]
+bad = [f for f in files if re.search(r"(^|/)\.env|\.jks$|\.DS_Store$|\.apk$", f)]
+for f in files:
+    if f.endswith((".html", ".js", ".mjs", ".json", ".py", ".sh", ".java", ".md", ".xml")):
+        t = open(os.path.join(ROOT, f), encoding="utf8", errors="ignore").read()
+        if re.search(r"\bsk_[a-f0-9]{30,}|client_secret['\"]?\s*[:=]\s*['\"][a-f0-9]{30,}", t):
+            bad.append("mogelijke sleutel in " + f)
+check("geen geheimen of rommelbestanden", bad)
+
+with sync_playwright() as p:
+    try:
+        b = p.chromium.launch()
+    except Exception:
+        b = p.chromium.launch(executable_path=os.environ.get("CHROME", "/usr/bin/google-chrome"))
+    js = []
+
+    def page(w=1280, h=720, url=URL):
+        g = b.new_page(viewport={"width": w, "height": h})
+        g.on("pageerror", lambda e: js.append(str(e)[:200]))
+        g.goto(url)
+        g.wait_for_timeout(300)
+        return g
+
+    g = page()
+    ids = g.evaluate("IDS")
+
+    # 2. elke oefening is volledig
+    check(f"{len(ids)} oefeningen hebben naam, uitleg, tempo en spieren in 4 talen", g.evaluate("""L=>{const o=[];for(const e of IDS){
+      if(!(PER[e]>0))o.push(e+': geen tempo');if(!(EX[e].m||[]).length)o.push(e+': geen spieren');
+      for(const l of L){if(!TEXT[l].ex[e])o.push(e+': naam '+l);if(!TEXT[l].cue[e])o.push(e+': korte tip '+l);
+        const i=INFO[e]&&INFO[e][l];if(!i||!i.how||(i.err||[]).length<3)o.push(e+': uitleg '+l)}}return o}""", LANGS))
+    check("elke beweging tekent zonder fouten", g.evaluate("""()=>{const o=[];for(const e of IDS)for(let i=0;i<30;i++){ex=e;
+      try{draw(pose(e,i/30),.03);if(/NaN|undefined|Infinity/.test(fig.innerHTML))throw Error('ongeldige waarde')}catch(x){o.push(e+' '+i+': '+x.message);break}}return o}"""))
+
+    # 3. bestanden die bij een oefening horen
+    mis = [f"img/{e}.jpg" for e in ids if not os.path.exists(f"{PUB}/img/{e}.jpg")]
+    mis += [f"tv/{d}/{e}.mp4" for d in "nw" for e in ids + ["stand", "dance", "bye"] if not os.path.exists(f"{PUB}/tv/{d}/{e}.mp4")]
+    check("foto's en tv-filmpjes aanwezig", mis)
+    man = json.load(open(f"{PUB}/audio/manifest.json"))["langs"]
+    check("stemclip voor naam en tip van elke oefening", [f"{l}: {k} {e}" for l in LANGS for k in ("name", "tips") for e in ids if e not in man[l][k]])
+
+    # 4. elk programma levert een workout, zonder twee keer dezelfde oefening na elkaar
+    check("programma's op elk niveau", g.evaluate("""()=>{const o=[];for(const lvl of [0,1,2,3])for(const pr of Object.keys(PROG)){CFG.lvl=lvl;CFG.prog=pr;CFG.eq=[];CFG.mode='int';wStart();
+      const w=W.segs.filter(s=>s.type==='work').map(s=>s.ex);if(w.length<5)o.push(pr+' niveau '+lvl+': '+w.length+' oefeningen');if(w.some(e=>!IDS.includes(e)))o.push(pr+': onbekende oefening');
+      for(let i=1;i<w.length;i++)if(w[i]===w[i-1]){o.push(pr+' niveau '+lvl+': '+w[i]+' twee keer na elkaar');break}}return o}"""))
+    g.close()
+
+    # 5. icoonknoppen altijd in beeld
+    bad = []
+    for naam, w, h, full in [("venster", 1280, 720, 0), ("volledig scherm", 1920, 1080, 1), ("telefoon", 375, 667, 0), ("telefoon volledig", 375, 667, 1)]:
+        g = page(w, h)
+        g.evaluate("full=>{if(full)Element.prototype.requestFullscreen=undefined;wStart();if(full)fsToggle(true)}", full)
+        g.wait_for_timeout(200)
+        for i in ("fprev", "fplay", "fnext", "fmute", "fstop"):
+            r = g.evaluate("i=>{const r=document.getElementById(i).getBoundingClientRect();return [r.width,r.x,r.y,r.right,r.bottom]}", i)
+            if r[0] < 24 or r[1] < 0 or r[2] < 0 or r[3] > w or r[4] > h:
+                bad.append(f"{naam}: {i} niet in beeld {[round(x) for x in r]}")
+        g.close()
+    check("icoonknoppen in beeld op elk scherm", bad)
+
+    # 6. techniektip ook zonder verteller
+    g = page()
+    g.evaluate("()=>{W.narr=false;wStart();W.i=W.segs.findIndex(s=>s.type==='work');wEnter()}")
+    g.wait_for_timeout(500)
+    check("techniektip met de verteller uit", [] if g.evaluate("(W.ev||[]).some(e=>e.k==='tip')") else ["geen tip gepland"])
+    g.close()
+
+    # 7. Strava aanvaardt enkel een aanmelding die hier begon
+    calls = []
+    c = b.new_context()
+    g = c.new_page()
+    g.route("**/api/strava/**", lambda r: (calls.append(r.request.url), r.fulfill(status=200, content_type="application/json", body='{"error":"test"}')))
+    g.goto(URL)
+    host = g.evaluate("stravaOk.toString()")
+    g.evaluate("localStorage.setItem('lab160.state','goed')")
+    g.goto(URL + "?code=x&scope=activity:write&state=fout")
+    g.wait_for_timeout(300)
+    een = len(calls)
+    g.evaluate("localStorage.setItem('lab160.state','goed')")
+    g.goto(URL + "?code=x&scope=activity:write&state=goed")
+    g.wait_for_timeout(300)
+    actief = g.evaluate("stravaOk()")
+    check("Strava weigert vreemde aanmelding", (["vreemde code werd aanvaard"] if een else []) + (["echte aanmelding werd geweigerd"] if actief and len(calls) != 1 else []) + ([] if actief else ["niet te testen: stravaOk() is hier false"]))
+    check("geen JavaScript-fouten", sorted(set(js)))
+    b.close()
+
+print("\nAlles in orde." if not fouten else f"\n{len(fouten)} controle(s) mislukt.")
+sys.exit(1 if fouten else 0)

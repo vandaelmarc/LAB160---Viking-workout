@@ -9,6 +9,7 @@ Live: https://lab160-workout.pages.dev
 - `public/index.html`: de hele app (één bestand). Foto's in `public/img/`, stemclips in `public/audio/<taal>/`, filmpjes voor de tv-app in `public/tv/`.
 - `functions/api/strava/`: vier kleine Cloudflare Pages Functions voor de Strava-koppeling. Het Client Secret staat alleen daar.
 - `tv-app/`: APK voor Google TV (zie `tv-app/README.md`).
+- `tests/`: controles, draai `python3 tests/test.py` voor elke commit. Afspraken staan in `CLAUDE.md`.
 - `voice/`: script en generator (`make.mjs`) voor de ElevenLabs-stemclips van Claire. De API-sleutel staat in `.env` (staat in `.gitignore`, nooit committen).
 
 ## Online zetten (Cloudflare Pages)

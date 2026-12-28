@@ -6,3 +6,5 @@
 tv-app/out/
 tv-app/*.apk
 __pycache__/
+.DS_Store
+voice-new.tgz
