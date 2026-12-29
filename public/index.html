@@ -30,7 +30,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px}
 #setup .row,#settings .row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 20px;align-items:center}#settings .row{align-items:start}#settings .row .lab{padding-top:11px}#setup .row[hidden]{display:none}#setup .lab,#settings .lab{margin:0;font-size:15px}
 #settings{display:none}#settings h2{color:#fff;margin:14px 0 14px;font-size:30px;letter-spacing:-.02em}#settings .link{margin-top:0}#settings .row+.row{border-top:1px solid var(--line);padding-top:18px}#settings .row:first-child{margin-top:0}#settings .keys:empty{display:none}
 body.st #settings{display:block}body.st #setup,body.st>main>header,body.lb>main>header,body.lb #settings{display:none}
-@media(max-width:700px){main{padding:14px 12px 24px}.brand img{width:40px;height:40px}.brand span{display:none}.lang button{padding:7px 10px}#setup{margin-top:12px;padding:14px 14px 16px;border-radius:24px}#setup .row{grid-template-columns:1fr;gap:4px;margin-top:9px}#setup .row:first-child{margin-top:0}#setup .lab{font-size:13px}#setup .seg{gap:5px}#setup .seg button{flex:1 0 auto;padding:8px 7px;font-size:13px}#foot{display:none}#setup .plan{margin-top:12px;font-size:13px;padding:8px 12px}#setup .ctas{margin-top:12px}#setup .cta{min-height:54px;padding:12px}#settings .card{padding:18px}#settings .row{grid-template-columns:1fr}#settings .row .lab{padding-top:0}}
+@media(max-width:700px){main{padding:14px 12px 24px}.brand img{width:40px;height:40px}.brand span{display:none}.lang button{padding:7px 10px}#setup{margin-top:12px;padding:14px 14px 16px;border-radius:24px}#setup .row{grid-template-columns:1fr;gap:4px;margin-top:9px}#setup .row:first-child{margin-top:0}#setup .lab{font-size:13px}#setup .seg{gap:5px}#setup .seg button{flex:1 0 auto;padding:8px 7px;font-size:13px}#foot{display:none}#setup .plan{margin-top:12px;font-size:13px;padding:8px 12px}#setup .ctas{margin-top:12px}#setup .cta{min-height:54px;padding:12px}#settings .card{padding:18px}#settings .row{grid-template-columns:1fr}#settings .row .lab{padding-top:0}body.wk #replabel{font-size:12px;padding:5px 10px}}
 @media(max-height:800px) and (min-width:701px){#setup{padding:20px 28px}#setup .row{margin-top:13px}#setup .row:first-child{margin-top:0}#setup .plan{margin-top:14px}#setup .ctas{margin-top:14px}.cta{min-height:58px}}
 .card h2{display:flex;align-items:center;gap:12px;margin:0 0 4px;font-size:22px;font-weight:800;letter-spacing:-.02em}
 .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--cy);color:var(--ink);font-weight:800;font-size:16px;flex:none}
@@ -67,8 +67,7 @@ body.st #settings{display:block}body.st #setup,body.st>main>header,body.lb>main>
 .reps{text-align:right;font-variant-numeric:tabular-nums}
 .reps b{font-size:46px;font-weight:850;color:var(--cyd);letter-spacing:-.03em}
 .reps span{display:block;color:var(--mute);font-size:13px}
-body.wk #rep{display:none}
-body.wk #replabel{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
+body:not(.wk) #replabel{display:none}body.wk #replabel{display:inline-block;white-space:nowrap;background:var(--ink);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
 .ctl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
 .ctl button{border:0;background:var(--cy);color:var(--ink);border-radius:999px;padding:10px 22px;font:inherit;font-size:15px;font-weight:750;cursor:pointer}
 .ctl .ghost{background:#ffffff1f;color:#fff;border:1px solid #ffffff40}
@@ -183,7 +182,7 @@ body.wk #play,body.wk #wmute,body.wk #wstop{display:none!important}
 <div class="wrap">
 <section class="stage">
   <div class="top"><div class="hud"><div class="ex" id="exname"></div><div class="cue" id="cue"></div><div class="mus" id="mus"></div></div>
-  <div class="reps"><b id="rep">0</b><span id="replabel"></span><div class="hr" id="hr" hidden><b id="hrv">--</b> <small id="hrunit"></small> <span class="hrz" id="hrz"></span><div class="zbar" id="zbar"><i></i><i></i><i></i><i></i><i></i></div></div></div></div>
+  <div class="reps"><span id="replabel"></span><div class="hr" id="hr" hidden><b id="hrv">--</b> <small id="hrunit"></small> <span class="hrz" id="hrz"></span><div class="zbar" id="zbar"><i></i><i></i><i></i><i></i><i></i></div></div></div></div>
   <svg id="svg" viewBox="-60 -20 520 790" style="max-width:560px;margin:0 auto" role="img" aria-label="Animatie van de oefening">
     <defs>
       <linearGradient id="gSkin" x1="0" x2="1"><stop offset="0" stop-color="#d9a07b"/><stop offset=".5" stop-color="#ebb893"/><stop offset="1" stop-color="#cf9370"/></linearGradient>
@@ -224,16 +223,16 @@ body.wk #play,body.wk #wmute,body.wk #wstop{display:none!important}
 <footer id="foot">LAB160 · Keep moving on</footer>
 </main><script>
 const TEXT={
- nl:{sub:"Claire, frontaal: sterk, vrouwelijk, herkenbaar. Eén skelet, oefeningen als data.",reps:"herhalingen",tempo:"Tempo",sec:"s per herhaling",pause:"Pauze",play:"Verder",
+ nl:{sub:"Claire, frontaal: sterk, vrouwelijk, herkenbaar. Eén skelet, oefeningen als data.",tempo:"Tempo",sec:"s per herhaling",pause:"Pauze",play:"Verder",
   ex:{squat:"Squat",jack:"Jumping jack",knee:"High knees"},
   cue:{squat:"Zak neer, borst omhoog, voeten plat",jack:"Spring open, armen boven je hoofd",knee:"Knieën hoog, zwaai mee met je armen"}},
- en:{sub:"Claire, front view: strong, feminine, recognisable. One skeleton, exercises as data.",reps:"reps",tempo:"Tempo",sec:"s per rep",pause:"Pause",play:"Resume",
+ en:{sub:"Claire, front view: strong, feminine, recognisable. One skeleton, exercises as data.",tempo:"Tempo",sec:"s per rep",pause:"Pause",play:"Resume",
   ex:{squat:"Squat",jack:"Jumping jack",knee:"High knees"},
   cue:{squat:"Sit back, chest up, feet flat",jack:"Jump out, arms overhead",knee:"Knees high, pump your arms"}},
- fr:{sub:"Claire, de face : forte, féminine, reconnaissable. Un squelette, des exercices en données.",reps:"répétitions",tempo:"Tempo",sec:"s par répétition",pause:"Pause",play:"Reprendre",
+ fr:{sub:"Claire, de face : forte, féminine, reconnaissable. Un squelette, des exercices en données.",tempo:"Tempo",sec:"s par répétition",pause:"Pause",play:"Reprendre",
   ex:{squat:"Squat",jack:"Jumping jack",knee:"Montées de genoux"},
   cue:{squat:"Assieds-toi, poitrine haute, pieds à plat",jack:"Saute, bras au-dessus de la tête",knee:"Genoux hauts, balance les bras"}},
- de:{sub:"Claire, frontal: stark, weiblich, wiedererkennbar. Ein Skelett, Übungen als Daten.",reps:"Wdh.",tempo:"Tempo",sec:"s pro Wdh.",pause:"Pause",play:"Weiter",
+ de:{sub:"Claire, frontal: stark, weiblich, wiedererkennbar. Ein Skelett, Übungen als Daten.",tempo:"Tempo",sec:"s pro Wdh.",pause:"Pause",play:"Weiter",
   ex:{squat:"Kniebeuge",jack:"Hampelmann",knee:"Kniehebelauf"},
   cue:{squat:"Hinsetzen, Brust raus, Füße flach",jack:"Spring auseinander, Arme über den Kopf",knee:"Knie hoch, Arme mitschwingen"}}
 };
@@ -803,15 +802,15 @@ Object.assign(INFO,NI);
 // ---------- infokolom ----------
 function setPanel(l){const P=PANEL[l],I=INFO[ex][l];$("pt").textContent=P.t;$("pimg").src=IMG[ex]||"";$("pimg").style.display=IMG[ex]?"":"none";$("pimg").alt=TEXT[l].ex[ex];$("phow").textContent=P.how;$("ptxt").textContent=I.how;$("pmush").textContent=P.mus;$("pmus").innerHTML=EX[ex].m.map(k=>`<span><i class="dot"></i>${MUS[l][k]}</span>`).join("");$("perrh").textContent=P.err;$("perr").innerHTML=I.err.map(e=>`<li>${e}</li>`).join("")}
 
-let lang="nl",ex="squat",playing=true,t=0,reps=0,last=performance.now(),period=4;
+let lang="nl",ex="squat",playing=true,t=0,last=performance.now(),period=4;
 const $=i=>document.getElementById(i);
 TEXT.nl.sub="Claire in beweging: sterk, rustig getekend, spieren in het rood. Eén skelet, oefeningen als data.";
 TEXT.en.sub="Claire in motion: strong, calmly drawn, worked muscles in red. One skeleton, exercises as data.";
 TEXT.fr.sub="Claire en mouvement : forte, dessin sobre, muscles sollicités en rouge. Un squelette, des exercices en données.";
 TEXT.de.sub="Claire in Bewegung: stark, ruhig gezeichnet, trainierte Muskeln in Rot. Ein Skelett, Übungen als Daten.";
-function setLang(l){lang=l;try{libUi()}catch(_){}const x=TEXT[l];$("exname").textContent=x.ex[ex];$("cue").textContent=x.cue[ex];$("mus").innerHTML=EX[ex].m.map(k=>`<span><i class="dot"></i>${MUS[l][k]}</span>`).join("");$("replabel").textContent=x.reps;$("tempolabel").textContent=x.tempo;$("play").textContent=playing?x.pause:x.play;$("tempoval").textContent=period+" "+x.sec;document.documentElement.lang=l;[...$("lang").children].forEach(b=>b.classList.toggle("on",b.dataset.l===l));[...$("exsel").children].forEach(b=>{b.textContent=x.ex[b.dataset.e];b.classList.toggle("on",b.dataset.e===ex)});setPanel(l);if(typeof wLabels==="function"){wLabels();setupUi();hrUi();if(typeof sUi==="function")sUi();if(W.on)wUi()}}
+function setLang(l){lang=l;try{libUi()}catch(_){}const x=TEXT[l];$("exname").textContent=x.ex[ex];$("cue").textContent=x.cue[ex];$("mus").innerHTML=EX[ex].m.map(k=>`<span><i class="dot"></i>${MUS[l][k]}</span>`).join("");$("tempolabel").textContent=x.tempo;$("play").textContent=playing?x.pause:x.play;$("tempoval").textContent=period+" "+x.sec;document.documentElement.lang=l;[...$("lang").children].forEach(b=>b.classList.toggle("on",b.dataset.l===l));[...$("exsel").children].forEach(b=>{b.textContent=x.ex[b.dataset.e];b.classList.toggle("on",b.dataset.e===ex)});setPanel(l);if(typeof wLabels==="function"){wLabels();setupUi();hrUi();if(typeof sUi==="function")sUi();if(W.on)wUi()}}
 for(const l of["nl","en","fr","de"]){const b=document.createElement("button");b.textContent=l.toUpperCase();b.dataset.l=l;b.onclick=()=>setLang(l);$("lang").appendChild(b)}
-for(const e of IDS){const b=document.createElement("button");b.dataset.e=e;b.onclick=()=>{if(W.on)return;ex=e;period=PER[e];$("tempo").value=period;t=0;reps=0;$("rep").textContent=0;prevH=null;setLang(lang)};$("exsel").appendChild(b)}
+for(const e of IDS){const b=document.createElement("button");b.dataset.e=e;b.onclick=()=>{if(W.on)return;ex=e;period=PER[e];$("tempo").value=period;t=0;prevH=null;setLang(lang)};$("exsel").appendChild(b)}
 
 // ---------- bibliotheek ----------
 const LIBL={nl:{set:"Instellingen",open:"Oefeningen bekijken",back:"Terug",title:"Oefeningen",sub:"Kies een oefening voor animatie en uitleg.",all:"Alles",floor:"Op de grond",db:"Halters",kb:"Kettlebell",band:"Elastiek",none:"Geen oefeningen"},en:{set:"Settings",open:"Browse exercises",back:"Back",title:"Exercises",sub:"Pick an exercise for the animation and guide.",all:"All",floor:"On the floor",db:"Dumbbells",kb:"Kettlebell",band:"Band",none:"No exercises"},fr:{set:"Réglages",open:"Voir les exercices",back:"Retour",title:"Exercices",sub:"Choisis un exercice pour l'animation et le guide.",all:"Tout",floor:"Au sol",db:"Haltères",kb:"Kettlebell",band:"Élastique",none:"Aucun exercice"},de:{set:"Einstellungen",open:"Übungen ansehen",back:"Zurück",title:"Übungen",sub:"Wähle eine Übung für Animation und Anleitung.",all:"Alle",floor:"Am Boden",db:"Hanteln",kb:"Kettlebell",band:"Band",none:"Keine Übungen"}};
@@ -836,7 +835,7 @@ $("libback").onclick=()=>{document.body.classList.remove("lb");window.scrollTo(0
 $("play").onclick=()=>{playing=!playing;try{if(!playing)VA.pause();else if(VP>0)VA.play().catch(()=>{})}catch(e){}setLang(lang)};
 $("tempo").oninput=e=>{period=+e.target.value;setLang(lang)};
 function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;
- if(playing){if(W.on){wStep(dt);hrTick(dt)}const nt=t+dt/period;if(nt>=1)reps++;t=nt%1;if(!W.on)$("rep").textContent=reps}
+ if(playing){if(W.on){wStep(dt);hrTick(dt)}const nt=t+dt/period;t=nt%1}
  const wk=W.on?W.segs[W.i]:null;
  faceUpdate(dt);if(DN.on){DN.t+=dt;draw(dancePose(DN.t),dt)}else draw((wk&&wk.type!=="work")?clone(STAND):pose(ex,t),dt);requestAnimationFrame(tick)}
 // ---------- minimaal FIT-activiteitsbestand (geen externe bibliotheek) ----------
@@ -894,10 +893,10 @@ function hrTick(dt){if(HR.cur!=null&&performance.now()-HR.last>6000){HR.cur=null
 $("hrbtn").onclick=()=>{if(HR.dev)hrStop();else hrConnect()};
 
 // ---------- workout-speler ----------
-const WT={nl:{narr:"Verteller: aan",narroff:"Verteller: uit",slower:"Iets rustiger aan",faster:"Iets sneller",inz:"Zone 2",left:"totaal nog",start:"Start workout",stop:"Stop",min:"min",ready:"Maak je klaar",work:"Werk",rest:"Rust",next:"Straks",round:"Ronde",done:"Goed gedaan!",fit:"Download FIT-bestand",mute:"Geluid aan",muted:"Geluid uit",fs:"Volledig scherm",keys:"Spatie = pauze · → overslaan · ← terug · M = geluid · F = volledig scherm · V = verteller",time:"Trainingstijd",lapsl:"oefeningen",close:"Sluiten",half:"Halverwege",last:"Nog tien seconden",first:"Eerste oefening",speech:"nl-NL"},
- en:{narr:"Narrator: on",narroff:"Narrator: off",slower:"Ease off a little",faster:"A bit faster",inz:"Zone 2",left:"left in total",start:"Start workout",stop:"Stop",min:"min",ready:"Get ready",work:"Work",rest:"Rest",next:"Up next",round:"Round",done:"Well done!",fit:"Download FIT file",mute:"Sound on",muted:"Sound off",fs:"Full screen",keys:"Space = pause · → skip · ← back · M = sound · F = full screen · V = narrator",time:"Workout time",lapsl:"exercises",close:"Close",half:"Halfway",last:"Ten seconds left",first:"First exercise",speech:"en-US"},
- fr:{narr:"Narratrice : oui",narroff:"Narratrice : non",slower:"Un peu plus doucement",faster:"Un peu plus vite",inz:"Zone 2",left:"restant",start:"Démarrer",stop:"Stop",min:"min",ready:"Prépare-toi",work:"Effort",rest:"Repos",next:"Ensuite",round:"Tour",done:"Bravo !",fit:"Télécharger le fichier FIT",mute:"Son activé",muted:"Son coupé",fs:"Plein écran",keys:"Espace = pause · → passer · ← retour · M = son · F = plein écran · V = narratrice",time:"Durée",lapsl:"exercices",close:"Fermer",half:"À mi-chemin",last:"Dix secondes",first:"Premier exercice",speech:"fr-FR"},
- de:{narr:"Erzählerin: an",narroff:"Erzählerin: aus",slower:"Etwas ruhiger",faster:"Etwas schneller",inz:"Zone 2",left:"gesamt übrig",start:"Workout starten",stop:"Stopp",min:"Min.",ready:"Mach dich bereit",work:"Belastung",rest:"Pause",next:"Als Nächstes",round:"Runde",done:"Gut gemacht!",fit:"FIT-Datei herunterladen",mute:"Ton an",muted:"Ton aus",fs:"Vollbild",keys:"Leertaste = Pause · → überspringen · ← zurück · M = Ton · F = Vollbild · V = Erzählerin",time:"Trainingszeit",lapsl:"Übungen",close:"Schließen",half:"Halbzeit",last:"Noch zehn Sekunden",first:"Erste Übung",speech:"de-DE"}};
+const WT={nl:{exn:"Oefening {i} van {n}",narr:"Verteller: aan",narroff:"Verteller: uit",slower:"Iets rustiger aan",faster:"Iets sneller",inz:"Zone 2",left:"totaal nog",start:"Start workout",stop:"Stop",min:"min",ready:"Maak je klaar",rest:"Rust",next:"Straks",done:"Goed gedaan!",fit:"Download FIT-bestand",mute:"Geluid aan",muted:"Geluid uit",fs:"Volledig scherm",keys:"Spatie = pauze · → overslaan · ← terug · M = geluid · F = volledig scherm · V = verteller",time:"Trainingstijd",lapsl:"oefeningen",close:"Sluiten",half:"Halverwege",last:"Nog tien seconden",first:"Eerste oefening",speech:"nl-NL"},
+ en:{exn:"Exercise {i} of {n}",narr:"Narrator: on",narroff:"Narrator: off",slower:"Ease off a little",faster:"A bit faster",inz:"Zone 2",left:"left in total",start:"Start workout",stop:"Stop",min:"min",ready:"Get ready",rest:"Rest",next:"Up next",done:"Well done!",fit:"Download FIT file",mute:"Sound on",muted:"Sound off",fs:"Full screen",keys:"Space = pause · → skip · ← back · M = sound · F = full screen · V = narrator",time:"Workout time",lapsl:"exercises",close:"Close",half:"Halfway",last:"Ten seconds left",first:"First exercise",speech:"en-US"},
+ fr:{exn:"Exercice {i} sur {n}",narr:"Narratrice : oui",narroff:"Narratrice : non",slower:"Un peu plus doucement",faster:"Un peu plus vite",inz:"Zone 2",left:"restant",start:"Démarrer",stop:"Stop",min:"min",ready:"Prépare-toi",rest:"Repos",next:"Ensuite",done:"Bravo !",fit:"Télécharger le fichier FIT",mute:"Son activé",muted:"Son coupé",fs:"Plein écran",keys:"Espace = pause · → passer · ← retour · M = son · F = plein écran · V = narratrice",time:"Durée",lapsl:"exercices",close:"Fermer",half:"À mi-chemin",last:"Dix secondes",first:"Premier exercice",speech:"fr-FR"},
+ de:{exn:"Übung {i} von {n}",narr:"Erzählerin: an",narroff:"Erzählerin: aus",slower:"Etwas ruhiger",faster:"Etwas schneller",inz:"Zone 2",left:"gesamt übrig",start:"Workout starten",stop:"Stopp",min:"Min.",ready:"Mach dich bereit",rest:"Pause",next:"Als Nächstes",done:"Gut gemacht!",fit:"FIT-Datei herunterladen",mute:"Ton an",muted:"Ton aus",fs:"Vollbild",keys:"Leertaste = Pause · → überspringen · ← zurück · M = Ton · F = Vollbild · V = Erzählerin",time:"Trainingszeit",lapsl:"Übungen",close:"Schließen",half:"Halbzeit",last:"Noch zehn Sekunden",first:"Erste Übung",speech:"de-DE"}};
 const PER={squat:4,jack:2,knee:1.5,stepjack:3,revlunge:5,sidelunge:5,kickback:5,crunch:3,calf:3,boxing:2};
 Object.assign(PER,{plank:4,pushup:3,climber:1.4,shouldertap:2.4,burpee:4.8,sumo:4,squatjump:3,curtsy:5,buttkick:.7,pushwide:3,pike:3.5,plankup:4.8,dip:3,armswing:1.8,skater:2.4,oblique:3,armcircle:5,twist:4,frontkick:4,goodmorning:5,dbcurl:4,dbpress:4,dbrow:4,dblat:4,dbrdl:5,kbswing:2.4,kbgoblet:4,bandpull:3,bandrow:3.5,bandcurl:4});
 const READY=10;
@@ -1029,9 +1028,9 @@ function zCoach(dt,s){const el=$("zmsg");if(W.cfgMode!=="z2"||s.type!=="work"||H
  el.hidden=false;el.dataset.s=st;el.textContent=st==="slow"?w.slower:st==="fast"?w.faster:w.inz+" · "+lo+"–"+hi;
  if(st==="slow"&&W.zhi>=8&&W.zcd<=0){vSay("slower",w.slower);W.zcd=30}
  if(st==="fast"&&W.zlo>=20&&W.total>90&&W.zcd<=0){vSay("faster",w.faster);W.zcd=30}}
-function wUi(){fsSync();const s=W.segs[W.i],x=TEXT[lang],w=WT[lang],rounds=Math.max(...W.segs.map(q=>q.round));
- $("rep").textContent=Math.max(0,Math.ceil(s.dur-W.el));
- $("replabel").textContent=s.type==="work"?w.work+" · "+w.round+" "+s.round+"/"+rounds:s.type==="rest"?w.rest:w.ready;
+function wUi(){fsSync();const s=W.segs[W.i],x=TEXT[lang],w=WT[lang];
+ // hoever je in de workout zit; tijdens rust telt de oefening die eraan komt
+ const wn=W.segs.filter(q=>q.type==="work").length,wi=W.segs.slice(0,W.i+1).filter(q=>q.type==="work").length+(s.type==="work"?0:1);$("replabel").textContent=w.exn.replace("{i}",Math.min(wi,wn)).replace("{n}",wn);
  $("exname").textContent=s.type==="work"?x.ex[s.ex]:(s.type==="rest"?w.rest:w.ready);
  if(s.type!=="work")$("mus").innerHTML="";
  $("cue").textContent=s.type==="work"?x.cue[s.ex]:w.next+": "+x.ex[s.ex];
