@@ -21,8 +21,8 @@ Live: https://lab160-workout.pages.dev
 ## Gebruik
 
 - **Kies je workout:** duur (10 tot 60 min), niveau (rustig, gemiddeld, stevig, waanzin), programma (hele lichaam, benen, armen, buik en core, cardio), materiaal (halters, kettlebell, elastiek) en soort (intervallen of Zone 2 met hartslag).
-- **Start op groot scherm** gaat meteen naar volledig scherm. Op iPhone is dat een eigen schermvullende weergave met knoppen onderaan.
-- **Oefeningen bekijken** opent de bibliotheek: filters, miniaturen, animatie en uitleg per oefening.
+- **Start workout** gaat meteen naar volledig scherm. Op iPhone is dat een eigen schermvullende weergave met knoppen onderaan.
+- **Tandwiel rechtsboven:** hartslag koppelen, Strava koppelen en de oefeningenbibliotheek (filters, animatie en uitleg).
 - Toetsen: spatie pauze, pijlen vooruit en terug, M geluid, F volledig scherm, V verteller.
 - Na afloop: FIT-bestand of upload naar Strava (alleen voor jezelf zolang de Strava-app in Single Player Mode staat).
 - Hartslag koppelen werkt in Chrome of Edge (Web Bluetooth), bijvoorbeeld met HeartCast voor een Apple Watch.

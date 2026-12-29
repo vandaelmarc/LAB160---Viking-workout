@@ -92,6 +92,15 @@ with sync_playwright() as p:
                 bad.append(f"{naam}: {i} niet in beeld {[round(x) for x in r]}")
         g.close()
     check("icoonknoppen in beeld op elk scherm", bad)
+    bad = []
+    for naam, w, h in [("laptop", 1280, 720), ("tablet", 1024, 768), ("telefoon", 375, 629)]:
+        g = page(w, h)
+        for l in LANGS:
+            r = g.evaluate("l=>{setLang(l);return ['wstartfs','gear'].map(i=>{const r=document.getElementById(i).getBoundingClientRect();return [r.top,r.right,r.bottom]})}", l)
+            if any(x[0] < 0 or x[1] > w or x[2] > h for x in r):
+                bad.append(f"{naam} {l}: {[[round(v) for v in x] for x in r]}")
+        g.close()
+    check("beginscherm past zonder scrollen", bad)
 
     # 6. techniektip ook zonder verteller
     g = page()
