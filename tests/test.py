@@ -65,6 +65,8 @@ with sync_playwright() as p:
     check("elke beweging tekent zonder fouten", g.evaluate("""()=>{const o=[];for(const e of IDS)for(let i=0;i<30;i++){ex=e;
       try{draw(pose(e,i/30),.03);if(/NaN|undefined|Infinity/.test(fig.innerHTML))throw Error('ongeldige waarde')}catch(x){o.push(e+' '+i+': '+x.message);break}}return o}"""))
 
+    check("elke oefening speelt in de bibliotheek op haar eigen tempo", g.evaluate("""()=>IDS.filter(e=>{document.querySelector('#exsel [data-e="'+e+'"]').onclick();return Math.abs(period-PER[e])>.01}).map(e=>e+': '+period+' s in plaats van '+PER[e]+' s')"""))
+
     # 3. bestanden die bij een oefening horen
     mis = [f"img/{e}.jpg" for e in ids if not os.path.exists(f"{PUB}/img/{e}.jpg")]
     mis += [f"tv/{d}/{e}.mp4" for d in "nw" for e in ids + ["stand", "dance", "bye"] if not os.path.exists(f"{PUB}/tv/{d}/{e}.mp4")]

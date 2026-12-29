@@ -29,6 +29,6 @@
 - Techniektip bij de eerste keer van elke oefening, ook met de verteller uit.
 - Gedempt: plakband op de mond en boos. Aan het einde trekt ze de plakband eraf, zwaait en jogt vlot naar rechts weg. Niet gedempt: dansje. (Op de tv is de plakband enkel in het slotfilmpje te zien.)
 - Bij vloeroefeningen en lunges schuiven steunende handen en voeten niet over de grond.
-- Burpee 4,8 s met echte sprong. Hielen naar bil is joggen. Skater en front kick zijn weg.
+- Burpee 4,8 s met echte sprong. Hielen naar bil is joggen, 0,7 s voor twee passen. Skater en front kick zijn weg.
 - De oefeningenbibliotheek zit achter "Oefeningen bekijken", met een gelijke terugknop bovenaan.
 - Voorlopig geen AI-video: de SVG blijft de basis, ook voor de tv-filmpjes.
