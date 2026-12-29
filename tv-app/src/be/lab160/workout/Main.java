@@ -14,6 +14,7 @@ import android.util.Log;
 import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
+import android.view.WindowInsets;
 import android.view.WindowManager;
 import android.webkit.ConsoleMessage;
 import android.webkit.ValueCallback;
@@ -50,7 +51,18 @@ public class Main extends Activity implements HeartRate.Listener {
         // Tv: bediening met de afstandsbediening. Tablet of telefoon: gewoon aanraken.
         tv = ((UiModeManager) getSystemService(UI_MODE_SERVICE)).getCurrentModeType() == Configuration.UI_MODE_TYPE_TELEVISION
             || !getPackageManager().hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN);
-        FrameLayout root = new FrameLayout(this);
+        final FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(0xFF0A1D21);
+        // Vanaf Android 15 tekent een app achter de systeembalken: houd die randen vrij.
+        root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+            public WindowInsets onApplyWindowInsets(View v, WindowInsets i) {
+                v.setPadding(Math.max(i.getSystemWindowInsetLeft(), cutout(i, "Left")),
+                    Math.max(i.getSystemWindowInsetTop(), cutout(i, "Top")),
+                    Math.max(i.getSystemWindowInsetRight(), cutout(i, "Right")),
+                    Math.max(i.getSystemWindowInsetBottom(), cutout(i, "Bottom")));
+                return i.consumeSystemWindowInsets();
+            }
+        });
         web = new WebView(this);
         web.setBackgroundColor(0xFF0A1D21);
         web.setVisibility(View.INVISIBLE);
@@ -177,13 +189,35 @@ public class Main extends Activity implements HeartRate.Listener {
         return true;
     }
 
+    /** Rand voor de camera-uitsparing. Bestaat sinds Android 9, wij bouwen tegen Android 6. */
+    private static int cutout(WindowInsets i, String side) {
+        if (Build.VERSION.SDK_INT < 28) return 0;
+        try {
+            Object c = WindowInsets.class.getMethod("getDisplayCutout").invoke(i);
+            return c == null ? 0 : (Integer) c.getClass().getMethod("getSafeInset" + side).invoke(c);
+        } catch (Exception e) {
+            return 0;
+        }
+    }
+
     // ---------- hartslag ----------
+    /** Android 12 en hoger vraagt "Apparaten in de buurt", oudere versies de locatietoestemming. */
+    private static String[] rights() {
+        return Build.VERSION.SDK_INT >= 31
+            ? new String[] {"android.permission.BLUETOOTH_SCAN", "android.permission.BLUETOOTH_CONNECT"}
+            : new String[] {Manifest.permission.ACCESS_FINE_LOCATION};
+    }
+
+    private boolean allowed() {
+        for (String p : rights()) if (checkSelfPermission(p) != PackageManager.PERMISSION_GRANTED) return false;
+        return true;
+    }
+
     private void hrStart() {
         if (!ours()) return;
         hrWanted = true;
-        // Android 11 laat apps pas naar Bluetooth-toestellen zoeken met locatietoestemming.
-        if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            requestPermissions(new String[] {Manifest.permission.ACCESS_FINE_LOCATION}, 1);
+        if (!allowed()) {
+            requestPermissions(rights(), 1);
         } else if (Build.VERSION.SDK_INT < 31 && Settings.Secure.getInt(getContentResolver(),
                 Settings.Secure.LOCATION_MODE, 0) == 0) {
             hrWanted = false;
@@ -200,7 +234,7 @@ public class Main extends Activity implements HeartRate.Listener {
 
     @Override
     public void onRequestPermissionsResult(int code, String[] p, int[] res) {
-        if (res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED) {
+        if (allowed()) {
             hrStart();
         } else {
             hrWanted = false;
@@ -224,8 +258,7 @@ public class Main extends Activity implements HeartRate.Listener {
     @Override
     protected void onStart() {
         super.onStart();
-        if (hrWanted && ready && ours()
-            && checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) hr.start();
+        if (hrWanted && ready && ours() && allowed()) hr.start();
     }
 
     @Override

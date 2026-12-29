@@ -1,20 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="be.lab160.workout" android:versionCode="5" android:versionName="1.4">
-    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="30"/>
+    package="be.lab160.workout" android:versionCode="6" android:versionName="1.5">
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="36"/>
     <uses-permission android:name="android.permission.INTERNET"/>
-    <!-- Hartslagmeter via Bluetooth. Android eist hiervoor de locatietoestemming; de app gebruikt je locatie niet. -->
-    <uses-permission android:name="android.permission.BLUETOOTH"/>
-    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <!-- Hartslagmeter via Bluetooth. Vanaf Android 12 volstaat "Apparaten in de buurt". -->
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>
+    <!-- Tot en met Android 11 is de locatietoestemming nodig; de app gebruikt je locatie niet. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30"/>
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="30"/>
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false"/>
     <uses-feature android:name="android.hardware.bluetooth_le" android:required="false"/>
     <uses-feature android:name="android.hardware.location" android:required="false"/>
     <uses-feature android:name="android.hardware.location.gps" android:required="false"/>
     <uses-feature android:name="android.software.leanback" android:required="false"/>
     <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
     <application android:label="LAB160 Workout" android:icon="@drawable/icon" android:banner="@drawable/banner"
-        android:theme="@style/T" android:allowBackup="false" android:hardwareAccelerated="true">
-        <activity android:name=".Main" android:exported="true" android:launchMode="singleTask"
+        android:theme="@style/T" android:allowBackup="false" android:hardwareAccelerated="true"
+        android:enableOnBackInvokedCallback="false">
+        <activity android:name=".Main" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
             android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|smallestScreenSize|screenLayout|uiMode|fontScale">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>

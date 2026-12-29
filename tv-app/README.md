@@ -19,6 +19,8 @@ Teksten, stem, programma's en de filmpjes van Claire komen vanzelf mee met de we
 
 Verhoog bij elke nieuwe versie `versionCode` en `versionName` in `AndroidManifest.xml`.
 
+Android waarschuwt bij het installeren als `targetSdkVersion` meer dan twee versies achterloopt op het toestel. Die staat nu op 36 (Android 16): kijk dit elk jaar na.
+
 ## Filmpjes maken
 
 Na elke wijziging aan de animaties of bij een nieuwe oefening: filmpjes opnieuw maken en pushen. Zonder filmpje tekent de app live, wat trager is op de tv.
@@ -46,4 +48,4 @@ Bewaar de sleutel goed: zonder dezelfde sleutel kan een geïnstalleerde app niet
 
 ## Hartslag
 
-De WebView kent geen Web Bluetooth. `HeartRate.java` praat daarom zelf met een standaard hartslagmeter (borstband of HeartCast) en geeft de waarden door aan `tv.js`. Android 11 vraagt daarvoor de locatietoestemming; de app gebruikt de locatie niet.
+De WebView kent geen Web Bluetooth. `HeartRate.java` praat daarom zelf met een standaard hartslagmeter (borstband of HeartCast) en geeft de waarden door aan `tv.js`. Android 11 en ouder vraagt daarvoor de locatietoestemming (de app gebruikt de locatie niet), Android 12 en hoger enkel "Apparaten in de buurt".
