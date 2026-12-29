@@ -139,6 +139,24 @@ body.wk #setup,body.wk #settings,body.wk>main>header,body.wk #foot{display:none}
 body.wk .wrap{margin-top:22px}
 body.wk .stage svg{max-height:calc(100vh - 300px)}.wrap:fullscreen .stage svg,.wrap.fsx .stage svg{max-height:none}
 button.strava,.card button.strava,.wend .ctl button.strava{background:#fc4c02;border:1.5px solid #fc4c02;color:#fff;display:inline-flex;align-items:center;gap:9px}button.strava::before{content:"";width:17px;height:17px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169'/%3E%3C/svg%3E") center/contain no-repeat;flex:none}button.strava:hover{filter:brightness(1.08)}
+/* oefeningen bekijken: alles in een venster, enkel de lijst en de uitleg schuiven binnenin */
+body.lb:not(.wk){overflow:hidden}
+body.lb:not(.wk) main{box-sizing:border-box;height:100vh;height:100dvh;max-width:1500px;padding:14px 18px calc(14px + env(safe-area-inset-bottom));display:grid;gap:12px 14px;grid-template-columns:minmax(200px,250px) minmax(0,1fr) minmax(280px,350px);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top f f" "list stage info" "list ctl info"}
+body.lb:not(.wk) .wrap,body.lb:not(.wk) .libwrap{display:contents}body.lb:not(.wk) #foot,body.lb:not(.wk) #wkeys,body.lb:not(.wk) .info summary,.libtop p{display:none}
+body.lb:not(.wk) .libtop{grid-area:top;display:flex;align-items:center;gap:14px;margin:0}.libtop .libbtn{margin:0;padding:9px 18px;font-size:15px;white-space:nowrap}.libtop h2{margin:0;font-size:23px}
+body.lb:not(.wk) .libf{grid-area:f;margin:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;align-items:center}.libf button{flex:none;padding:7px 14px}
+body.lb:not(.wk) .libgrid{grid-area:list;grid-template-columns:1fr;align-content:start;gap:6px;min-height:0;overflow:hidden auto;scrollbar-width:thin;scrollbar-color:#ffffff55 transparent;padding-right:4px}
+body.lb:not(.wk) .lt{flex-direction:row;align-items:center;gap:10px;padding:5px;border-radius:14px}body.lb:not(.wk) .lt img,body.lb:not(.wk) .lt .ph{width:42px;height:54px;aspect-ratio:auto;border-radius:9px;flex:none}body.lb:not(.wk) .lt b{padding:0}
+body.lb:not(.wk) .stage{grid-area:stage;display:flex;flex-direction:column;min-height:0;border-radius:24px;box-shadow:none}body.lb:not(.wk) .stage svg{flex:1;min-height:0;height:100%;max-width:none!important}body.lb:not(.wk) .top{padding:14px 20px 0}body.lb:not(.wk) .ex{font-size:26px}
+body.lb:not(.wk) .info{grid-area:info;min-height:0;overflow:hidden auto;scrollbar-width:thin;border-radius:24px;box-shadow:none;padding:14px 18px 16px}body.lb:not(.wk) .info img{max-height:34vh;width:auto;max-width:100%;margin:0 auto}body.lb:not(.wk) .info h4{margin-top:12px}
+body.lb:not(.wk) main>.ctl{grid-area:ctl;margin:0;justify-content:center;flex-wrap:nowrap}body.lb:not(.wk) .tempo{min-width:0;white-space:nowrap}body.lb:not(.wk) #tempo{flex:0 1 180px;width:100%;min-width:60px}@media(max-width:1100px){body.lb:not(.wk) #tempolabel{display:none}}
+@media(max-width:900px) and (orientation:portrait){body.lb:not(.wk) main{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1.35fr) auto minmax(0,1fr);grid-template-areas:"top top" "f f" "stage info" "ctl info" "list list"}
+body.lb:not(.wk) .libgrid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
+@media(max-width:700px) and (orientation:portrait){body.lb:not(.wk) main{padding:10px 10px calc(10px + env(safe-area-inset-bottom));gap:8px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1.6fr) minmax(0,1fr) auto;grid-template-areas:"top" "f" "stage" "info" "list"}
+body.lb:not(.wk) main>.ctl,body.lb:not(.wk) .info img{display:none}body.lb:not(.wk) .info h4:first-of-type{margin-top:0}body.lb:not(.wk) .top{padding:10px 16px 0}body.lb:not(.wk) .ex{font-size:22px}body.lb:not(.wk) .cue{font-size:14px}body.lb:not(.wk) .stage .mus{display:none}body.lb:not(.wk) .info{padding:12px 16px}body.lb:not(.wk) .info p,body.lb:not(.wk) .info ul{font-size:14px}
+body.lb:not(.wk) .libgrid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:76px;overflow:auto hidden;scrollbar-width:none;padding:0}body.lb:not(.wk) .lt{flex-direction:column;gap:4px;padding:4px;border-radius:12px}body.lb:not(.wk) .lt img,body.lb:not(.wk) .lt .ph{width:100%;height:62px;object-position:50% 45%}body.lb:not(.wk) .lt b{font-size:11px;line-height:1.15;height:26px;overflow:hidden;text-align:center;width:100%}}
+@media(max-height:500px) and (orientation:landscape){body.lb:not(.wk) main{padding:8px 12px;gap:8px 10px;grid-template-columns:180px minmax(0,1fr) minmax(220px,280px)}body.lb:not(.wk) main>.ctl{display:none}.libtop .libbtn{padding:6px 14px;font-size:14px}.libtop h2{display:none}.libf button{padding:5px 12px;font-size:13px}body.lb:not(.wk) .lt img,body.lb:not(.wk) .lt .ph{width:32px;height:40px}body.lb:not(.wk) .lt b{font-size:13px}
+body.lb:not(.wk) .stage{flex-direction:row}body.lb:not(.wk) .top{padding:12px 0 0 16px;width:34%;flex:none;box-sizing:border-box}body.lb:not(.wk) .ex{font-size:20px}body.lb:not(.wk) .cue{font-size:13px}body.lb:not(.wk) .mus{font-size:12px;flex-direction:column}body.lb:not(.wk) .info{padding:10px 14px}body.lb:not(.wk) .info p,body.lb:not(.wk) .info ul{font-size:14px}}
 footer#foot{margin-top:48px;color:#ffffff80;font-size:13px}footer#foot a{color:#ffffffb0}
 .wrap.fsx{position:fixed;inset:0;z-index:100;width:100vw;height:100vh;height:100dvh;margin:0}
 @media(max-width:820px){.wrap.fsx{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto;padding:8px;gap:8px;--hb:96px}
@@ -827,16 +845,19 @@ function libUi(){const L=LIBL[lang],N=PRN[lang].n;$("libopen").textContent=L.ope
  const fs=[["all",L.all],["legs",N.legs],["arms",N.arms],["core",N.core],["cardio",N.cardio],["floor",L.floor],["db",L.db],["kb",L.kb],["band",L.band]];
  $("libf").innerHTML=fs.map(([k,n])=>`<button data-f="${k}" class="${k===libF?"on":""}">${n}</button>`).join("");
  for(const b of $("libf").children)b.onclick=()=>{libF=b.dataset.f;libUi()};
- const g=$("libgrid");g.innerHTML="";const l=IDS.filter(e=>libMatch(e,libF));
+ const g=$("libgrid"),y=g.dataset.f===libF?[g.scrollLeft,g.scrollTop]:[0,0];g.dataset.f=libF;g.innerHTML="";const l=IDS.filter(e=>libMatch(e,libF));
  for(const e of l){const t=document.createElement("button");t.className="lt"+(e===ex?" on":"");t.dataset.e=e;t.innerHTML=(IMG[e]?`<img alt="" src="${IMG[e]}" loading="lazy">`:`<span class="ph"></span>`)+`<b>${TEXT[lang].ex[e]}</b>`;
-  t.onclick=()=>{if(W.on)return;const b=$("exsel").querySelector(`[data-e="${e}"]`);if(b)b.onclick();for(const x of g.children)x.classList.toggle("on",x.dataset.e===e);$("libback").scrollIntoView({behavior:"smooth",block:"start"})};g.appendChild(t)}
+  t.onclick=()=>{if(W.on)return;const b=$("exsel").querySelector(`[data-e="${e}"]`);if(b)b.onclick();for(const x of g.children)x.classList.toggle("on",x.dataset.e===e);document.querySelector(".info").scrollTop=0};g.appendChild(t)}
+ g.scrollLeft=y[0];g.scrollTop=y[1];
  if(!l.length)g.innerHTML=`<p class="keys" style="color:#fff">${L.none}</p>`}
 // instellingen: een eigen scherm achter het tandwiel, ook op de tv
 function stOpen(on){document.body.classList.toggle("st",on);window.scrollTo(0,0);
  if(window.LTV&&!LTV.st){const o=LTV.back;LTV.st=1;LTV.back=()=>{if(!W.on&&$("wend").hidden&&document.body.classList.contains("st")&&!document.body.classList.contains("lb")){stOpen(false);const f=document.querySelector(".tvf");if(!f||!f.offsetWidth)LTV.key("home");return true}return o()}}}
 $("gear").innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6a.5.5 0 0 0 .1-.7l-2-3.4a.5.5 0 0 0-.6-.2l-2.5 1a7.300 7.300 0 0 0-1.700-1l-.4-2.600a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 0-.5.5l-.4 2.600a7.300 7.300 0 0 0-1.700 1l-2.500-1a.5.5 0 0 0-.6.2l-2 3.400a.5.5 0 0 0 .1.7L4.600 11a7.600 7.600 0 0 0 0 2l-2.100 1.600a.5.5 0 0 0-.1.7l2 3.400c.1.200.4.300.6.200l2.500-1a7.300 7.300 0 0 0 1.700 1l.4 2.600c0 .3.2.5.5.5h4c.3 0 .5-.2.5-.5l.4-2.600a7.300 7.300 0 0 0 1.700-1l2.500 1c.2.1.5 0 .6-.2l2-3.400a.5.5 0 0 0-.1-.7zM12 15.500a3.500 3.500 0 1 1 0-7 3.500 3.500 0 0 1 0 7z"/></svg>';
 $("gear").onclick=()=>stOpen(true);$("stback").onclick=()=>stOpen(false);
-$("libopen").onclick=()=>{document.body.classList.add("lb");libUi();window.scrollTo(0,0)};
+$("libopen").onclick=()=>{document.body.classList.add("lb");document.querySelector(".info details").open=true;libUi();window.scrollTo(0,0);const o=$("libgrid").querySelector(".on");if(o)o.scrollIntoView({block:"nearest",inline:"nearest"})};
+// met de afstandsbediening schuift de lijst mee met de gekozen oefening
+new MutationObserver(l=>{for(const m of l)if(m.target.classList.contains("tvf"))m.target.scrollIntoView({block:"nearest",inline:"nearest"})}).observe($("libwrap"),{subtree:true,attributes:true,attributeFilter:["class"]});
 $("libback").onclick=()=>{document.body.classList.remove("lb");window.scrollTo(0,0)};
 $("play").onclick=()=>{playing=!playing;try{if(!playing)VA.pause();else if(VP>0)VA.play().catch(()=>{})}catch(e){}setLang(lang)};
 $("tempo").oninput=e=>{period=+e.target.value;setLang(lang)};

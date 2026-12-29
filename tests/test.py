@@ -114,6 +114,19 @@ with sync_playwright() as p:
     check("foto's van het beginbeeld aanwezig", [f for f in g.evaluate("[...imgs]") if not os.path.exists(os.path.join(ROOT, "public", f))])
     g.close()
 
+    # oefeningen bekijken: lijst, animatie en uitleg samen in een venster
+    bad = []
+    for naam, w, h in [("laptop", 1280, 720), ("tablet", 1024, 768), ("tablet staand", 800, 1280), ("telefoon", 375, 629), ("telefoon liggend", 844, 390)]:
+        g = page(w, h)
+        for l in LANGS:
+            r = g.evaluate("""l=>{setLang(l);document.getElementById('gear').click();document.getElementById('libopen').click();const o=[];
+              if(document.documentElement.scrollHeight>innerHeight||document.documentElement.scrollWidth>innerWidth)o.push('pagina schuift');
+              for(const q of ['#libback','#libf','#svg','.info','#libgrid']){const r=document.querySelector(q).getBoundingClientRect();if(r.width<60||r.height<30||r.left<0||r.top<0||r.right>innerWidth+1||r.bottom>innerHeight+1)o.push(q+' niet in beeld')}
+              document.getElementById('libback').click();document.getElementById('stback').click();return o}""", l)
+            bad += [f"{naam} {l}: {x}" for x in r]
+        g.close()
+    check("oefeningen bekijken past in een venster", bad)
+
     # 6. geluidsinstelling
     g = page()
     r = g.evaluate("""()=>{const o={},vs=vSay;let n=0;const vp=vPlay;vPlay=f=>{n++;return true};
