@@ -33,7 +33,7 @@ Talen: NL, EN, FR, DE. Alle teksten staan in `public/index.html` (`TEXT`, `UI`, 
 
 Sets gaan naar Strava met een `exercise_type`; die moet exact een bekende naam zijn, anders toont Strava "Unknown". Zonder `?typetest=1` gebeurt er niets extra. Met `?typetest=1` verschijnt een testknop die één activiteit met kandidaat-namen uploadt, zodat je ze daarna kunt uitlezen.
 
-Herkend: Air Squat, Jumping Jacks, High Knees, Reverse Lunge, Side Lunge, Donkey Kicks, Elbow to Knee, Standing Calf Raise, Kettlebell Swing, Goblet Squat, Sumo Squat, Curtsy Lunge, Arm Circles, Good Morning, Mountain Climber, Burpee, Plank Hold, Plank Shoulder Tap, Diamond Push Up, Oblique Crunch, Russian Twist.
+De lijst met alle namen staat op https://developers.strava.com/docs/uploads/ (Supported Exercises). Strava heeft geen type voor boksen, hielen naar bil of russian twist staand: de eerste twee gaan mee als `CARDIO_GENERIC`, de laatste als `RUSSIAN_TWIST`.
 
 ## Nog te doen
 

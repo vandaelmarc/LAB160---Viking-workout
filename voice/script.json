@@ -125,7 +125,12 @@
    "pushup": "Ellebogen dicht bij je lichaam, borst naar je handen en je buik blijft strak.",
    "climber": "Schouders boven je handen en trek je knieën echt onder je borst, zonder met je billen te wippen.",
    "shouldertap": "Zet je voeten iets breder en houd je heupen stil terwijl je tikt.",
-   "burpee": "Land zacht met gebogen knieën, houd je buik strak in de plank en spring echt omhoog."
+   "burpee": "Land zacht met gebogen knieën, houd je buik strak in de plank en spring echt omhoog.",
+   "pushwide": "Span je bilspieren aan, dan zakken je heupen niet door.",
+   "pike": "Heupen hoog houden, en zak traag met je hoofd.",
+   "plankup": "Voeten wat breder, dan draaien je heupen minder.",
+   "dip": "Ellebogen recht naar achter, schouders weg van je oren.",
+   "armswing": "Schouders laag, en houd je romp stil."
   },
   "cheer": [
    "Mooi zo!",
@@ -353,7 +358,12 @@
    "pushup": "Elbows close to your body, chest toward your hands, and keep your abs tight.",
    "climber": "Shoulders over your hands, and drive your knees under your chest without bouncing your hips.",
    "shouldertap": "Set your feet a little wider and keep your hips still while you tap.",
-   "burpee": "Land softly with bent knees, keep your abs tight in the plank, and really jump up."
+   "burpee": "Land softly with bent knees, keep your abs tight in the plank, and really jump up.",
+   "pushwide": "Squeeze your glutes so your hips don't sag.",
+   "pike": "Keep your hips high and lower your head slowly.",
+   "plankup": "Feet a bit wider, so your hips twist less.",
+   "dip": "Elbows straight back, shoulders away from your ears.",
+   "armswing": "Shoulders low, and keep your trunk still."
   },
   "cheer": [
    "Nice!",
@@ -581,7 +591,12 @@
    "pushup": "Coudes près du corps, poitrine vers les mains, et garde le ventre serré.",
    "climber": "Épaules au-dessus des mains, et ramène les genoux sous la poitrine sans faire rebondir le bassin.",
    "shouldertap": "Écarte un peu les pieds et garde les hanches immobiles pendant que tu tapes.",
-   "burpee": "Réceptionne-toi en douceur genoux fléchis, ventre serré en planche, et saute vraiment."
+   "burpee": "Réceptionne-toi en douceur genoux fléchis, ventre serré en planche, et saute vraiment.",
+   "pushwide": "Serre les fessiers, tes hanches ne tomberont pas.",
+   "pike": "Garde les hanches hautes et descends la tête lentement.",
+   "plankup": "Écarte un peu les pieds, tes hanches tourneront moins.",
+   "dip": "Coudes vers l'arrière, épaules loin des oreilles.",
+   "armswing": "Épaules basses, et garde le buste immobile."
   },
   "cheer": [
    "Très bien !",
@@ -809,7 +824,12 @@
    "pushup": "Ellbogen nah am Körper, Brust zu den Händen und den Bauch fest anspannen.",
    "climber": "Schultern über den Händen, und zieh die Knie unter die Brust, ohne mit dem Po zu wippen.",
    "shouldertap": "Stell die Füße etwas breiter und halte die Hüfte ruhig, während du tippst.",
-   "burpee": "Lande weich mit gebeugten Knien, halte den Bauch in der Plank fest und spring wirklich hoch."
+   "burpee": "Lande weich mit gebeugten Knien, halte den Bauch in der Plank fest und spring wirklich hoch.",
+   "pushwide": "Spann den Po an, dann hängt die Hüfte nicht durch.",
+   "pike": "Hüfte hoch halten und den Kopf langsam senken.",
+   "plankup": "Füße etwas breiter, dann dreht die Hüfte weniger.",
+   "dip": "Ellbogen nach hinten, Schultern weg von den Ohren.",
+   "armswing": "Schultern tief, und halte den Rumpf ruhig."
   },
   "cheer": [
    "Sehr gut!",
