@@ -104,11 +104,13 @@ with sync_playwright() as p:
         g.close()
     check("beginscherm past zonder scrollen", bad)
 
-    # 6. techniektip ook zonder verteller
+    # 6. geluidsinstelling
     g = page()
-    g.evaluate("()=>{W.narr=false;wStart();W.i=W.segs.findIndex(s=>s.type==='work');wEnter()}")
-    g.wait_for_timeout(500)
-    check("techniektip met de verteller uit", [] if g.evaluate("(W.ev||[]).some(e=>e.k==='tip')") else ["geen tip gepland"])
+    r = g.evaluate("""()=>{const o={},vs=vSay;let n=0;const vp=vPlay;vPlay=f=>{n++;return true};
+      for(const v of [4,3,2,1,0]){sndSet(v);n=0;let tip=0,praat=0;for(let k=0;k<12;k++){wStart();W.i=W.segs.findIndex(s=>s.type==='work');wEnter();for(const e of W.ev)e.k==='tip'?tip++:praat++}o[v]=[n>0,tip>0,praat>0,W.mute]}
+      vPlay=vp;sndSet(3);return o}""")
+    goed = {"4": [True, True, True, False], "3": [True, True, False, False], "2": [True, False, False, False], "1": [False, False, False, False]}
+    check("geluidsinstelling: alles, tips, aankondigingen, pieptonen, gedempt", [f"stand {k}: {r[k]} in plaats van {v}" for k, v in goed.items() if r[k] != v] + ([] if r["0"][3] else ["gedempt is niet gedempt"]))
     g.close()
 
     # 7. Strava aanvaardt enkel een aanmelding die hier begon

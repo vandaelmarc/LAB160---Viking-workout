@@ -26,7 +26,7 @@
 - Claire: eigen SVG-figuur onder 45 graden, getrainde spieren rood. Romp met volume, maar vlak van voren: geen borsten. Vingers dicht bij elkaar en sober.
 - Geen gymachtergrond, een rustig licht vlak.
 - Icoonknoppen (vorige, pauze, volgende, geluid, stop) staan tijdens de workout altijd in beeld, onder de uitleg: venster, volledig scherm, telefoon en tv.
-- Techniektip bij de eerste keer van elke oefening, ook met de verteller uit.
+- Geluid kies je bij de instellingen: alles, met tips (standaard: techniektip bij de eerste keer van elke oefening), aankondigingen, enkel pieptonen, gedempt.
 - Einde van de workout: telkens een ander vreugdedansje (`DANCES`), of gedempt met plakband op de mond een andere boze aftocht (`EXITS`) die buiten beeld eindigt. Komisch mag. Elk heeft een tv-filmpje: `dance`, `dance2`, ..., `bye`, `bye2`, ... (Op de tv is de plakband enkel in het slotfilmpje te zien.)
 - Bij vloeroefeningen en lunges schuiven steunende handen en voeten niet over de grond.
 - Burpee 4,8 s met echte sprong. Hielen naar bil is joggen, 0,7 s voor twee passen. Skater en front kick zijn weg.

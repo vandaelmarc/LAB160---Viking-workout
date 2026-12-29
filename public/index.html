@@ -170,6 +170,7 @@ body.wk #play,body.wk #wmute,body.wk #wstop{display:none!important}
  <button id="stback" class="libbtn"></button>
  <h2 id="sth"></h2>
  <div class="card">
+  <div class="row"><div class="lab" id="lsnd"></div><div><div class="seg" id="segsnd"></div><p class="keys" id="sndd"></p></div></div>
   <div class="row"><div class="lab" id="lhr"></div><div><div class="link"><button id="hrbtn" class="ghost"></button></div><p class="keys" id="hrmsg"></p></div></div>
   <div class="row"><div class="lab">Strava</div><div><div class="link"><button id="sbtn" class="ghost strava"></button> <button id="stest" class="ghost" hidden>Test Strava-types</button></div>
    <p class="keys" id="smsg"></p><a id="slink" class="keys" target="_blank" rel="noopener" hidden></a></div></div>
@@ -946,7 +947,7 @@ function setupUi(){const u=UI[lang],w=WT[lang],p=plan();
  segBuild("segdur",[10,20,30,45,60].map(v=>({v,label:""+v})),"min");segBuild("seglvl",u.lvl.map((n,i)=>({v:i,label:n})),"lvl");segBuild("segmode",u.mode.map((n,i)=>({v:i?"z2":"int",label:n})),"mode");
  $("rowlvl").hidden=CFG.mode==="z2";
  $("plan").textContent=u.plan.replace("{n}",p.pool.length).replace("{r}",p.rounds).replace("{rr}",p.rounds===1?u.round1:u.roundN).replace("{w}",p.w).replace("{s}",p.r).replace("{m}",Math.round(p.total/60))+(CFG.mode==="z2"&&!HR.dev?u.z2h:"");
- progUi();eqUi();$("lhr").textContent=u.lhr}
+ progUi();eqUi();sndUi();$("lhr").textContent=u.lhr}
 
 const W={on:false,segs:[],i:0,el:0,total:0,startMs:0,laps:[],records:[],recAcc:0,mute:false,lastSec:99,half:false,ten:false,fit:null};
 let AC=null;
@@ -970,7 +971,7 @@ function vPick(g){const m=vM(),a=m&&m[g];if(!a||!a.length)return null;W.vlast=W.
  let i=Math.floor(Math.random()*a.length);if(a.length>1&&i===W.vlast[g])i=(i+1)%a.length;W.vlast[g]=i;return a[i]}
 // aankondigingen (voorrang 2): elke run anders verwoord
 function vG(g){const m=vM();return W.sg&&m&&m["sg_"+g]?"sg_"+g:g}
-function vSay(kind,txt,exk){const m=vM();if(!m){say(txt);return}
+function vSay(kind,txt,exk){if(sndLv()<2)return;const m=vM();if(!m){say(txt);return}
  if(kind==="work"){if(W.sg)vPlay([W.i>1?vPick("sg_now"):null,m.name[exk],vPick("sg_go")],2);else vPlay([m.name[exk],Math.random()<.5?vPick("go"):null],2)}
  else if(kind==="next"||kind==="first")vPlay([vPick(vG(kind)),m.name[exk]],2);
  else vPlay([vPick(vG(kind))],2)}
@@ -982,11 +983,12 @@ function vSlots(d){const h=d/2;return[[7,h-5],[h+4,d-14]].filter(w=>w[1]-w[0]>=1
 function vPlan(s){W.ev=[];const m=vM();if(!m)return;const d=s.dur,ev=W.ev;let sl=vSlots(d);
  if(s.type==="rest"){if(W.narr&&!W.sg&&d>=15&&Math.random()<.35)ev.push({at:7+Math.random()*(d-12),k:Math.random()<.5?"cheer":"fun"});return}
  if(s.type!=="work")return;
+ if(sndLv()<3)return;
  if(W.sg){// Waanzin: de drillsergeant roept altijd, met de verteller aan ook haar grapjes
   for(const w of sl){const n=w[1]-w[0]>14?2:1;for(let k=0;k<n;k++)ev.push({at:w[0]+(w[1]-w[0])*(k+Math.random()*.8)/n,k:"sg_shout"})}
   if(W.narr&&ev.length&&Math.random()<.6)ev[Math.floor(Math.random()*ev.length)].k="sg_jokes";
   return}
- // de techniektip hoort erbij, ook als de verteller uit staat: de eerste keer per oefening
+ // de techniektip: de eerste keer per oefening
  if(m.tips[s.ex]&&!W.tipDone[s.ex]){ev.push({at:5+Math.random()*2,k:"tip"});sl=sl.map(w=>[Math.max(w[0],15),w[1]]).filter(w=>w[1]-w[0]>=1)}
  if(!W.narr)return;
  for(const w of sl){const r=Math.random();if(r<.85)ev.push({at:w[0]+Math.random()*(w[1]-w[0]),k:r<.4?"cheer":r<.7?"jokes":"fun"})}}
@@ -995,7 +997,16 @@ function vNarr(s){if(!W.ev||!W.ev.length)return;const m=vM();if(!m)return;
   if(e.k!=="sg_shout"&&e.k!=="tip"&&!W.narr)continue;
   let f;if(e.k==="tip"){f=m.tips[s.ex];W.tipDone[s.ex]=1}else f=vBag(e.k);
   vPlay([f],1);break}}
-function vNarrToggle(){W.narr=!W.narr;try{localStorage.setItem("lab160narr",W.narr?"1":"0")}catch(e){}if(!W.narr&&VP===1)vStop();wLabels()}
+// geluid: 4 alles, 3 aankondigingen en tips, 2 enkel aankondigingen, 1 enkel pieptonen, 0 gedempt
+const SNT={nl:{l:"Geluid",n:["Gedempt","Enkel pieptonen","Aankondigingen","Met tips","Alles"],d:["Helemaal stil. Claire krijgt plakband op haar mond.","Alleen de tonen bij start, rust en aftellen.","Claire zegt welke oefening komt en hoelang nog. Geen tips.","Aankondigingen, en een techniektip bij de eerste keer van elke oefening.","Ook grapjes, aanmoedigingen en gefluit van Claire."]},
+ en:{l:"Sound",n:["Muted","Beeps only","Announcements","With tips","Everything"],d:["Completely silent. Claire gets tape over her mouth.","Only the tones for start, rest and countdown.","Claire says which exercise is next and how long is left. No tips.","Announcements, plus a technique tip the first time for each exercise.","Also jokes, cheers and whistling from Claire."]},
+ fr:{l:"Son",n:["Coupé","Bips seulement","Annonces","Avec conseils","Tout"],d:["Silence complet. Claire reçoit du ruban adhésif sur la bouche.","Seulement les bips de départ, de repos et de compte à rebours.","Claire annonce l'exercice suivant et le temps restant. Sans conseils.","Les annonces, plus un conseil technique la première fois pour chaque exercice.","Aussi les blagues, encouragements et sifflements de Claire."]},
+ de:{l:"Ton",n:["Stumm","Nur Signaltöne","Ansagen","Mit Tipps","Alles"],d:["Komplett still. Claire bekommt Klebeband auf den Mund.","Nur die Töne für Start, Pause und Countdown.","Claire sagt, welche Übung kommt und wie lange es noch dauert. Keine Tipps.","Ansagen, dazu ein Techniktipp beim ersten Mal jeder Übung.","Auch Witze, Anfeuerungen und Pfiffe von Claire."]}};
+const sndLv=()=>W.snd||3; // gedempt gekozen, maar tijdens de workout geluid aangezet: dan met tips
+function sndSet(v){W.snd=v;W.mute=v===0;W.narr=v===4;try{localStorage.setItem("lab160.snd",v)}catch(e){}if(v<2||(v<4&&VP===1)){vStop();try{speechSynthesis.cancel()}catch(e){}}wLabels();sndUi()}
+function sndUi(){const x=SNT[lang],c=$("segsnd");c.innerHTML="";$("lsnd").textContent=x.l;$("sndd").textContent=x.d[W.snd];
+ for(const v of [4,3,2,1,0]){const b=document.createElement("button");b.type="button";b.textContent=x.n[v];if(v===W.snd)b.className="on";b.onclick=()=>sndSet(v);c.appendChild(b)}}
+function vNarrToggle(){const m=W.mute;sndSet(W.narr?3:4);W.mute=m;wLabels()}
 function buildSegs(){const P=plan(),n=P.pool.length,s=[{type:"ready",dur:READY,ex:P.pool[0],round:1,idx:0,per:PER[P.pool[0]]*P.sp}];
  for(let r=1;r<=P.rounds;r++)for(let k=0;k<n;k++){const e=P.pool[k];s.push({type:"work",dur:P.w,ex:e,round:r,idx:k,per:PER[e]*P.sp});
   const last=r===P.rounds&&k===n-1;if(!last&&P.r>0){const nx=P.pool[(k+1)%n];s.push({type:"rest",dur:P.r,ex:nx,round:k===n-1?r+1:r,idx:(k+1)%n,per:PER[nx]*P.sp})}}
@@ -1003,7 +1014,7 @@ function buildSegs(){const P=plan(),n=P.pool.length,s=[{type:"ready",dur:READY,e
 let WL=null;
 async function wake(on){try{if(on){if(!WL&&navigator.wakeLock&&document.visibilityState==="visible"){WL=await navigator.wakeLock.request("screen");WL.addEventListener("release",()=>{WL=null})}}else if(WL){const l=WL;WL=null;await l.release()}}catch(e){WL=null}}
 document.addEventListener("visibilitychange",()=>{if(W.on&&document.visibilityState==="visible")wake(true)});
-function wStart(){document.body.classList.remove("lb","st");danceOn(false);vRun();W.cfgMode=CFG.mode;W.zhi=0;W.zlo=0;W.zcd=0;W.segs=buildSegs();W.i=0;W.el=0;W.total=0;W.laps=[];W.records=[];W.recAcc=0;W.startMs=Date.now();W.fit=null;HR.zt=[0,0,0,0,0];HR.sum=0;HR.n=0;HR.peak=0;W.on=true;wake(true);playing=true;document.querySelector(".info details").open=true;try{document.activeElement.blur()}catch(e){}window.scrollTo(0,0);$("wend").hidden=true;document.body.classList.add("wk");wEnter();setLang(lang);
+function wStart(){document.body.classList.remove("lb","st");danceOn(false);W.mute=W.snd===0;vRun();W.cfgMode=CFG.mode;W.zhi=0;W.zlo=0;W.zcd=0;W.segs=buildSegs();W.i=0;W.el=0;W.total=0;W.laps=[];W.records=[];W.recAcc=0;W.startMs=Date.now();W.fit=null;HR.zt=[0,0,0,0,0];HR.sum=0;HR.n=0;HR.peak=0;W.on=true;wake(true);playing=true;document.querySelector(".info details").open=true;try{document.activeElement.blur()}catch(e){}window.scrollTo(0,0);$("wend").hidden=true;document.body.classList.add("wk");wEnter();setLang(lang);
  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}
 function wEnter(){const s=W.segs[W.i],x=TEXT[lang];W.el=0;W.lastSec=99;W.half=false;W.ten=false;ex=s.ex;t=0;prevH=null;period=Math.round(s.per*10)/10;$("tempo").value=period;
  if(s.type==="work"){beep(880,.6,.35);vSay("work",x.ex[ex],ex);s.startMs=Date.now()}
@@ -1134,7 +1145,7 @@ $("wstartfs").onclick=()=>{if(!W.on){wStart();setLang(lang);fsToggle(true)}};
 $("wstop").onclick=()=>{if(W.on)wFinish(true);setLang(lang)};
 $("wmute").onclick=()=>{W.mute=!W.mute;if(W.mute){vStop();if(window.speechSynthesis)speechSynthesis.cancel()}wLabels()};
 $("wnarr").onclick=vNarrToggle;
-try{W.narr=localStorage.getItem("lab160narr")==="1"}catch(e){W.narr=false}
+W.snd=3;try{const v=localStorage.getItem("lab160.snd");W.snd=v!==null&&v>=0&&v<=4?+v:localStorage.getItem("lab160narr")==="1"?4:3}catch(e){}W.mute=W.snd===0;W.narr=W.snd===4;
 $("wfs").onclick=()=>fsToggle(false);
 $("wfit").onclick=wDownload;$("wclose").onclick=()=>{danceOn(false);$("wend").hidden=true;document.body.classList.remove("wk");if(document.fullscreenElement)document.exitFullscreen();document.querySelector(".wrap").classList.remove("fsx");document.body.style.overflow="";window.scrollTo(0,0)};
 const ICO={prev:'<svg viewBox="0 0 24 24"><path d="M6 5h2.4v14H6zM20 5.5v13a1 1 0 0 1-1.6.8L9.6 12.8a1 1 0 0 1 0-1.6l8.8-6.5a1 1 0 0 1 1.6.8z"/></svg>',next:'<svg viewBox="0 0 24 24"><path d="M15.6 5H18v14h-2.4zM4 5.5v13a1 1 0 0 0 1.6.8l8.8-6.5a1 1 0 0 0 0-1.6L5.6 4.7A1 1 0 0 0 4 5.5z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M6 4.5h4v15H6zM14 4.5h4v15h-4z"/></svg>',play:'<svg viewBox="0 0 24 24"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.9l12-7.4a1 1 0 0 0 0-1.8l-12-7.4A1 1 0 0 0 7 4.6z"/></svg>',vol:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.6l4.9 4.1a.8.8 0 0 0 1.3-.6V6a.8.8 0 0 0-1.3-.6L7.6 9.5zM16.5 8.3a5 5 0 0 1 0 7.4l-1.4-1.4a3 3 0 0 0 0-4.6zM19 5.8a8.6 8.6 0 0 1 0 12.4l-1.4-1.4a6.6 6.6 0 0 0 0-9.6z"/></svg>',mute:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.6l4.9 4.1a.8.8 0 0 0 1.3-.6V6a.8.8 0 0 0-1.3-.6L7.6 9.5zM16.2 9.6l1.9 1.9 1.9-1.9 1.3 1.3-1.9 1.9 1.9 1.9-1.3 1.3-1.9-1.9-1.9 1.9-1.3-1.3 1.9-1.9-1.9-1.9z"/></svg>',stop:'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.2"/></svg>'};
