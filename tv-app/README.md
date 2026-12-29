@@ -1,9 +1,12 @@
-# LAB160 Workout voor tv (Android TV / Google TV)
+# LAB160 Workout als app (Android TV, Google TV, tablet)
 
-Kleine APK die https://lab160-workout.pages.dev opent op de tv, met bediening via de afstandsbediening.
+Kleine APK die https://lab160-workout.pages.dev opent. Op tv met bediening via de afstandsbediening, op een tablet of telefoon met aanraken.
+
+Downloaden: https://github.com/vandaelmarc/LAB160---Viking-workout/releases/latest. Android vraagt een keer toestemming om apps uit deze bron te installeren.
 
 - `src/` de app zelf: een WebView die de toetsen doorgeeft, en de hartslag via Bluetooth (`HeartRate.java`)
 - `assets/tv.js` tv-indeling, bediening en het afspelen van de filmpjes
+- `assets/touch.js` terugknop en pauzeren op een tablet, `assets/hr.js` hartslag op alle toestellen
 - de filmpjes van Claire staan op de website: `public/tv/n/` gewoon, `public/tv/w/` met Vikinghelm (niveau Waanzin)
 - `render/` maakt de filmpjes uit de animaties in `public/index.html`
 - `build.sh` bouwt `LAB160-Workout.apk`
@@ -26,7 +29,14 @@ Nodig: Python met Playwright (Chromium) en ffmpeg.
     python3 tv-app/render/run.py 1          # met Vikinghelm, alles
     python3 tv-app/render/run.py 0 squat    # enkel een oefening
 
-## Bouwen (Ubuntu/Debian)
+## Uitbrengen op GitHub
+
+GitHub bouwt en ondertekent de APK zelf: tabblad **Actions**, **APK uitbrengen**, **Run workflow**. De nieuwe versie verschijnt bij Releases. Eenmalig nodig, bij Settings, Secrets and variables, Actions:
+
+- `APK_SLEUTEL`: inhoud van `sleutel.jks` als base64 (op de Mac: `base64 -i sleutel.jks | pbcopy`)
+- `APK_WACHTWOORD`: het wachtwoord van de sleutel
+
+## Zelf bouwen (Ubuntu/Debian)
 
 De sleutel `sleutel.jks` staat bewust niet in deze openbare repo. Zet hem in `tv-app/` en geef het wachtwoord mee:
 

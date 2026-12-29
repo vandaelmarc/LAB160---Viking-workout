@@ -2,7 +2,9 @@ package be.lab160.workout;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.UiModeManager;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
@@ -30,14 +32,14 @@ import java.io.InputStream;
 import java.util.HashMap;
 import org.json.JSONObject;
 
-/** Toont de LAB160-workoutapp op tv en vertaalt de afstandsbediening naar tv.js. */
+/** Toont de LAB160-workoutapp op tv (afstandsbediening via tv.js) of op een tablet (aanraken, touch.js). */
 public class Main extends Activity implements HeartRate.Listener {
     private static final String HOST = "lab160-workout.pages.dev";
     private static final String URL = "https://" + HOST + "/";
 
     private WebView web;
     private TextView msg;
-    private boolean ready, failed, hrWanted, resumed;
+    private boolean ready, failed, hrWanted, resumed, tv;
     private HeartRate hr;
 
     @Override
@@ -45,6 +47,9 @@ public class Main extends Activity implements HeartRate.Listener {
         super.onCreate(b);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         hr = new HeartRate(this, this);
+        // Tv: bediening met de afstandsbediening. Tablet of telefoon: gewoon aanraken.
+        tv = ((UiModeManager) getSystemService(UI_MODE_SERVICE)).getCurrentModeType() == Configuration.UI_MODE_TYPE_TELEVISION
+            || !getPackageManager().hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN);
         FrameLayout root = new FrameLayout(this);
         web = new WebView(this);
         web.setBackgroundColor(0xFF0A1D21);
@@ -91,7 +96,8 @@ public class Main extends Activity implements HeartRate.Listener {
             public void onPageFinished(WebView v, String url) {
                 if (failed) return;
                 if (ours()) {
-                    v.evaluateJavascript(asset("tv.js"), null);
+                    v.evaluateJavascript(asset(tv ? "tv.js" : "touch.js"), null);
+                    v.evaluateJavascript(asset("hr.js"), null);
                     ready = true;
                 }
                 msg.setVisibility(View.GONE);
@@ -105,7 +111,7 @@ public class Main extends Activity implements HeartRate.Listener {
                 failed = true;
                 ready = false;
                 v.setVisibility(View.INVISIBLE);
-                msg.setText("Geen verbinding.\nDruk op OK om opnieuw te proberen.");
+                msg.setText(tv ? "Geen verbinding.\nDruk op OK om opnieuw te proberen." : "Geen verbinding.\nTik om opnieuw te proberen.");
                 msg.setVisibility(View.VISIBLE);
             }
 
@@ -119,6 +125,11 @@ public class Main extends Activity implements HeartRate.Listener {
         msg.setTextColor(Color.WHITE);
         msg.setTextSize(24);
         msg.setGravity(Gravity.CENTER);
+        msg.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                if (failed) load();
+            }
+        });
         root.addView(msg, new FrameLayout.LayoutParams(-1, -1));
         setContentView(root);
         load();
@@ -151,7 +162,7 @@ public class Main extends Activity implements HeartRate.Listener {
             return true;
         }
         // Op een andere site (aanmelden bij Strava) gaan de toetsen gewoon naar de pagina.
-        if (!ready || !ours()) return super.dispatchKeyEvent(e);
+        if (!tv || !ready || !ours()) return super.dispatchKeyEvent(e);
         String k = ok ? "ok"
             : c == KeyEvent.KEYCODE_DPAD_LEFT ? "left"
             : c == KeyEvent.KEYCODE_DPAD_RIGHT ? "right"

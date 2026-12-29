@@ -1152,7 +1152,7 @@ const ICO={prev:'<svg viewBox="0 0 24 24"><path d="M6 5h2.4v14H6zM20 5.5v13a1 1 
 // Tv-app: filmpjes van Claire komen van de website (zo blijft de APK bij), met die in de APK als reserve.
 {const of=window.fetch;window.fetch=function(u,o){if(typeof u==="string"&&/^\/__tv\/[nw]\/.+\.mp4$/.test(u)){u=u.replace("dance.mp4",(DN.bye?"bye":"dance")+(DN.v?DN.v+1:"")+".mp4");return of("/tv/"+u.slice(6),o).then(r=>{if(!r.ok||!/video/.test(r.headers.get("content-type")||""))throw 0;return r}).catch(()=>of(u,o))}return of.apply(this,arguments)}}
 // Tv-app: bij de icoonknoppen staat welke toets van de afstandsbediening ze bedient
-function tvBtns(){if(!window.LTV)return;const tv=$("tvv");if(tv&&!tv.dataset.b){tv.dataset.b=1;tv.addEventListener("playing",()=>{if(DN.on&&DN.bye)tv.loop=false})}
+function tvBtns(){if(!window.LTV||LTV.touch)return;const tv=$("tvv");if(tv&&!tv.dataset.b){tv.dataset.b=1;tv.addEventListener("playing",()=>{if(DN.on&&DN.bye)tv.loop=false})}
  document.body.classList.add("ltv");const bk={nl:"Terug",en:"Back",fr:"Retour",de:"Zurück"}[lang];for(const[id,k]of[["fprev","◀"],["fplay","OK"],["fnext","▶"],["fmute","▲"],["fstop",bk]])$(id).dataset.k=k}
 function fsSync(){tvBtns();const w=WT[lang],k=(id,ic,on,tt)=>{const b=$(id),sig=ic+on;if(b.dataset.sg!==sig){b.dataset.sg=sig;b.innerHTML=ICO[ic];b.dataset.on=on?"1":"0"}b.title=tt;b.setAttribute("aria-label",tt)};
  k("fprev","prev",0,"◀");k("fnext","next",0,"▶");k("fplay",playing?"pause":"play",0,playing?"Pause":"Play");k("fmute",W.mute?"mute":"vol",W.mute,W.mute?w.muted:w.mute);k("fstop","stop",0,w.stop)}

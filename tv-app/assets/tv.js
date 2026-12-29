@@ -1,4 +1,4 @@
-// Tv-laag voor de LAB160-workoutapp: bediening met de afstandsbediening en een indeling op tv-formaat.
+// Tv-laag voor de LAB160-workoutapp (op tablets: touch.js): bediening met de afstandsbediening en een indeling op tv-formaat.
 (function(){
 if(window.LTV)return;
 var q=function(i){return document.getElementById(i)},cl=document.body.classList;
@@ -12,7 +12,7 @@ st.textContent=
 "main{max-width:1200px;padding:20px 24px 30px}.hero{font-size:46px;margin:12px 0 2px}#setup{margin-top:14px;padding:20px 28px}"+
 ".cols{grid-template-columns:1fr!important;gap:0!important}.cols>div+div{border:0!important;padding:0!important}"+
 ".row{margin-top:12px}.seg button{font-size:18px;padding:9px 22px}.lab{font-size:15px}.desc,.plan{font-size:16px}.plan{margin-top:12px}"+
-"#hero,#eqd,#moded,.fsc,#wstart,#tip,#wfit,#wfs,#wkeys,.cols>div+div>h2,#hrdemo,#maxhr{display:none!important}"+
+".fsc,#wfit,#wfs,#wkeys{display:none!important}"+
 ".wrap.fsx{margin:0!important}main{padding-top:10px}#setup{margin-top:8px;padding:12px 28px 14px}.row{margin-top:9px}.lab{margin-bottom:4px}.seg button{padding:7px 22px}.desc{margin-top:4px}.cta{min-height:54px;padding:10px 20px}.brand img{width:38px;height:38px}.libbar{margin:12px 0 0}footer#foot{display:none}"+
 ".cols>div+div{display:flex;gap:60px;align-items:flex-start}.cols>div+div .link{margin-top:0;display:inline-flex;margin-right:14px}.card .keys{font-size:15px;margin-top:5px}.link label{font-size:16px}"+
 ".ctas{grid-template-columns:1fr;margin-top:10px}.card h2{font-size:24px}"+
@@ -93,10 +93,10 @@ function clip(k){
  return clips[k]}
 vid.addEventListener("loadeddata",function(){try{var c=document.createElement("canvas");c.width=c.height=1;var x=c.getContext("2d");x.drawImage(vid,4,4,1,1,0,0,1,1);var d=x.getImageData(0,0,1,1).data;if(d[3])document.documentElement.style.setProperty("--tvbg","rgb("+d[0]+","+d[1]+","+d[2]+")")}catch(e){}});
 function show(){
- var seg=W.on?W.segs[W.i]:null,e=DN.on?"dance":seg?(seg.type!=="work"?"stand":ex):cl.contains("lb")?ex:"",d=wzOn()?"w/":"n/";
+ var seg=W.on?W.segs[W.i]:null,e=DN.on?(DN.bye?"bye":"dance")+(DN.v?DN.v+1:""):seg?(seg.type!=="work"?"stand":ex):cl.contains("lb")?ex:"",d=wzOn()?"w/":"n/";
  if(held)return;if(!e){if(shown)release();live=false;return}
  var k=d+e;
- if(k!==shown){shown=k;clip(k).then(function(u){if(shown!==k)return;live=!u;cl.toggle("tvv",!!u);if(u){vid.loop=e!=="stand";put(u,e==="stand"?0:e==="dance"?30:75);rate();if(playing||DN.on)vid.play().catch(function(){})}});
+ if(k!==shown){shown=k;clip(k).then(function(u){if(shown!==k)return;live=!u;cl.toggle("tvv",!!u);if(u){vid.loop=e!=="stand";put(u,e==="stand"?0:DN.on?30:75);rate();if(playing||DN.on)vid.play().catch(function(){})}});
   if(seg){var nx=seg.type!=="work"?ex:(W.segs[W.i+1]||{}).ex;if(nx)clip(d+nx);clip(d+"stand")}}
  rate();
  var go=playing||DN.on;if(go&&vid.paused&&!vid.ended&&vid.readyState>1)vid.play().catch(function(){});else if(!go&&!vid.paused)vid.pause();
@@ -111,25 +111,7 @@ window.tick=function(){var now=performance.now(),dt=Math.min(1,(now-L)/1000);L=n
  setTimeout(window.tick,live?50:100)};
 // Dezelfde afbeelding niet telkens opnieuw laden.
 var im=q("wnimg"),ls=null;Object.defineProperty(im,"src",{set:function(v){if(v!==ls){ls=v;im.setAttribute("src",v)}},get:function(){return ls}});
-// Hartslag: de APK praat zelf met de meter en geeft de waarden hier door.
-var HM={nl:{scan:"Zoeken naar je hartslagmeter…",on:"Verbonden",off:"Verbinding weg, opnieuw zoeken…",notfound:"Geen hartslagmeter gevonden. Staat HeartCast open en aan het uitzenden?",nobt:"Zet Bluetooth aan in de instellingen van de tv.",noloc:"Zet Locatie aan in de instellingen van de tv. Android eist dat om Bluetooth-toestellen te zoeken.",noperm:"Zonder toestemming kan de app niet naar je hartslagmeter zoeken.",fail:"Zoeken mislukt. Probeer opnieuw."},
-en:{scan:"Looking for your heart rate monitor…",on:"Connected",off:"Connection lost, searching…",notfound:"No heart rate monitor found. Is it on and broadcasting?",nobt:"Turn on Bluetooth in the TV settings.",noloc:"Turn on Location in the TV settings. Android requires it to find Bluetooth devices.",noperm:"Without permission the app can't look for your monitor.",fail:"Search failed. Try again."},
-fr:{scan:"Recherche du capteur cardiaque…",on:"Connecté",off:"Connexion perdue, nouvelle recherche…",notfound:"Aucun capteur trouvé. Est-il allumé et en diffusion ?",nobt:"Active le Bluetooth dans les réglages de la télé.",noloc:"Active la localisation dans les réglages de la télé. Android l'exige pour trouver des appareils Bluetooth.",noperm:"Sans autorisation, l'app ne peut pas chercher ton capteur.",fail:"Échec de la recherche. Réessaie."},
-de:{scan:"Suche nach deinem Pulsmesser…",on:"Verbunden",off:"Verbindung weg, suche erneut…",notfound:"Kein Pulsmesser gefunden. Ist er an und sendet?",nobt:"Schalte Bluetooth in den TV-Einstellungen ein.",noloc:"Schalte den Standort in den TV-Einstellungen ein. Android verlangt das für die Bluetooth-Suche.",noperm:"Ohne Erlaubnis kann die App deinen Pulsmesser nicht suchen.",fail:"Suche fehlgeschlagen. Versuch es erneut."}};
-function native(c){fetch("/__tv/hr/"+c).catch(function(){})}
-function keep(v){try{v?localStorage.setItem("lab160.tvhr","1"):localStorage.removeItem("lab160.tvhr")}catch(e){}}
-window.hrConnect=function(){LTV.hr("scan","");native("start")};
-LTV.hr=function(st,name){
- if(st==="on"){HR.dev={name:name,gatt:{connected:true,disconnect:function(){keep(false);native("stop")}}};keep(true)}
- else{HR.cur=null;if(st!=="off"&&st!=="scan"||!HR.dev)HR.dev=null}
- q("hrmsg").textContent=HM[lang][st]+(name?": "+name:"");hrUi();
- if(W.on&&(st==="on"||st==="off"))say(HM[lang][st],2500)};
-LTV.bpm=function(n){hrSet(n)};
-// Maximale hartslag met min en plus in plaats van een invulveld.
-var box=document.createElement("span");box.style.cssText="display:inline-flex;gap:8px;align-items:center";
-["−","","+"].forEach(function(c,i){var b=document.createElement(i===1?"b":"button");if(i===1){b.id="tvmax";b.style.cssText="font-size:20px;min-width:44px;text-align:center;color:#0a1d21"}else{b.type="button";b.className="ghost";b.textContent=c;b.onclick=function(){HR.max=Math.max(120,Math.min(230,HR.max+(i?1:-1)));q("tvmax").textContent=HR.max;try{localStorage.setItem("lab160.maxhr",HR.max)}catch(e){}hrUi()}}box.appendChild(b)});
-q("maxhr").parentNode.parentNode.appendChild(box);q("tvmax").textContent=HR.max;
-try{if(localStorage.getItem("lab160.tvhr"))hrConnect()}catch(e){}
+LTV.say=function(t){say(t,2500)};
 // Meting voor het logboek.
 var qf=0,qd=0;setInterval(function(){if(!W.on||!playing)return;var a=vid.getVideoPlaybackQuality();console.log("LAB160TV "+shown+" beelden/s "+(((a.totalVideoFrames-qf)-(a.droppedVideoFrames-qd))/5).toFixed(1)+" weggevallen "+(a.droppedVideoFrames-qd));qf=a.totalVideoFrames;qd=a.droppedVideoFrames},5000);
 console.log("LAB160TV klaar "+navigator.userAgent);
