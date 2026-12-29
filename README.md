@@ -1,6 +1,6 @@
 # LAB160 Viking Workout
 
-Eigen workout-app om naar een groot scherm te casten (Chrome, "cast tab"). Claire, een zelfgemaakte SVG-avatar, doet de oefeningen voor. Hartslag via Bluetooth, export naar Strava.
+Eigen workout-app voor in de browser of als app op tv en tablet (`tv-app/`). Claire, een zelfgemaakte SVG-avatar, doet de oefeningen voor. Hartslag via Bluetooth, export naar Strava.
 
 Live: https://lab160-workout.pages.dev
 
