@@ -104,6 +104,16 @@ with sync_playwright() as p:
         g.close()
     check("beginscherm past zonder scrollen", bad)
 
+    # beeld naast de keuzes: elke combinatie tekent, en de workout-tekening blijft ongemoeid
+    g = page()
+    check("beginbeeld volgt duur, niveau, programma en materiaal", g.evaluate("""()=>{const o=[],seen=new Set();let n=0;const e0=ex;
+      for(const mode of ['int','z2'])for(const min of [10,20,30,45,60])for(const lvl of [0,1,2,3])for(const prog in PROG)for(const eq of [[],['db'],['kb'],['band'],['db','kb','band']]){
+        if(mode==='z2'&&(lvl||prog!=='mix'||eq.length))continue;Object.assign(CFG,{mode,min,lvl,prog,eq});shotUi();const h=document.getElementById('shot').innerHTML;n++;for(const m of h.matchAll(/href="([^"]+)"/g))window.imgs=(window.imgs||new Set()).add(m[1]);seen.add(h);
+        if(/NaN|undefined|Infinity/.test(h))o.push('ongeldige waarde bij '+[mode,min,lvl,prog,eq]);if(ex!==e0)o.push('oefening niet teruggezet')}
+      if(seen.size!==n)o.push((n-seen.size)+' keuzes geven hetzelfde beeld');return [...new Set(o)].slice(0,5)}"""))
+    check("foto's van het beginbeeld aanwezig", [f for f in g.evaluate("[...imgs]") if not os.path.exists(os.path.join(ROOT, "public", f))])
+    g.close()
+
     # 6. geluidsinstelling
     g = page()
     r = g.evaluate("""()=>{const o={},vs=vSay;let n=0;const vp=vPlay;vPlay=f=>{n++;return true};

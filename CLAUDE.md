@@ -4,7 +4,7 @@
 1. Haal eerst de laatste versie op (`git pull`) en lees `git log -15`. Er kan in een andere chat gewerkt zijn.
 2. Werk rechtstreeks in deze repo, nooit verder op een kopie erbuiten.
 3. Draai `python3 tests/test.py` voor je een commit voorstelt.
-4. **Vraag Marc altijd eerst goedkeuring voor een commit**, met een voorstel voor de tekst. Hij kan die aanpassen of zelf committen en pushen met GitHub Desktop. Goedkeuring voor een taak is nog geen goedkeuring voor de commit.
+4. **Commit in de map op de iMac van Marc, maar push nooit zelf.** Marc kijkt de commits na in GitHub Desktop (History) en klikt daar op Push origin. Geef in de chat de teksten van de commits mee, zodat hij ze kan laten aanpassen.
 5. Een push naar `main` staat binnen een minuut live op https://lab160-workout.pages.dev, ook op de tv.
 6. Push geweigerd? Nooit forceren: eerst ophalen, dan de wijziging er opnieuw op zetten.
 7. Commits op naam van Marc Vandael, zonder vermelding van Claude.
@@ -30,5 +30,6 @@
 - Einde van de workout: telkens een ander vreugdedansje (`DANCES`), of gedempt met plakband op de mond een andere boze aftocht (`EXITS`) die buiten beeld eindigt. Komisch mag. Elk heeft een tv-filmpje: `dance`, `dance2`, ..., `bye`, `bye2`, ... (Op de tv is de plakband enkel in het slotfilmpje te zien.)
 - Bij vloeroefeningen en lunges schuiven steunende handen en voeten niet over de grond.
 - Burpee 4,8 s met echte sprong. Hielen naar bil is joggen, 0,7 s voor twee passen. Skater en front kick zijn weg.
+- Naast de keuzes staat een uitgeknipte foto van Claire voor een klok (`shotUi`, lagen in `public/img/start/`): duur is het gevulde deel en het zweet, niveau de kleur en bij Waanzin de helm, programma de houding, aangevinkt materiaal heeft ze vast of ligt klaar. Op een telefoon verborgen, daar is geen plaats.
 - Beginscherm: alles in beeld zonder scrollen, een startknop, hetzelfde op tv en web. Hartslag, Strava en de oefeningenbibliotheek zitten achter het tandwiel, elk scherm met een gelijke terugknop bovenaan.
 - Voorlopig geen AI-video: de SVG blijft de basis, ook voor de tv-filmpjes.
