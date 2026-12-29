@@ -95,7 +95,7 @@ with sync_playwright() as p:
         g.close()
     check("icoonknoppen in beeld op elk scherm", bad)
     bad = []
-    for naam, w, h in [("laptop", 1280, 720), ("tablet", 1024, 768), ("telefoon", 375, 629)]:
+    for naam, w, h in [("laptop", 1280, 720), ("tablet", 1024, 768), ("telefoon", 375, 629), ("telefoon liggend", 844, 390)]:
         g = page(w, h)
         for l in LANGS:
             r = g.evaluate("l=>{setLang(l);return ['wstartfs','gear'].map(i=>{const r=document.getElementById(i).getBoundingClientRect();return [r.top,r.right,r.bottom]})}", l)
@@ -126,6 +126,18 @@ with sync_playwright() as p:
             bad += [f"{naam} {l}: {x}" for x in r]
         g.close()
     check("oefeningen bekijken past in een venster", bad)
+
+    # volledig scherm zonder browserhulp (iPhone, app op tablet): alles binnen de rand en Claire groot genoeg
+    bad = []
+    for naam, w, h in [("tablet", 1280, 800), ("tablet staand", 800, 1280), ("telefoon", 375, 629), ("telefoon liggend", 844, 390)]:
+        g = page(w, h)
+        bad += [f"{naam}: {x}" for x in g.evaluate("""()=>{Element.prototype.requestFullscreen=undefined;document.getElementById('wstartfs').click();while(W.segs[W.i].type!=='work')wNext();const o=[];
+          for(const q of ['.stage','.info','#fsc','#dock','#svg']){const r=document.querySelector(q).getBoundingClientRect();if(r.top<0||r.left<0||r.bottom>innerHeight+1||r.right>innerWidth+1)o.push(q+' valt buiten beeld')}
+          const v=document.getElementById('svg').getBoundingClientRect();if(v.height<Math.min(innerHeight*.45,230))o.push('Claire is te klein: '+Math.round(v.width)+' x '+Math.round(v.height));return o}""")]
+        bad += [f"{naam} eindscherm: {x}" for x in g.evaluate("""()=>{const o=[];wFinish(true);for(const l of Object.keys(TEXT)){setLang(l);document.getElementById('wendhr').textContent='Gem. 142 · max 171 bpm | zones: Z1 2:10 · Z2 8:30 · Z3 5:12 · Z4 3:40 · Z5 0:28';
+          for(const e of document.querySelectorAll('#wend h2,#wend p,#wend button')){if(!e.offsetWidth)continue;const r=e.getBoundingClientRect(),t=document.querySelector('.stage').getBoundingClientRect();if(r.top<t.top||r.bottom>t.bottom+1||r.right>t.right+1)o.push(l+' '+(e.id||e.tagName)+' valt weg')}}return o}""")]
+        g.close()
+    check("workout in volledig scherm valt nergens buiten beeld", bad)
 
     # 6. geluidsinstelling
     g = page()
