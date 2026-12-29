@@ -486,8 +486,9 @@ function draw(p,dt){
  s+=`<g transform="translate(${hx.toFixed(1)} ${hy.toFixed(1)}) rotate(${(p.tilt+roll+(p.rl||0)*1.5).toFixed(2)})">${head(Math.sin(hyaw))}</g>`;
  if(!EX[ex].hb)s+=nArm;
  s+=propSvg(EX[ex],hipW);if(p.tape)s+=tapeSvg(p.tape,hx,hy);
+ if(p.tf)s=`<g transform="${p.tf}">${s}</g>`;if(p.fx)s+=p.fx(hx,hy);
  fig.innerHTML=`<defs>${defs}</defs>`+s;
- const sc=document.getElementById("shadow");sc.setAttribute("cx",hp.x.toFixed(1));sc.setAttribute("rx",((p.lean>62&&hipW[1]<200?190:104)-p.jump*.8).toFixed(0));sc.setAttribute("opacity",(1-p.jump*.014).toFixed(2));
+ const sc=document.getElementById("shadow");sc.setAttribute("cx",hp.x.toFixed(1));sc.setAttribute("rx",((p.lean>62&&hipW[1]<200?190:104)-p.jump*.8).toFixed(0));sc.setAttribute("opacity",((1-p.jump*.014)*(p.shd===undefined?1:p.shd)).toFixed(2));
 }
 // uitlegfoto per oefening: public/img/<id>.jpg
 const IMG=new Proxy({},{get:(_,e)=>EX[e]?`img/${String(e)}.jpg`:undefined});
@@ -1038,7 +1039,7 @@ function wUi(){fsSync();const s=W.segs[W.i],x=TEXT[lang],w=WT[lang];
  const nx=s.type==="work"?W.segs[W.i+1]:null;
  $("wnext").hidden=!(s.type!=="work");$("wnimg").src=IMG[s.ex]||"";$("wnimg").style.display=IMG[s.ex]?"":"none";$("wnl").textContent=w.next;$("wnn").textContent=x.ex[s.ex];
  $("wclock").textContent=Math.floor((tot-done)/60)+":"+String(Math.floor((tot-done)%60)).padStart(2,"0");$("wclocl").textContent=w.left}
-const DN={on:false,t:0};
+const DN={on:false,t:0,v:0};
 // Gedempt klaar: plakband van de mond trekken, even zwaaien en vlot het beeld uit joggen
 const RIP=.62,WAVE=1.05,GO=2.05;
 function byePose(T){const tape=T<RIP;FACE.tape=tape;FACE.angry=T<RIP+.55;FACE.open=T<RIP?0:Math.max(0,1-(T-RIP)/.5)*.9;
@@ -1055,10 +1056,62 @@ function tapeAt(T){if(T<RIP+.02||T>RIP+2.2)return null;const u=T-RIP-.3;return{h
 function tapeSvg(q,hx,hy){if(q.hold&&HP[-1]){const h=proj(HP[-1]);DN.tp=[h.x-6,h.y-4]}const o=DN.tp;if(!o)return"";
  const x=o[0]-58*Math.min(q.u,.75)+9*Math.sin(q.u*9),y=Math.min(FLOOR+14,o[1]-70*q.u+620*q.u*q.u),r=q.hold?-24:-24+Math.min(q.u,.85)*330;
  return`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(0)})" opacity="${q.a.toFixed(2)}"><path d="M-16 -6 Q0 -12 16 -5 l-3 3 l3 3 l-3 3 l3 3 Q0 2 -16 8 l3 -3 l-3 -3 l3 -3 Z" fill="#c9ced6" stroke="#6f7782" stroke-width="1.5"/></g>`}
-function dancePose(T){if(DN.bye)return byePose(T);const b=T*2*Math.PI/.78,s=Math.sin(b),c=Math.cos(b),h=Math.sin(b/2),u=x=>(x+1)/2,L=Math.max(0,s),Rr=Math.max(0,-s);
- const arm=(ph)=>{const a=u(ph*s);return{ab:35+125*a,fw:25*c*ph,el:70*(1-a)}};
- return mk({lean:5+4*Math.abs(c),tilt:7*s,tw:26*h,hy:30*h,jump:5+6*Math.abs(s),L:{ab:12,fl:34*L,kn:62*L,ab2:12},R:{ab:12,fl:34*Rr,kn:62*Rr,ab2:12},AL:arm(1),AR:arm(-1)})}
-function danceOn(on){DN.on=on;DN.t=0;DN.tp=null;DN.bye=!!(on&&W.mute);const st=document.querySelector(".stage");if(st)st.classList.toggle("dn",on);$("wend").classList.toggle("dn",on)}
+// ---------- vreugdedansjes: elk een lus van DLP seconden, zodat ze ook als tv-filmpje naadloos herhalen ----------
+const DLP=1.56,PI2=2*Math.PI;
+const DANCES=[
+ // armen om beurt omhoog, knieen mee
+ T=>{const b=T*PI2/.78,s=Math.sin(b),c=Math.cos(b),h=Math.sin(b/2),u=x=>(x+1)/2,L=Math.max(0,s),Rr=Math.max(0,-s);
+  const arm=(ph)=>{const a=u(ph*s);return{ab:35+125*a,fw:25*c*ph,el:70*(1-a)}};
+  return mk({lean:5+4*Math.abs(c),tilt:7*s,tw:26*h,hy:30*h,jump:5+6*Math.abs(s),L:{ab:12,fl:34*L,kn:62*L,ab2:12},R:{ab:12,fl:34*Rr,kn:62*Rr,ab2:12},AL:arm(1),AR:arm(-1)})},
+ // discokoningin: wijsvinger schuin omhoog en weer naar de heup
+ T=>{const b=T*PI2/DLP,k=sm(-.6,.6,Math.sin(2*b)),bo=Math.abs(Math.sin(2*b)),p=mk({lean:3,tilt:-9*k+4,tw:-20+34*k,hy:26*k});
+  p.hip=[-14+28*k,290-9*bo,0];p.F={L:{a:[-62,G0,0],k:[-.3,.1,1],p:16*k},R:{a:[62,G0,0],k:[.3,.1,1],p:16*(1-k)}};
+  p.H={R:{t:mix([-30,24,82],[178,338,34],k),k:mix([.6,-1,.5],[1,-.6,.2],k),d:mix([-1,-.5,.2],[.7,1,.1],k)},L:{t:[-58,26,24],k:[-1,.1,-.5],d:[1,-.3,.4]}};return p},
+ // kippendans: ellebogen klapperen, zakken en pikken
+ T=>{const b=T*PI2/DLP,fl=Math.sin(4*b),dn=(1-Math.cos(b))/2,pk=Math.max(0,Math.sin(2*b)),p=mk({lean:12+16*dn,tw:14*Math.sin(b),hy:22*Math.sin(b)});
+  p.hip=[0,292-86*dn,-34*dn];p.F={L:{a:[-44,G0,0],k:[-.45,.1,1]},R:{a:[44,G0,0],k:[.45,.1,1]}};p.hd=[0,262,5+20*pk];
+  for(const[g,s]of[["L",-1],["R",1]])(p.H=p.H||{})[g]={t:[s*50,166,26],k:[s,.15+.85*fl,-.25],d:[-s*.5,.3,.6]};return p},
+ // kozakkendans: laag in de knieen, armen gekruist, om beurt een been vooruit
+ T=>{const b=T*PI2/.78,s=Math.sin(b),k=sm(0,.7,Math.abs(s)),g=s>0?"R":"L",q=s>0?1:-1,p=mk({lean:6,tw:-10*s,tilt:5*s,hy:14*s});
+  p.hip=[0,176+26*(1-k),-26];p.F={L:{a:[-34,G0,0],k:[-.5,.1,1],p:14},R:{a:[34,G0,0],k:[.5,.1,1],p:14}};
+  p.F[g].a=mix(p.F[g].a,[q*62,58,206],k);p.F[g].p=14-44*k;p.jump=9*(1-k);
+  p.H={L:{t:[28,150,58],k:[-1,-.2,.5],d:[1,.1,.1]},R:{t:[-28,166,66],k:[1,-.2,.5],d:[-1,.1,.1]}};return p},
+ // floss: armen en heupen elk de andere kant op
+ T=>{const b=T*PI2/.78,s=Math.sin(b),f=Math.sin(b/2)>0?1:-1,a=Math.abs(s),p=mk({lean:4,tilt:-6*s,rl:-7*s});
+  p.hip=[-26*s,292-6*(1-a),0];p.F={L:{a:[-50,G0,0],k:[-.25,.1,1]},R:{a:[50,G0,0],k:[.25,.1,1]}};
+  p.H={L:{t:[-62+118*s,34+18*a,(s>0?f:-f)*58*a+16],k:[-.4,-.4,-1],d:[.7*s,-.8,.1]},R:{t:[62+118*s,34+18*a,(s>0?-f:f)*-58*a+16],k:[.4,-.4,-1],d:[.7*s,-.8,.1]}};return p}];
+// ---------- boze aftochten als Claire gedempt is: eindigen altijd buiten beeld ----------
+const CROSS=()=>({L:{t:[30,146,56],k:[-1,-.2,.5],d:[1,.2,.1]},R:{t:[-30,164,66],k:[1,-.2,.5],d:[-1,.2,.1]}});
+const puff=(x,y,r,o)=>o<=0?"":`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${Math.max(0,r).toFixed(1)}" fill="#fff" stroke="#9fb0b8" stroke-width="2" opacity="${Math.min(1,o).toFixed(2)}"/>`;
+// stoom uit de oren
+const steam=(T,hx,hy)=>{let o="";for(const s of[-1,1])for(let i=0;i<3;i++){const u=(T*1.9+i/3)%1;o+=puff(hx+s*(40+46*u),hy-4-24*u,4+11*u,1.1*(1-u))}return o};
+const EXITS=[byePose,
+ // stampvoeten met stoom uit de oren, dan met grote passen weg
+ T=>{FACE.tape=FACE.angry=true;FACE.open=0;const GO2=1.75;
+  if(T>=GO2){const u=T-GO2,go=sm(0,.3,u),p=JOG(u/.74+.1,{lean:15*go,f0:44*go,f1:26*go,fw:30*go,kn:70,pt:10,h:9*go});p.yaw=40*go;p.hz=400*(u<.4?u*u/.8:u-.2);p.hy=0;p.fx=(x,y)=>steam(T,x,y);return p}
+  const st=T/.36,i=Math.floor(st),f=st-i,s=i%2?1:-1,li=Math.sin(Math.PI*Math.min(1,f/.8)),p=mk({lean:9,tilt:3*Math.sin(T*40),hy:-10*s});p.hip=[-s*10*li,293-7*(f>.8?1:0),0];
+  p.F={L:{a:[-HX,G0,0],k:[-.15,.1,1]},R:{a:[HX,G0,0],k:[.15,.1,1]}};const F=p.F[s>0?"R":"L"];F.a[1]+=92*li;F.a[2]+=26*li;
+  const sh=5*Math.sin(T*44);p.H={L:{t:[-88,54+sh,34],k:[-1,.2,-.6],d:[-.1,-1,.3]},R:{t:[88,54-sh,34],k:[1,.2,-.6],d:[.1,-1,.3]}};
+  p.fx=(x,y)=>steam(T,x,y)+(f>.78?puff(200+s*34,694,10+20*(f-.78),.9)+puff(200+s*66,690,7+16*(f-.78),.8):"");return p},
+ // armen gekruist, nee schudden en achterwaarts weg glijden
+ T=>{FACE.tape=FACE.angry=true;FACE.open=0;const g=sm(1.25,1.6,T),u=Math.max(0,T-1.55),d=u<.3?u*u/.6*330:(u-.15)*330,no=T<1.3?Math.sin(T*13)*26*sm(.1,.3,T)*(1-sm(1.1,1.3,T)):0;
+  const w=Math.sin(u*PI2/.9),p=mk({lean:-3*g,hy:no+10*g,yaw:-90*g});dx=d*.707;p.H=CROSS();p.hip=[dx,296-5*g,-dx];
+  p.F={L:{a:[dx-HX+16*g,G0+(w>0?20*w*g:0),-dx+44*w*g],p:w>0?34*w*g:0,k:[-.1,.1,1]},R:{a:[dx+HX-16*g,G0+(w<0?-20*w*g:0),-dx-44*w*g],p:w<0?-34*w*g:0,k:[.1,.1,1]}};return p},
+ // stoom afblazen, hurken en als een raket door het plafond
+ T=>{FACE.tape=FACE.angry=true;FACE.open=0;const L0=1.7,cr=sm(.5,1.35,T)*(1-sm(L0-.06,L0+.06,T)),sh=T<L0?Math.sin(T*58)*(1+3.5*sm(.3,1.5,T)):0,u=Math.max(0,T-L0),y=u*u*1500;
+  const p=mk({lean:26*cr,hy:0});p.hip=[0,299-96*cr,-40*cr];const up=u>0,ly=up?14:0;p.F={L:{a:[-30,G0+ly*0,0],p:up?70:0,k:[-.25,.1,1]},R:{a:[30,G0,0],p:up?70:0,k:[.25,.1,1]}};
+  p.H={L:{t:[-74,24+10*cr,-6-30*cr],k:[-.6,0,-1],d:[0,-1,0]},R:{t:[74,24+10*cr,-6-30*cr],k:[.6,0,-1],d:[0,-1,0]}};
+  p.tf=`translate(${sh.toFixed(1)} ${(-Math.min(y,3000)).toFixed(1)})`;p.shd=Math.max(0,1-u*4);
+  p.fx=(x,yy)=>{let o=T<L0?steam(T*1.3,x+sh,yy):"";if(up){if(y<1500)for(const s of[-1,1]){const h=70+26*Math.sin(T*70+s),x0=200+s*20,y0=700-y;o=`<path d="M${x0-15} ${y0} Q${x0} ${y0+h*1.5} ${x0+15} ${y0} Z" fill="#ff8a00"/><path d="M${x0-8} ${y0} Q${x0} ${y0+h*.9} ${x0+8} ${y0} Z" fill="#ffe066"/>`+o}
+   for(let i=0;i<9;i++){const q=(i-4)/4;o+=puff(200+q*(60+190*Math.min(1,u*1.5)),694-18*(1-q*q)-30*u,16+30*Math.min(1,u*2)*(1-.4*Math.abs(q)),1.3-u*.8)}}return o};return p},
+ // valt stijf als een plank om en wordt van het toneel gesleept
+ T=>{FACE.tape=true;FACE.angry=T<2;FACE.open=0;const F0=.95,u=Math.max(0,T-F0),q=Math.min(1,u/.62),im=u-.62,bo=im>0&&im<.34?Math.sin(im/.34*Math.PI)*7:0,a=84*q*q*q-bo,dr=Math.max(0,T-2.5),x=dr*dr*620;
+  const p=mk({lean:0,hy:T<F0?Math.sin(T*11)*14:0});p.H=CROSS();p.tf=`translate(${(Math.min(x,2500)-250*q).toFixed(1)} ${(-34*q).toFixed(1)}) rotate(${a.toFixed(2)} 214 700)`;p.shd=1-q;
+  p.fx=()=>{let o="";if(im>0&&im<.7)for(let i=0;i<8;i++){const e=(i-3.5)/3.5;o+=puff(240+e*(210+150*im),700-20*im,10+24*im,1-im*1.4)}if(dr>0&&x<1500)for(let i=0;i<4;i++)o+=puff(x-i*46-60,694,14-2*i,.9-.2*i);return o};return p}];
+function dancePose(T){return DN.bye?EXITS[DN.v](T):DANCES[DN.v](T)}
+// kies telkens een ander einde dan de vorige keer
+function danceOn(on){DN.on=on;DN.t=0;DN.tp=null;DN.bye=!!(on&&W.mute);if(on){const L=DN.bye?EXITS:DANCES,k=DN.bye?"lab160.exit":"lab160.dance";let v=0,o=-1;try{o=+(localStorage.getItem(k)||-1)}catch(e){}do v=Math.floor(Math.random()*L.length);while(v===o);DN.v=v;try{localStorage.setItem(k,v)}catch(e){}}
+ const st=document.querySelector(".stage");if(st)st.classList.toggle("dn",on);$("wend").classList.toggle("dn",on)}
 function wFinish(manual){ROT++;try{localStorage.setItem("lab160.rot",ROT)}catch(e){}if(manual)wLeave();W.on=false;wake(false);$("zmsg").hidden=true;window.scrollTo(0,0);beep(990,.8,.35);const w=WT[lang];vSay("done",w.done);
  const timer=Math.max(1,Math.round(W.total));const avg=HR.n>5?Math.round(HR.sum/HR.n):null;W.fit=buildFit({startMs:W.startMs,timer,laps:W.laps,records:W.records,avgHr:avg,maxHr:avg?HR.peak:null});
  $("wend").hidden=false;SV.msg="";SV.link=null;SV.ok=false;sUi();$("wendt").textContent=w.done;$("wends").textContent=w.time+": "+Math.floor(timer/60)+" min "+String(timer%60).padStart(2,"0")+" s · "+W.laps.length+" "+w.lapsl;
@@ -1086,7 +1139,7 @@ $("wfs").onclick=()=>fsToggle(false);
 $("wfit").onclick=wDownload;$("wclose").onclick=()=>{danceOn(false);$("wend").hidden=true;document.body.classList.remove("wk");if(document.fullscreenElement)document.exitFullscreen();document.querySelector(".wrap").classList.remove("fsx");document.body.style.overflow="";window.scrollTo(0,0)};
 const ICO={prev:'<svg viewBox="0 0 24 24"><path d="M6 5h2.4v14H6zM20 5.5v13a1 1 0 0 1-1.6.8L9.6 12.8a1 1 0 0 1 0-1.6l8.8-6.5a1 1 0 0 1 1.6.8z"/></svg>',next:'<svg viewBox="0 0 24 24"><path d="M15.6 5H18v14h-2.4zM4 5.5v13a1 1 0 0 0 1.6.8l8.8-6.5a1 1 0 0 0 0-1.6L5.6 4.7A1 1 0 0 0 4 5.5z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M6 4.5h4v15H6zM14 4.5h4v15h-4z"/></svg>',play:'<svg viewBox="0 0 24 24"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.9l12-7.4a1 1 0 0 0 0-1.8l-12-7.4A1 1 0 0 0 7 4.6z"/></svg>',vol:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.6l4.9 4.1a.8.8 0 0 0 1.3-.6V6a.8.8 0 0 0-1.3-.6L7.6 9.5zM16.5 8.3a5 5 0 0 1 0 7.4l-1.4-1.4a3 3 0 0 0 0-4.6zM19 5.8a8.6 8.6 0 0 1 0 12.4l-1.4-1.4a6.6 6.6 0 0 0 0-9.6z"/></svg>',mute:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.6l4.9 4.1a.8.8 0 0 0 1.3-.6V6a.8.8 0 0 0-1.3-.6L7.6 9.5zM16.2 9.6l1.9 1.9 1.9-1.9 1.3 1.3-1.9 1.9 1.9 1.9-1.3 1.3-1.9-1.9-1.9 1.9-1.3-1.3 1.9-1.9-1.9-1.9z"/></svg>',stop:'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.2"/></svg>'};
 // Tv-app: filmpjes van Claire komen van de website (zo blijft de APK bij), met die in de APK als reserve.
-{const of=window.fetch;window.fetch=function(u,o){if(typeof u==="string"&&/^\/__tv\/[nw]\/.+\.mp4$/.test(u))if(DN.bye)u=u.replace("dance.mp4","bye.mp4");return of("/tv/"+u.slice(6),o).then(r=>{if(!r.ok||!/video/.test(r.headers.get("content-type")||""))throw 0;return r}).catch(()=>of(u,o));return of.apply(this,arguments)}}
+{const of=window.fetch;window.fetch=function(u,o){if(typeof u==="string"&&/^\/__tv\/[nw]\/.+\.mp4$/.test(u)){u=u.replace("dance.mp4",(DN.bye?"bye":"dance")+(DN.v?DN.v+1:"")+".mp4");return of("/tv/"+u.slice(6),o).then(r=>{if(!r.ok||!/video/.test(r.headers.get("content-type")||""))throw 0;return r}).catch(()=>of(u,o))}return of.apply(this,arguments)}}
 // Tv-app: bij de icoonknoppen staat welke toets van de afstandsbediening ze bedient
 function tvBtns(){if(!window.LTV)return;const tv=$("tvv");if(tv&&!tv.dataset.b){tv.dataset.b=1;tv.addEventListener("playing",()=>{if(DN.on&&DN.bye)tv.loop=false})}
  document.body.classList.add("ltv");const bk={nl:"Terug",en:"Back",fr:"Retour",de:"Zurück"}[lang];for(const[id,k]of[["fprev","◀"],["fplay","OK"],["fnext","▶"],["fmute","▲"],["fstop",bk]])$(id).dataset.k=k}

@@ -27,7 +27,7 @@
 - Geen gymachtergrond, een rustig licht vlak.
 - Icoonknoppen (vorige, pauze, volgende, geluid, stop) staan tijdens de workout altijd in beeld, onder de uitleg: venster, volledig scherm, telefoon en tv.
 - Techniektip bij de eerste keer van elke oefening, ook met de verteller uit.
-- Gedempt: plakband op de mond en boos. Aan het einde trekt ze de plakband eraf, zwaait en jogt vlot naar rechts weg. Niet gedempt: dansje. (Op de tv is de plakband enkel in het slotfilmpje te zien.)
+- Einde van de workout: telkens een ander vreugdedansje (`DANCES`), of gedempt met plakband op de mond een andere boze aftocht (`EXITS`) die buiten beeld eindigt. Komisch mag. Elk heeft een tv-filmpje: `dance`, `dance2`, ..., `bye`, `bye2`, ... (Op de tv is de plakband enkel in het slotfilmpje te zien.)
 - Bij vloeroefeningen en lunges schuiven steunende handen en voeten niet over de grond.
 - Burpee 4,8 s met echte sprong. Hielen naar bil is joggen, 0,7 s voor twee passen. Skater en front kick zijn weg.
 - Beginscherm: alles in beeld zonder scrollen, een startknop, hetzelfde op tv en web. Hartslag, Strava en de oefeningenbibliotheek zitten achter het tandwiel, elk scherm met een gelijke terugknop bovenaan.

@@ -65,11 +65,13 @@ with sync_playwright() as p:
     check("elke beweging tekent zonder fouten", g.evaluate("""()=>{const o=[];for(const e of IDS)for(let i=0;i<30;i++){ex=e;
       try{draw(pose(e,i/30),.03);if(/NaN|undefined|Infinity/.test(fig.innerHTML))throw Error('ongeldige waarde')}catch(x){o.push(e+' '+i+': '+x.message);break}}return o}"""))
 
+    check("elk dansje en elke boze aftocht tekent zonder fouten", g.evaluate("""()=>{const o=[];ex='squat';for(const [b,L] of [[false,DANCES],[true,EXITS]])for(let v=0;v<L.length;v++)for(let T=0;T<6;T+=.1){DN.on=true;DN.bye=b;DN.v=v;
+      try{draw(dancePose(T),.03);if(/NaN|undefined|Infinity/.test(fig.innerHTML))throw Error('ongeldige waarde')}catch(x){o.push((b?'aftocht ':'dansje ')+v+' '+T.toFixed(1)+': '+x.message);break}}DN.on=false;return o}"""))
     check("elke oefening speelt in de bibliotheek op haar eigen tempo", g.evaluate("""()=>IDS.filter(e=>{document.querySelector('#exsel [data-e="'+e+'"]').onclick();return Math.abs(period-PER[e])>.01}).map(e=>e+': '+period+' s in plaats van '+PER[e]+' s')"""))
 
     # 3. bestanden die bij een oefening horen
     mis = [f"img/{e}.jpg" for e in ids if not os.path.exists(f"{PUB}/img/{e}.jpg")]
-    mis += [f"tv/{d}/{e}.mp4" for d in "nw" for e in ids + ["stand", "dance", "bye"] if not os.path.exists(f"{PUB}/tv/{d}/{e}.mp4")]
+    mis += [f"tv/{d}/{e}.mp4" for d in "nw" for e in ids + ["stand"] + [n + (str(i + 1) if i else "") for n in ("dance", "bye") for i in range(5)] if not os.path.exists(f"{PUB}/tv/{d}/{e}.mp4")]
     check("foto's en tv-filmpjes aanwezig", mis)
     man = json.load(open(f"{PUB}/audio/manifest.json"))["langs"]
     check("stemclip voor naam en tip van elke oefening", [f"{l}: {k} {e}" for l in LANGS for k in ("name", "tips") for e in ids if e not in man[l][k]])
