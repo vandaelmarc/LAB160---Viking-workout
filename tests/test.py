@@ -140,6 +140,7 @@ with sync_playwright() as p:
           for(const q of ['.stage','.info','#fsc','#dock','#svg']){const r=document.querySelector(q).getBoundingClientRect();if(r.top<0||r.left<0||r.bottom>innerHeight+1||r.right>innerWidth+1)o.push(q+' valt buiten beeld')}
           const v=document.getElementById('svg').getBoundingClientRect();if(v.height<Math.min(innerHeight*.45,230))o.push('Claire is te klein: '+Math.round(v.width)+' x '+Math.round(v.height));return o}""")]
         bad += [f"{naam} eindscherm: {x}" for x in g.evaluate("""()=>{const o=[];wFinish(true);for(const l of Object.keys(TEXT)){setLang(l);document.getElementById('wendhr').textContent='Gem. 142 · max 171 bpm | zones: Z1 2:10 · Z2 8:30 · Z3 5:12 · Z4 3:40 · Z5 0:28';
+          SV.tok={name:'x'};SV.busy=false;SV.ok=false;SV.msg=ST[l].err+': Authorization · '+ST[l].noperm;sUi();
           for(const e of document.querySelectorAll('#wend h2,#wend p,#wend button')){if(!e.offsetWidth)continue;const r=e.getBoundingClientRect(),t=document.querySelector('.stage').getBoundingClientRect();if(r.top<t.top||r.bottom>t.bottom+1||r.right>t.right+1)o.push(l+' '+(e.id||e.tagName)+' valt weg')}}return o}""")]
         g.close()
     check("workout in volledig scherm valt nergens buiten beeld", bad)
@@ -165,6 +166,40 @@ with sync_playwright() as p:
         if g.evaluate("SK.filter(k=>W.so[k]).join('')") != wil:
             bad.append(f"vroegere keuze {oud} niet overgenomen")
     check("geluid: alles aan bij de start, vier losse schakelaars, keuze onthouden", bad)
+    c.close()
+
+    # upload naar Strava: zichtbaar bezig, geen dubbele upload, en een fout blijft niet onopgemerkt
+    c = b.new_context()
+    g = c.new_page()
+    up = []
+    antwoord = {"upload": '{"id":5}', "status": '{"activity_id":9}'}
+    def strava(r):
+        soort = "upload" if "/upload" in r.request.url else "status"
+        up.append(soort)
+        r.fulfill(status=200, content_type="application/json", body=antwoord[soort])
+    g.route("**/api/strava/**", strava)
+    g.goto(URL)
+    stand = "(()=>{const q=document.getElementById('supl'),m=document.getElementById('wsmsg');return [q.classList.contains('busy'),q.disabled,q.classList.contains('ok'),m.hidden?'':m.innerText.trim(),m.classList.contains('err')]})()"
+    klaar = "()=>{SV.tok={a:'t',e:9e9};wStart();W.i=W.segs.findIndex(s=>s.type==='work');wEnter();wStep(.5);wFinish(true);setLang('nl')}"
+    g.evaluate(klaar)
+    bad = []
+    g.evaluate("()=>{document.getElementById('supl').click();document.getElementById('supl').click();sUpload()}")
+    x = g.evaluate(stand)
+    if x[:3] != [True, True, False] or g.inner_text("#supl") != "Bezig met uploaden…":
+        bad.append(f"niet zichtbaar bezig: {x}")
+    g.wait_for_function("SV.ok", timeout=6000)
+    x = g.evaluate(stand)
+    if x != [False, True, True, "Open activiteit", False] or up.count("upload") != 1:
+        bad.append(f"einde klopt niet: {x}, {up}")
+    antwoord["upload"] = '{"message":"kapot"}'
+    g.evaluate("()=>document.getElementById('wclose').click()")
+    g.evaluate(klaar)
+    g.evaluate("()=>document.getElementById('supl').click()")
+    g.wait_for_function("!SV.busy")
+    x = g.evaluate(stand)
+    if x != [False, False, False, "Upload mislukt: kapot", True]:
+        bad.append(f"fout niet getoond: {x}")
+    check("upload naar Strava toont bezig, klaar en mislukt", bad)
     c.close()
 
     # 7. Strava aanvaardt enkel een aanmelding die hier begon

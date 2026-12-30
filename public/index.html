@@ -119,6 +119,7 @@ body.wk .hr b{font-size:54px;line-height:1;letter-spacing:-.03em}body.wk .zbar{j
 .wend{position:absolute;inset:0;background:#fffffffa;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;z-index:3}.wend h2{font-size:clamp(34px,5vw,56px);margin:0;font-style:italic;font-weight:900;letter-spacing:-.04em}.wend p{margin:0;color:var(--mute);font-size:18px}
 .stage.dn svg{transform:translateX(25%)}.stage.dn .top,.stage.dn .dockw,.stage.dn .wnext,.stage.dn .zmsg,.stage.dn .hr{visibility:hidden}
 .wend.dn{background:transparent;align-items:flex-start;text-align:left;width:52%;padding-left:clamp(24px,3.4vw,64px);pointer-events:none}.wend.dn *{pointer-events:auto}.wend.dn .ctl{justify-content:flex-start}
+.wend #wsmsg{font-size:15px;font-weight:650;color:var(--ink)}.wend #wsmsg.err{color:#b3261e}.wend #wsmsg a{color:var(--cyd)}button.strava.busy,.wend .ctl button.strava.busy{opacity:1;cursor:progress}button.strava.busy::before{background:none;box-sizing:border-box;border:2.5px solid #ffffff66;border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
 .wend .ctl{justify-content:center}.wend .ctl button{background:var(--cy);color:var(--ink)}.wend .ctl .ghost{background:#fff;color:var(--ink);border:1.5px solid #c9dade}
 .wrap:fullscreen,.wrap.fsx{background:radial-gradient(900px 520px at 88% -6%,#1b8a9c70,transparent 70%),linear-gradient(#0a1d21,#0d2830);margin:0;padding:18px;gap:18px;height:100vh;width:100vw;box-sizing:border-box;align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(440px,27vw)}
 .wrap:fullscreen .stage,.wrap.fsx .stage{display:flex;flex-direction:column;min-height:0;margin:0}
@@ -170,7 +171,7 @@ footer#foot{margin-top:48px;color:#ffffff80;font-size:13px}footer#foot a{color:#
 /* volledig scherm zonder browserhulp (iPhone, app op tablet): geen marge, anders valt de onderkant weg */
 body.wk .wrap.fsx{margin:0}
 /* telefoon staand: eindscherm met hartslag past ook */
-@media(max-width:560px) and (orientation:portrait){.wrap.fsx .wend{gap:9px}.wrap.fsx .wend h2{font-size:30px;line-height:1.1}.wrap.fsx .wend p{font-size:15px;line-height:1.4}.wrap.fsx .wend #wendhr{font-size:13px!important}.wrap.fsx .wend .ctl{margin-top:6px;gap:8px}.wrap.fsx .wend .ctl button{padding:8px 14px;font-size:14px}}
+@media(max-width:560px) and (orientation:portrait){.wrap.fsx .wend{gap:9px}.wrap.fsx .wend h2{font-size:30px;line-height:1.1}.wrap.fsx .wend p{font-size:15px;line-height:1.4}.wrap.fsx .wend #wendhr{font-size:13px!important}.wrap.fsx .wend #wsmsg{font-size:13px;line-height:1.35}.wrap.fsx .wend:has(#wsmsg.err) #wendhr{display:none}.wrap.fsx .wend .ctl{margin-top:6px;gap:8px}.wrap.fsx .wend .ctl button{padding:8px 14px;font-size:14px}}
 /* telefoon liggend: beginscherm en workout compact, alles in beeld */
 @media(max-height:500px) and (orientation:landscape){
 body:not(.lb):not(.wk) main{padding:8px 14px}.brand img{width:30px;height:30px}.lang button{padding:4px 10px}.gear{width:36px;height:36px}body:not(.lb):not(.wk) #foot{display:none}
@@ -179,7 +180,7 @@ body:not(.lb):not(.wk) main{padding:8px 14px}.brand img{width:30px;height:30px}.
 .wrap.fsx .stage svg{padding-top:6px;box-sizing:border-box}.wrap.fsx .dock{padding:4px 16px 4px;gap:14px}.wrap.fsx .dtime{font-size:34px;line-height:1.1}.wrap.fsx .dbarw{height:20px}.wrap.fsx .dtot{font-size:11px}.wrap.fsx .dtot b{font-size:15px}.wrap.fsx .dtl{margin:0 16px 8px;height:5px}
 .wrap.fsx .info{border-radius:20px;padding:4px 12px 10px}.wrap.fsx .info summary{display:none}.wrap.fsx .info img{max-height:92px;margin-top:8px}.wrap.fsx .info h4{margin-top:6px}.wrap.fsx .info p,.wrap.fsx .info ul{font-size:13px}.wrap.fsx .fsc{margin:6px 0 0;gap:5px}
 .wrap.fsx .wnext img{width:60px;height:82px}.wrap.fsx .hr b{font-size:34px}
-.wrap.fsx .wend{gap:7px;padding:10px 16px}.wrap.fsx .wend h2{font-size:27px;line-height:1.1}.wrap.fsx .wend p{font-size:13px;line-height:1.35}.wrap.fsx .wend #wendhr{font-size:12px!important}.wrap.fsx .wend #wendhr:empty{display:none}.wrap.fsx .wend .ctl{margin:4px 0 0;gap:7px}.wrap.fsx .wend .ctl button{min-height:40px;padding:6px 14px;font-size:13px}}
+.wrap.fsx .wend{gap:7px;padding:10px 16px}.wrap.fsx .wend h2{font-size:27px;line-height:1.1}.wrap.fsx .wend p{font-size:13px;line-height:1.35}.wrap.fsx .wend #wendhr{font-size:12px!important}.wrap.fsx .wend #wendhr:empty{display:none}.wrap.fsx .wend #wsmsg{font-size:12px;line-height:1.3}.wrap.fsx .wend .ctl{margin:4px 0 0;gap:7px}.wrap.fsx .wend .ctl button{min-height:40px;padding:6px 14px;font-size:13px}}
 .wrap.fsx{position:fixed;inset:0;z-index:100;width:100vw;height:100vh;height:100dvh;margin:0}
 @media(max-width:820px){.wrap.fsx{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto;padding:8px;gap:8px;--hb:96px}
 .wrap.fsx .info details{display:none}.wrap.fsx .info{overflow:visible}.wrap.fsx .fsc{margin:0 0 4px;gap:6px}.wrap.fsx .stage .ex{font-size:26px}.wrap.fsx .stage .cue{font-size:15px}.wrap.fsx .stage .mus{font-size:12px}.wrap.fsx .dtime{font-size:40px}.wrap.fsx .dbarw{height:26px}.wrap.fsx .dtot{font-size:12px}.wrap.fsx .dtot b{font-size:18px}.wrap.fsx .dock{padding:8px 14px 6px;gap:12px}.wrap.fsx .dtl{margin:0 14px 10px}.wrap.fsx .hr b{font-size:34px}.wrap.fsx .wnext{display:none}.wrap.fsx .zmsg{font-size:16px;bottom:calc(var(--hb) + 70px)}}
@@ -244,7 +245,7 @@ body.wk #play,body.wk #wmute,body.wk #wstop{display:none!important}
 <div class="zmsg" id="zmsg" hidden></div>
   <div class="wnext" id="wnext" hidden><img id="wnimg" alt=""><div><small id="wnl"></small><b id="wnn"></b></div></div>
   <div class="dockw"><div class="dock" id="dock"><div class="dtime" id="wtime">0:00</div><div class="dbarw"><i id="wbar"></i></div><div class="dtot"><b id="wclock"></b><span id="wclocl"></span></div></div><div class="dtl"><i id="wtotbar"></i></div></div>
-  <div class="wend" id="wend" hidden><h2 id="wendt"></h2><p id="wends"></p><p id="wendhr" style="font-size:15px"></p><div class="ctl"><button id="wfit"></button><button id="supl" class="strava" hidden></button><button id="sbtn2" class="strava" hidden></button><button class="ghost" id="wclose"></button></div></div>
+  <div class="wend" id="wend" hidden><h2 id="wendt"></h2><p id="wends"></p><p id="wendhr" style="font-size:15px"></p><div class="ctl"><button id="wfit"></button><button id="supl" class="strava" hidden></button><button id="sbtn2" class="strava" hidden></button><button class="ghost" id="wclose"></button></div><p id="wsmsg" role="status" hidden><span></span> <a target="_blank" rel="noopener" hidden></a></p></div>
 </section>
 <aside class="info"><details open><summary id="pt"></summary>
  <img id="pimg" alt="" width="360" height="493">
@@ -1276,10 +1277,13 @@ const stravaOk=()=>/(^|\.)pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(location.
 function sLoad(){try{SV.tok=JSON.parse(localStorage.getItem(SK_KEY))}catch(e){SV.tok=null}}
 function sSave(t){SV.tok=t;try{t?localStorage.setItem(SK_KEY,JSON.stringify(t)):localStorage.removeItem(SK_KEY)}catch(e){}}
 function sUi(){const x=ST[lang],ok=stravaOk();
- $("sbtn").textContent=SV.tok?x.disc:x.connect;{const q=$("qst");q.classList.toggle("ok",!!SV.tok);q.title=SV.tok?x.connected+(SV.tok.name?": "+SV.tok.name:""):x.connect;q.setAttribute("aria-label",q.title)}$("supl").textContent=SV.ok?x.upd:x.upl;$("supl").classList.toggle("ok",!!SV.ok);$("supl").disabled=!!SV.ok;$("supl").hidden=!(W.fit&&SV.tok&&ok);
+ $("sbtn").textContent=SV.tok?x.disc:x.connect;{const q=$("qst");q.classList.toggle("ok",!!SV.tok);q.title=SV.tok?x.connected+(SV.tok.name?": "+SV.tok.name:""):x.connect;q.setAttribute("aria-label",q.title)}$("supl").textContent=SV.ok?x.upd:SV.busy?x.busy:x.upl;$("supl").classList.toggle("ok",!!SV.ok);$("supl").classList.toggle("busy",!!SV.busy&&!SV.ok);$("supl").disabled=!!(SV.ok||SV.busy);$("supl").hidden=!(W.fit&&SV.tok&&ok);
  $("sbtn2").textContent=x.connect;$("sbtn2").hidden=!(W.fit&&!SV.tok&&ok);$("stest").hidden=!(SV.tok&&ok&&/typetest/.test(location.search));
  $("smsg").textContent=SV.msg||(ok?(SV.tok?x.connected+(SV.tok.name?": "+SV.tok.name:""):""):x.only);
- $("slink").hidden=!SV.link;if(SV.link){$("slink").href=SV.link;$("slink").textContent=x.open}}
+ $("slink").hidden=!SV.link;if(SV.link){$("slink").href=SV.link;$("slink").textContent=x.open}
+ // eindscherm: wat er met de upload gebeurt; "geüpload" staat al op de knop, "bezig" ook
+ const m=$("wsmsg"),a=m.lastElementChild,tv=window.LTV&&!LTV.touch,tx=SV.msg&&![x.busy,x.done].includes(SV.msg)?SV.msg:"";m.firstElementChild.textContent=tx;m.classList.toggle("err",!!tx&&!SV.busy&&!SV.ok&&tx!==x.proc);
+ a.hidden=!SV.link||!!tv;if(SV.link){a.href=SV.link;a.textContent=x.open}m.hidden=!W.fit||(!tx&&a.hidden)}
 function sConnect(){if(!stravaOk()){SV.msg=ST[lang].only;sUi();return}
  const u=new URL("https://www.strava.com/oauth/authorize");u.search=new URLSearchParams({client_id:STRAVA_ID,redirect_uri:location.origin+location.pathname,response_type:"code",approval_prompt:"auto",scope:"read,activity:write",state:sState()});location.href=u.toString()}
 async function sToken(code){try{const r=await fetch("/api/strava/token",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code})});const j=await r.json();
@@ -1294,8 +1298,8 @@ function stravaJson(){const iso=ms=>new Date(Math.round(ms/1000)*1000).toISOStri
  const timer=Math.max(1,Math.round(W.total)),o={version:"1.0",start_time:iso(W.startMs),utc_offset:-new Date(W.startMs).getTimezoneOffset()*60,elapsed_time:timer,sets};
  const R=W.records;if(R.length&&R.some(r=>r.hr!=null)){let last=R.find(r=>r.hr!=null).hr;o.streams={time:R.map(r=>Math.round((r.ms-W.startMs)/1000)),active:R.map(r=>!!r.act),heartrate:R.map(r=>{if(r.hr!=null)last=r.hr;return last})}}
  return o}
-async function sUpload(){const x=ST[lang];if(!W.fit)return;if(!SV.tok){SV.msg=x.needc;sUi();return}
- SV.msg=x.busy;SV.link=null;SV.ok=false;$("supl").disabled=true;sUi();
+async function sUpload(){const x=ST[lang];if(!W.fit||SV.busy||SV.ok)return;if(!SV.tok){SV.msg=x.needc;sUi();return}
+ SV.busy=true;SV.msg=x.busy;SV.link=null;SV.ok=false;sUi();
  try{const tk=await sFresh();if(!tk){SV.msg=x.needc;return}
   const fd=new FormData();fd.append("file",new Blob([JSON.stringify(stravaJson())],{type:"application/json"}),"workout.json");fd.append("data_type","json");fd.append("sport_type","Workout");fd.append("name","LAB160 Viking Workout");fd.append("description","Gedaan met LAB160 Viking Workout · "+W.laps.length+" oefeningen");fd.append("external_id","lab160-"+W.startMs);
   let r=await fetch("/api/strava/upload",{method:"POST",headers:{Authorization:"Bearer "+tk},body:fd}),j=await r.json();
@@ -1307,7 +1311,7 @@ async function sUpload(){const x=ST[lang];if(!W.fit)return;if(!SV.tok){SV.msg=x.
    if(s.activity_id){SV.ok=true;SV.msg=x.done;SV.link="https://www.strava.com/activities/"+s.activity_id;return}
    if(s.error){SV.msg=x.err+": "+s.error;return}}
   SV.msg=x.proc}
- catch(e){SV.msg=x.err+": "+e.message}finally{$("supl").disabled=false;sUi()}}
+ catch(e){SV.msg=x.err+": "+e.message}finally{SV.busy=false;sUi()}}
 $("sbtn").onclick=()=>{if(SV.tok){sSave(null);SV.msg="";sUi()}else sConnect()};$("sbtn2").onclick=sConnect;$("supl").onclick=sUpload;
 const TT=["PUSHUP","PUSH_UPS","KNEE_PUSH_UP","KNEE_PUSHUP","INCLINE_PUSH_UP","WIDE_PUSH_UP","DIAMOND_PUSH_UP","PLANK_HOLD","FOREARM_PLANK","ELBOW_PLANK","HIGH_PLANK","STRAIGHT_ARM_PLANK","PLANKS","PLANK_UP_DOWN","SHOULDER_TAP","PLANK_SHOULDER_TAP","PLANK_JACK","PLANK_WITH_SHOULDER_TAP","JUMP_SQUATS","SQUAT_JUMP","JUMPING_SQUAT","HEEL_FLICKS","SKATERS","SKATER_JUMP","LATERAL_HOP","SIDE_TO_SIDE_HOP","STANDING_CRUNCH","STANDING_KNEE_TO_ELBOW","OBLIQUE_CRUNCH","SIDE_CRUNCH","TWIST","STANDING_TORSO_TWIST","TORSO_ROTATION","TRUNK_ROTATION","KICK","FRONT_KICKS","FORWARD_KICK","STANDING_KICK","CHOPPER","WOOD_CHOP"];
 async function sTypeTest(){const tk=await sFresh();if(!tk){alert("Eerst verbinden met Strava");return}
