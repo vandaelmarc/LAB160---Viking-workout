@@ -98,12 +98,12 @@ with sync_playwright() as p:
     for naam, w, h in [("laptop", 1280, 720), ("tablet", 1024, 768), ("telefoon", 375, 629), ("telefoon liggend", 844, 390)]:
         g = page(w, h)
         for l in LANGS:
-            r = g.evaluate("l=>{setLang(l);return ['wstartfs','libopen','qst','qsnd'].map(i=>{const r=document.getElementById(i).getBoundingClientRect();return [r.top,r.right,r.bottom]})}", l)
-            bad += [f"{naam} {l}: {x}" for x in g.evaluate("""()=>{window.LTV={touch:true,key(){},back(){}};hrUi();const o=[],c=document.getElementById('wstartfs');if(c.scrollWidth>c.clientWidth)o.push('tekst startknop past niet');
+            r = g.evaluate("l=>{setLang(l);return ['wstartfs','upd','libopen','qst','qsnd'].map(i=>{const r=document.getElementById(i).getBoundingClientRect();return [r.top,r.right,r.bottom]})}", l)
+            bad += [f"{naam} {l}: {x}" for x in g.evaluate("""()=>{window.LTV={touch:true,key(){},back(){}};hrUi();appUpdate('ready','9.9');const o=[],c=document.getElementById('wstartfs');if(c.scrollWidth>c.clientWidth)o.push('tekst startknop past niet');
               HR.dev={gatt:{}};hrSet(188);hrUi();const h=document.getElementById('qhr');if(!h.classList.contains('ok')||h.textContent!=='188')o.push('hartknop toont geen hartslag');
               HR.cur=null;hrUi();if(!h.classList.contains('bad'))o.push('weggevallen hartslag is niet rood');hrStop0();hrUi();if(h.classList.contains('bad')||h.classList.contains('ok'))o.push('hartknop niet neutraal');
-              for(const k of ['snd','hr','st']){document.getElementById('hrmsg').textContent=HT[lang].fail;SV.msg=ST[lang].noperm;sUi();qpOpen(k);const r=document.getElementById('qp').getBoundingClientRect();if(r.top<0||r.left<0||r.right>innerWidth||r.bottom>innerHeight)o.push('venster '+k+' valt buiten beeld');qpClose()}
-              SV.msg='';sUi();if(!h.offsetWidth)o.push('hartknop niet in beeld');return o}""".replace("hrStop0()", "HR.dev=null;HR.seen=false"))]
+              for(const k of ['snd','hr','st','up']){document.getElementById('hrmsg').textContent=HT[lang].fail;SV.msg=ST[lang].noperm;sUi();qpOpen(k);const r=document.getElementById('qp').getBoundingClientRect();if(r.top<0||r.left<0||r.right>innerWidth||r.bottom>innerHeight)o.push('venster '+k+' valt buiten beeld');qpClose()}
+              SV.msg='';sUi();if(!document.getElementById('upd').offsetWidth)o.push('updateknop niet in beeld');appUpdate('ready','');if(document.getElementById('upd').offsetWidth)o.push('updateknop zonder update');if(!h.offsetWidth)o.push('hartknop niet in beeld');return o}""".replace("hrStop0()", "HR.dev=null;HR.seen=false"))]
             if any(x[0] < 0 or x[1] > w or x[2] > h for x in r):
                 bad.append(f"{naam} {l}: {[[round(v) for v in x] for x in r]}")
         g.close()

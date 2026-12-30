@@ -1,6 +1,12 @@
-# Bouwt en ondertekent de APK en zet hem bij Releases. Starten: tabblad Actions, "APK uitbrengen", Run workflow.
+# Bouwt en ondertekent de APK en zet hem bij Releases. De geïnstalleerde apps halen hem daar zelf op.
+# Start vanzelf na een push met een nieuwe versionName in AndroidManifest.xml. Kan ook met de hand: Actions, "APK uitbrengen", Run workflow.
 name: APK uitbrengen
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [tv-app/AndroidManifest.xml]
+concurrency: apk
 permissions:
   contents: write
 jobs:
@@ -8,9 +14,25 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Bestaat deze versie al?
+        id: v
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(sed -n 's/.*versionName="\([^"]*\)".*/\1/p' tv-app/AndroidManifest.xml)
+          test -n "$V" || { echo "Geen versionName gevonden"; exit 1; }
+          echo "versie=$V" >> "$GITHUB_OUTPUT"
+          if gh release view "apk-v$V" >/dev/null 2>&1; then
+            echo "nieuw=nee" >> "$GITHUB_OUTPUT"
+            echo "::notice::Versie $V staat al bij Releases. Verhoog versionCode en versionName voor een nieuwe."
+          else
+            echo "nieuw=ja" >> "$GITHUB_OUTPUT"
+          fi
       - name: Gereedschap
+        if: steps.v.outputs.nieuw == 'ja'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq aapt apksigner zipalign dalvik-exchange libandroid-23-java android-framework-res openjdk-21-jdk-headless
       - name: Bouwen en ondertekenen
+        if: steps.v.outputs.nieuw == 'ja'
         env:
           SLEUTEL: ${{ secrets.APK_SLEUTEL }}
           KS_PASS: ${{ secrets.APK_WACHTWOORD }}
@@ -21,8 +43,9 @@ jobs:
           rm -f tv-app/sleutel.jks
           apksigner verify tv-app/LAB160-Workout.apk
       - name: Release
+        if: steps.v.outputs.nieuw == 'ja'
         env:
           GH_TOKEN: ${{ github.token }}
+          V: ${{ steps.v.outputs.versie }}
         run: |
-          V=$(sed -n 's/.*versionName="\([^"]*\)".*/\1/p' tv-app/AndroidManifest.xml)
-          gh release create "apk-v$V" tv-app/LAB160-Workout.apk --target "$GITHUB_SHA" --title "LAB160 Workout $V" --notes "App voor Android TV, Google TV en Android-tablets. Download LAB160-Workout.apk en open het bestand op je toestel."
+          gh release create "apk-v$V" tv-app/LAB160-Workout.apk --target "$GITHUB_SHA" --latest --title "LAB160 Workout $V" --notes "App voor Android TV, Google TV en Android-tablets. Download LAB160-Workout.apk en open het bestand op je toestel."

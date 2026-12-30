@@ -5,6 +5,7 @@ Kleine APK die https://lab160-workout.pages.dev opent. Op tv met bediening via d
 Downloaden: https://github.com/vandaelmarc/LAB160---Viking-workout/releases/latest. Android vraagt een keer toestemming om apps uit deze bron te installeren.
 
 - `src/` de app zelf: een WebView die de toetsen doorgeeft, en de hartslag via Bluetooth (`HeartRate.java`)
+- `Updater.java` houdt de app zelf bij via de Releases op GitHub
 - `assets/tv.js` tv-indeling, bediening en het afspelen van de filmpjes
 - `assets/touch.js` terugknop en pauzeren op een tablet, `assets/hr.js` hartslag op alle toestellen
 - de filmpjes van Claire staan op de website: `public/tv/n/` gewoon, `public/tv/w/` met Vikinghelm (niveau Waanzin)
@@ -33,7 +34,16 @@ Nodig: Python met Playwright (Chromium) en ffmpeg.
 
 ## Uitbrengen op GitHub
 
-GitHub bouwt en ondertekent de APK zelf: tabblad **Actions**, **APK uitbrengen**, **Run workflow**. De nieuwe versie verschijnt bij Releases. Eenmalig nodig, bij Settings, Secrets and variables, Actions:
+Verhoog `versionCode` en `versionName` en push: GitHub bouwt en ondertekent de APK zelf en zet hem bij Releases (te volgen bij **Actions**, **APK uitbrengen**). Bestaat de versie al, dan gebeurt er niets.
+
+Vanaf versie 1.6 halen de geïnstalleerde apps een nieuwe versie zelf op (bij het openen, hoogstens om de zes uur):
+
+- Android 12 en hoger: de update gaat stil op de achtergrond, kort nadat je de app verlaat. Nooit tijdens een workout.
+- Oudere toestellen, of als Android toch een bevestiging wil: op het beginscherm staat een gele knop **Bijwerken**. De eerste keer vraagt Android of de app andere apps mag installeren.
+
+De updates werken enkel zolang elke versie met dezelfde sleutel ondertekend is.
+
+Eenmalig nodig, bij Settings, Secrets and variables, Actions:
 
 - `APK_SLEUTEL`: inhoud van `sleutel.jks` als base64 (op de Mac: `base64 -i sleutel.jks | pbcopy`)
 - `APK_WACHTWOORD`: het wachtwoord van de sleutel

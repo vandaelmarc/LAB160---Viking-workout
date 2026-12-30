@@ -9,6 +9,8 @@ import android.graphics.Color;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.Settings;
 import android.util.Log;
 import android.view.Gravity;
@@ -34,20 +36,24 @@ import java.util.HashMap;
 import org.json.JSONObject;
 
 /** Toont de LAB160-workoutapp op tv (afstandsbediening via tv.js) of op een tablet (aanraken, touch.js). */
-public class Main extends Activity implements HeartRate.Listener {
+public class Main extends Activity implements HeartRate.Listener, Updater.Listener {
     private static final String HOST = "lab160-workout.pages.dev";
     private static final String URL = "https://" + HOST + "/";
 
     private WebView web;
     private TextView msg;
-    private boolean ready, failed, hrWanted, resumed, tv;
+    private boolean ready, failed, hrWanted, resumed, tv, idle, leaving;
+    private static boolean stopped; // gedeeld: na heropenen is er een nieuwe Main, en mag de vorige niets meer installeren
     private HeartRate hr;
+    private Updater upd;
+    private final Handler main = new Handler(Looper.getMainLooper());
 
     @Override
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         hr = new HeartRate(this, this);
+        upd = new Updater(this, this);
         // Tv: bediening met de afstandsbediening. Tablet of telefoon: gewoon aanraken.
         tv = ((UiModeManager) getSystemService(UI_MODE_SERVICE)).getCurrentModeType() == Configuration.UI_MODE_TYPE_TELEVISION
             || !getPackageManager().hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN);
@@ -96,6 +102,14 @@ public class Main extends Activity implements HeartRate.Listener {
                     });
                     return new WebResourceResponse("text/plain", "utf-8", new ByteArrayInputStream(new byte[0]));
                 }
+                if (p.equals("/__tv/update")) {
+                    runOnUiThread(new Runnable() {
+                        public void run() {
+                            if (ours()) upd.install(false);
+                        }
+                    });
+                    return new WebResourceResponse("text/plain", "utf-8", new ByteArrayInputStream(new byte[0]));
+                }
                 try {
                     return new WebResourceResponse("video/mp4", null, getAssets().open(p.substring(6)));
                 } catch (IOException e) {
@@ -111,6 +125,7 @@ public class Main extends Activity implements HeartRate.Listener {
                     v.evaluateJavascript(asset(tv ? "tv.js" : "touch.js"), null);
                     v.evaluateJavascript(asset("hr.js"), null);
                     ready = true;
+                    if (upd.ready() != null) update("ready", upd.ready());
                 }
                 msg.setVisibility(View.GONE);
                 v.setVisibility(View.VISIBLE);
@@ -255,9 +270,33 @@ public class Main extends Activity implements HeartRate.Listener {
         if (ready && ours()) web.evaluateJavascript("LTV.bpm(" + n + ")", null);
     }
 
+    // ---------- updates ----------
+    @Override
+    public void update(String st, String version) {
+        if (ready && ours()) {
+            web.evaluateJavascript("window.appUpdate&&appUpdate('" + st + "'," + JSONObject.quote(version) + ")", null);
+        }
+    }
+
+    /** Even na het verlaten van de app, en nooit met een workout of upload bezig: dan mag de app vervangen worden. */
+    private final Runnable quietly = new Runnable() {
+        public void run() {
+            if (stopped && idle) upd.install(true);
+        }
+    };
+
+    private void maybeQuietly() {
+        main.removeCallbacks(quietly);
+        if (stopped && idle && upd.ready() != null) main.postDelayed(quietly, 3000);
+    }
+
     @Override
     protected void onStart() {
         super.onStart();
+        stopped = false;
+        leaving = false;
+        main.removeCallbacks(quietly);
+        upd.check();
         if (hrWanted && ready && ours() && allowed()) hr.start();
     }
 
@@ -265,6 +304,8 @@ public class Main extends Activity implements HeartRate.Listener {
     protected void onStop() {
         hr.stop();
         super.onStop();
+        stopped = true;
+        maybeQuietly();
     }
 
     private void back() {
@@ -275,7 +316,9 @@ public class Main extends Activity implements HeartRate.Listener {
         } else {
             web.evaluateJavascript("LTV.back()", new ValueCallback<String>() {
                 public void onReceiveValue(String r) {
-                    if (!"true".equals(r)) finish();
+                    if ("true".equals(r)) return;
+                    leaving = true; // Terug op het beginscherm: er is niets meer bezig
+                    finish();
                 }
             });
         }
@@ -284,11 +327,15 @@ public class Main extends Activity implements HeartRate.Listener {
     @Override
     protected void onPause() {
         resumed = false;
+        idle = leaving && ready && ours();
         // Eerst de workout pauzeren en de video loslaten, dan pas de pagina stilleggen.
         if (ready && ours()) {
-            web.evaluateJavascript("LTV.hold()", new ValueCallback<String>() {
+            web.evaluateJavascript("LTV.hold();!(W.on||!document.getElementById('wend').hidden||SV.busy)", new ValueCallback<String>() {
                 public void onReceiveValue(String r) {
-                    if (!resumed && !isDestroyed()) web.onPause();
+                    if (resumed || isDestroyed()) return;
+                    idle = "true".equals(r);
+                    maybeQuietly();
+                    web.onPause();
                 }
             });
         } else {
