@@ -167,14 +167,23 @@ body.lb:not(.wk) main>.ctl,body.lb:not(.wk) .info img{display:none}body.lb:not(.
 body.lb:not(.wk) .libgrid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:76px;overflow:auto hidden;scrollbar-width:none;padding:0}body.lb:not(.wk) .lt{flex-direction:column;gap:4px;padding:4px;border-radius:12px}body.lb:not(.wk) .lt img,body.lb:not(.wk) .lt .ph{width:100%;height:62px;object-position:50% 45%}body.lb:not(.wk) .lt b{font-size:11px;line-height:1.15;height:26px;overflow:hidden;text-align:center;width:100%}}
 @media(max-height:500px) and (orientation:landscape){body.lb:not(.wk) main{padding:8px 12px;gap:8px 10px;grid-template-columns:180px minmax(0,1fr) minmax(220px,280px)}body.lb:not(.wk) main>.ctl{display:none}.libtop .libbtn{padding:6px 14px;font-size:14px}.libtop h2{display:none}.libf button{padding:5px 12px;font-size:13px}body.lb:not(.wk) .lt img,body.lb:not(.wk) .lt .ph{width:32px;height:40px}body.lb:not(.wk) .lt b{font-size:13px}
 body.lb:not(.wk) .stage{flex-direction:row}body.lb:not(.wk) .top{padding:12px 0 0 16px;width:34%;flex:none;box-sizing:border-box}body.lb:not(.wk) .ex{font-size:20px}body.lb:not(.wk) .cue{font-size:13px}body.lb:not(.wk) .mus{font-size:12px;flex-direction:column}body.lb:not(.wk) .info{padding:10px 14px}body.lb:not(.wk) .info p,body.lb:not(.wk) .info ul{font-size:14px}}
-footer#foot{margin-top:48px;color:#ffffff80;font-size:13px}footer#foot a{color:#ffffffb0}
+footer#foot{margin-top:34px}
+/* voettekst, gelijk op alle LAB160-sites */
+.lf{color:#c5d9de;font-size:14px;line-height:1.5;text-align:left}.lf a{color:inherit;text-decoration:none}.lf a:focus-visible{outline:3px solid #ffb020;outline-offset:3px}
+.lf-promo{display:flex;align-items:center;gap:16px;padding:14px 20px 14px 14px;border-radius:22px;background:#ffffff14;border:1px solid #ffffff26;transition:background .15s}.lf-promo:hover{background:#ffffff24}
+.lf-promo img{width:52px;height:52px;flex:none;border-radius:14px}.lf-promo span{flex:1;min-width:0}.lf-promo b{display:block;color:#fff;font-size:17px;line-height:1.3;letter-spacing:-.01em}.lf-promo small{display:block;font-size:14px;line-height:1.4;margin-top:2px}.lf-promo i{color:#19b9d3;font-style:normal;font-size:24px;line-height:1;transition:transform .15s}.lf-promo:hover i{transform:translateX(4px)}
+.lf-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;margin-top:18px}.lf-brand{display:flex;align-items:baseline;gap:10px;padding:8px 0}.lf-brand b{color:#fff;font-size:20px;font-weight:900;font-style:italic;letter-spacing:-.03em}
+.lf-row nav{display:flex;gap:22px}.lf-row nav a{padding:10px 0;font-weight:650}.lf-row nav a:hover,.lf-brand:hover span,.lf-note a:hover{text-decoration:underline}
+.lf-note{border-top:1px solid #ffffff1f;margin-top:8px;padding-top:12px;font-size:13px;color:#9db6bd}.lf-note p{margin:0 0 6px}.lf-note p a{text-decoration:underline}
+@media(max-width:480px){.lf-brand span{display:none}}
+@media(prefers-reduced-motion:reduce){.lf-promo,.lf-promo i{transition:none}}
 /* volledig scherm zonder browserhulp (iPhone, app op tablet): geen marge, anders valt de onderkant weg */
 body.wk .wrap.fsx{margin:0}
 /* telefoon staand: eindscherm met hartslag past ook */
 @media(max-width:560px) and (orientation:portrait){.wrap.fsx .wend{gap:9px}.wrap.fsx .wend h2{font-size:30px;line-height:1.1}.wrap.fsx .wend p{font-size:15px;line-height:1.4}.wrap.fsx .wend #wendhr{font-size:13px!important}.wrap.fsx .wend #wsmsg{font-size:13px;line-height:1.35}.wrap.fsx .wend:has(#wsmsg.err) #wendhr{display:none}.wrap.fsx .wend .ctl{margin-top:6px;gap:8px}.wrap.fsx .wend .ctl button{padding:8px 14px;font-size:14px}}
 /* telefoon liggend: beginscherm en workout compact, alles in beeld */
 @media(max-height:500px) and (orientation:landscape){
-body:not(.lb):not(.wk) main{padding:8px 14px}.brand img{width:30px;height:30px}.lang button{padding:4px 10px}.gear{width:36px;height:36px}body:not(.lb):not(.wk) #foot{display:none}
+body:not(.lb):not(.wk) main{padding:8px 14px}.brand img{width:30px;height:30px}.lang button{padding:4px 10px}.gear{width:36px;height:36px}
 #setup{margin-top:8px;padding:10px 16px;border-radius:20px;gap:14px;grid-template-columns:minmax(0,1fr) 210px}#shot{min-height:0}#setup .row{grid-template-columns:92px minmax(0,1fr)!important;gap:2px 10px;margin-top:6px}#setup .row:first-child{margin-top:0}#setup .lab{font-size:12px}#setup .seg{gap:4px;flex-wrap:nowrap}#setup .seg button{padding:5px 9px;font-size:12px;white-space:nowrap}#setup .plan{margin-top:7px;padding:4px 10px;font-size:12px}#setup .ctas{margin-top:7px}#setup .cta{min-height:42px;padding:6px}.qi{width:42px;height:42px}.qp{padding:8px 14px 10px}.qp h3{margin-bottom:3px;font-size:15px}.qpx{top:2px}.sw{min-height:38px;font-size:14px}#sndall{margin-top:3px;padding:6px 14px}#libopen,#upd{padding:0 14px 0 10px}#libopen b,#upd b{font-size:13px}
 .wrap.fsx{grid-template-columns:minmax(0,1fr) 270px;padding:8px;gap:8px}.wrap.fsx .stage{position:relative;border-radius:20px}.wrap.fsx .top{position:absolute;inset:0 0 auto;padding:10px 16px 0;z-index:1}.wrap.fsx .hud{width:38%}.wrap.fsx .stage .ex{font-size:20px}.wrap.fsx .stage .cue{font-size:13px}.wrap.fsx .stage .mus{flex-direction:column;font-size:12px;margin-top:4px}.wrap.fsx .stage #replabel{font-size:12px;padding:4px 10px}
 .wrap.fsx .stage svg{padding-top:6px;box-sizing:border-box}.wrap.fsx .dock{padding:4px 16px 4px;gap:14px}.wrap.fsx .dtime{font-size:34px;line-height:1.1}.wrap.fsx .dbarw{height:20px}.wrap.fsx .dtot{font-size:11px}.wrap.fsx .dtot b{font-size:15px}.wrap.fsx .dtl{margin:0 16px 8px;height:5px}
@@ -262,7 +271,7 @@ body.wk #play,body.wk #wmute,body.wk #wstop{display:none!important}
 </div>
 <p class="keys wonly" id="wkeys"></p>
 <div class="libwrap" id="libwrap"><div class="libf" id="libf"></div><div class="libgrid" id="libgrid"></div></div>
-<footer id="foot">LAB160 · Keep moving on</footer>
+<footer id="foot" class="lf"></footer>
 </main><script>
 const TEXT={
  nl:{sub:"Claire, frontaal: sterk, vrouwelijk, herkenbaar. Eén skelet, oefeningen als data.",tempo:"Tempo",sec:"s per herhaling",pause:"Pauze",play:"Verder",
@@ -886,6 +895,14 @@ const UP={v:"",st:""},UPT={nl:{b:"Bijwerken",t:"Nieuwe versie {v} van de app",d:
  en:{b:"Update",t:"New version {v} of the app",d:"The app closes briefly to update. Then simply open it again.",go:"Update now",w:"Updating…",f:"The update didn't work. Try again."},
  fr:{b:"Mettre à jour",t:"Nouvelle version {v} de l'app",d:"L'app se ferme un instant pour se mettre à jour. Rouvre-la ensuite.",go:"Mettre à jour",w:"Mise à jour en cours…",f:"La mise à jour a échoué. Réessaie."},
  de:{b:"Aktualisieren",t:"Neue Version {v} der App",d:"Die App schließt sich kurz für das Update. Öffne sie danach einfach wieder.",go:"Jetzt aktualisieren",w:"Wird aktualisiert…",f:"Das Update hat nicht geklappt. Versuch es noch einmal."}};
+// voettekst: dezelfde als op de andere LAB160-sites
+const FTX={ nl: { t: "Vind de juiste cadans", d: "Maak een playlist op jouw looptempo met de BPM Playlist Generator.", p: "Privacy", c: "Contact", n: "Geen cookies, geen tracking" },
+ en: { t: "Find your cadence", d: "Build a playlist that matches your running pace with the BPM Playlist Generator.", p: "Privacy", c: "Contact", n: "No cookies, no tracking" },
+ fr: { t: "Trouve la bonne cadence", d: "Crée une playlist à ton rythme de course avec le BPM Playlist Generator.", p: "Vie privée", c: "Contact", n: "Pas de cookies, pas de pistage" },
+ de: { t: "Finde deine Kadenz", d: "Erstelle mit dem BPM Playlist Generator eine Playlist in deinem Lauftempo.", p: "Datenschutz", c: "Kontakt", n: "Keine Cookies, kein Tracking" } };
+function footUi(){const x=FTX[lang];$("foot").innerHTML=`<a class="lf-promo" href="https://bpm-playlist-maker.pages.dev/${lang==="nl"?"":lang+"/"}" target="_blank" rel="noopener"><img src="img/bpm.svg" alt="" width="52" height="52"><span><b>${x.t}</b><small>${x.d}</small></span><i aria-hidden="true">→</i></a>
+<div class="lf-row"><a class="lf-brand" href="https://lab160.eu" target="_blank" rel="noopener"><b>LAB160</b><span>Keep moving on</span></a><nav aria-label="LAB160"><a href="privacy/#${lang}">${x.p}</a><a href="mailto:info@lab160.eu">${x.c}</a></nav></div>
+<div class="lf-note"><p>© 2026 LAB160 · ${x.n}</p></div>`}
 function updUi(){const x=UPT[lang];$("upd").hidden=!UP.v;$("upd").lastChild.textContent=x.b;$("upd").title=x.b;$("upd").setAttribute("aria-label",x.b);$("updmsg").textContent=UP.st==="busy"?x.w:UP.st==="fail"?x.f:x.d;$("updgo").textContent=x.go}
 window.appUpdate=(st,v)=>{UP.st=st;UP.v=v;updUi()};
 $("upd").innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.700 3h2.600v9.200l3.300-3.300 1.800 1.800-6.400 6.400-6.400-6.400 1.800-1.800 3.300 3.300zM5 18.500h14V21H5z"/></svg><b></b>';
@@ -1050,7 +1067,7 @@ function setupUi(){const u=UI[lang],w=WT[lang],p=plan();
  segBuild("segdur",[10,20,30,45,60].map(v=>({v,label:""+v})),"min");segBuild("seglvl",u.lvl.map((n,i)=>({v:i,label:n})),"lvl");segBuild("segmode",u.mode.map((n,i)=>({v:i?"z2":"int",label:n})),"mode");
  $("rowlvl").hidden=CFG.mode==="z2";
  $("plan").textContent=u.plan.replace("{n}",p.pool.length).replace("{r}",p.rounds).replace("{rr}",p.rounds===1?u.round1:u.roundN).replace("{w}",p.w).replace("{s}",p.r).replace("{m}",Math.round(p.total/60))+(CFG.mode==="z2"&&!HR.dev&&hrCan()?u.z2h:"");
- progUi();eqUi();sndUi();shotUi();hrUi();sUi();updUi();qpTitle()}
+ progUi();eqUi();sndUi();shotUi();hrUi();sUi();updUi();qpTitle();footUi()}
 
 const W={on:false,segs:[],i:0,el:0,total:0,startMs:0,laps:[],records:[],recAcc:0,mute:false,lastSec:99,half:false,ten:false,fit:null};
 let AC=null;

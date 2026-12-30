@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="BPM Playlist Generator">
+  <defs>
+    <linearGradient id="bg-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B4A" />
+      <stop offset="100%" stop-color="#E11D64" />
+    </linearGradient>
+    <filter id="icon-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#8A0E3A" flood-opacity="0.25" />
+    </filter>
+    <!-- Ingebouwde CSS-animatie voor ritmische puls -->
+    <style>
+      .pulse-inner,
+      .pulse-middle,
+      .pulse-outer {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: rhythm-pulse 1s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+      }
+      .pulse-middle { animation-delay: 0.12s; }
+      .pulse-outer { animation-delay: 0.24s; }
+      @keyframes rhythm-pulse {
+        0%, 100% { transform: scale(1) translateX(0); opacity: 1; }
+        35% { transform: scale(1.07) translateX(3px); opacity: 0.92; }
+        60% { transform: scale(0.98) translateX(0); opacity: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pulse-inner, .pulse-middle, .pulse-outer { animation: none; }
+      }
+    </style>
+  </defs>
+  <rect x="8" y="8" width="224" height="224" rx="48" fill="url(#bg-gradient)" />
+  <g filter="url(#icon-shadow)" stroke="#FFFFFF" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path class="pulse-outer" d="M 74 90 V 66 C 74 58 83 53 90 57 L 182 113 C 189 117 189 123 182 127 L 90 183 C 83 187 74 182 74 174 V 150" />
+    <path class="pulse-middle" d="M 96 86 L 154 120 L 96 154" />
+    <path class="pulse-inner" d="M 74 103 L 104 120 L 74 137 Z" fill="#FFFFFF" stroke-width="6" />
+  </g>
+</svg>
