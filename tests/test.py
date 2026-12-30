@@ -98,7 +98,12 @@ with sync_playwright() as p:
     for naam, w, h in [("laptop", 1280, 720), ("tablet", 1024, 768), ("telefoon", 375, 629), ("telefoon liggend", 844, 390)]:
         g = page(w, h)
         for l in LANGS:
-            r = g.evaluate("l=>{setLang(l);return ['wstartfs','gear'].map(i=>{const r=document.getElementById(i).getBoundingClientRect();return [r.top,r.right,r.bottom]})}", l)
+            r = g.evaluate("l=>{setLang(l);return ['wstartfs','libopen','qst','qsnd'].map(i=>{const r=document.getElementById(i).getBoundingClientRect();return [r.top,r.right,r.bottom]})}", l)
+            bad += [f"{naam} {l}: {x}" for x in g.evaluate("""()=>{window.LTV={touch:true,key(){},back(){}};hrUi();const o=[],c=document.getElementById('wstartfs');if(c.scrollWidth>c.clientWidth)o.push('tekst startknop past niet');
+              HR.dev={gatt:{}};hrSet(188);hrUi();const h=document.getElementById('qhr');if(!h.classList.contains('ok')||h.textContent!=='188')o.push('hartknop toont geen hartslag');
+              HR.cur=null;hrUi();if(!h.classList.contains('bad'))o.push('weggevallen hartslag is niet rood');hrStop0();hrUi();if(h.classList.contains('bad')||h.classList.contains('ok'))o.push('hartknop niet neutraal');
+              for(const k of ['snd','hr','st']){document.getElementById('hrmsg').textContent=HT[lang].fail;SV.msg=ST[lang].noperm;sUi();qpOpen(k);const r=document.getElementById('qp').getBoundingClientRect();if(r.top<0||r.left<0||r.right>innerWidth||r.bottom>innerHeight)o.push('venster '+k+' valt buiten beeld');qpClose()}
+              SV.msg='';sUi();if(!h.offsetWidth)o.push('hartknop niet in beeld');return o}""".replace("hrStop0()", "HR.dev=null;HR.seen=false"))]
             if any(x[0] < 0 or x[1] > w or x[2] > h for x in r):
                 bad.append(f"{naam} {l}: {[[round(v) for v in x] for x in r]}")
         g.close()
@@ -119,10 +124,10 @@ with sync_playwright() as p:
     for naam, w, h in [("laptop", 1280, 720), ("tablet", 1024, 768), ("tablet staand", 800, 1280), ("telefoon", 375, 629), ("telefoon liggend", 844, 390)]:
         g = page(w, h)
         for l in LANGS:
-            r = g.evaluate("""l=>{setLang(l);document.getElementById('gear').click();document.getElementById('libopen').click();const o=[];
+            r = g.evaluate("""l=>{setLang(l);document.getElementById('libopen').click();const o=[];
               if(document.documentElement.scrollHeight>innerHeight||document.documentElement.scrollWidth>innerWidth)o.push('pagina schuift');
               for(const q of ['#libback','#libf','#svg','.info','#libgrid']){const r=document.querySelector(q).getBoundingClientRect();if(r.width<60||r.height<30||r.left<0||r.top<0||r.right>innerWidth+1||r.bottom>innerHeight+1)o.push(q+' niet in beeld')}
-              document.getElementById('libback').click();document.getElementById('stback').click();return o}""", l)
+              document.getElementById('libback').click();return o}""", l)
             bad += [f"{naam} {l}: {x}" for x in r]
         g.close()
     check("oefeningen bekijken past in een venster", bad)
@@ -139,14 +144,28 @@ with sync_playwright() as p:
         g.close()
     check("workout in volledig scherm valt nergens buiten beeld", bad)
 
-    # 6. geluidsinstelling
-    g = page()
-    r = g.evaluate("""()=>{const o={},vs=vSay;let n=0;const vp=vPlay;vPlay=f=>{n++;return true};
-      for(const v of [4,3,2,1,0]){sndSet(v);n=0;let tip=0,praat=0;for(let k=0;k<12;k++){wStart();W.i=W.segs.findIndex(s=>s.type==='work');wEnter();for(const e of W.ev)e.k==='tip'?tip++:praat++}o[v]=[n>0,tip>0,praat>0,W.mute]}
-      vPlay=vp;sndSet(3);return o}""")
-    goed = {"4": [True, True, True, False], "3": [True, True, False, False], "2": [True, False, False, False], "1": [False, False, False, False]}
-    check("geluidsinstelling: alles, tips, aankondigingen, pieptonen, gedempt", [f"stand {k}: {r[k]} in plaats van {v}" for k, v in goed.items() if r[k] != v] + ([] if r["0"][3] else ["gedempt is niet gedempt"]))
-    g.close()
+    # 6. geluid: standaard alles aan, elke schakelaar regelt enkel zijn eigen geluid, en de keuze blijft bewaard
+    c = b.new_context()
+    g = c.new_page()
+    g.goto(URL)
+    g.wait_for_timeout(500)
+    bad = [] if g.evaluate("SK.every(k=>W.so[k])&&!W.mute&&localStorage.getItem('lab160.geluid')===null") else ["standaard staat niet alles aan"]
+    bad += g.evaluate("""()=>{const o=[],vp=vPlay;let n=0,p=0;vPlay=f=>{n++;return true};AC={currentTime:0,createOscillator(){p++;return {frequency:{},connect(){},start(){},stop(){}}},createGain(){return {gain:{setValueAtTime(){},exponentialRampToValueAtTime(){}},connect(){}}}};
+      for(let m=0;m<16;m++){const w={a:!!(m&1),t:!!(m&2),j:!!(m&4),b:!!(m&8)};sndSet(w);n=p=0;let tip=0,praat=0;for(let k=0;k<12;k++){wStart();W.i=W.segs.findIndex(s=>s.type==='work');wEnter();for(const e of W.ev)e.k==='tip'?tip++:praat++}beep(440,.1);
+        const r=[n>0,tip>0,praat>0,p>0],v=[w.a,w.t,w.j,w.b];if(m&&r.join()!==v.join())o.push(JSON.stringify(w)+' geeft '+r);if(W.mute!==!m)o.push('gedempt klopt niet bij '+JSON.stringify(w))}
+      vPlay=vp;W.on=false;return o}""")
+    for doen, wil in [("sndSet({a:true,t:false,j:true,b:false})", "aj"), ("sndSet({a:false,j:false})", "")]:
+        g.evaluate(doen)
+        g.reload()
+        if g.evaluate("SK.filter(k=>W.so[k]).join('')") != wil:
+            bad.append(f"keuze '{wil}' niet onthouden")
+    for oud, wil in [("3", "atb"), ("0", ""), ("1", "b")]:
+        g.evaluate("v=>{localStorage.clear();localStorage.setItem('lab160.snd',v)}", oud)
+        g.reload()
+        if g.evaluate("SK.filter(k=>W.so[k]).join('')") != wil:
+            bad.append(f"vroegere keuze {oud} niet overgenomen")
+    check("geluid: alles aan bij de start, vier losse schakelaars, keuze onthouden", bad)
+    c.close()
 
     # 7. Strava aanvaardt enkel een aanmelding die hier begon
     calls = []
