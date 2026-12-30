@@ -125,7 +125,8 @@ with sync_playwright() as p:
         g = page(w, h)
         for l in LANGS:
             r = g.evaluate("""l=>{setLang(l);document.getElementById('libopen').click();const o=[];
-              if(document.documentElement.scrollHeight>innerHeight||document.documentElement.scrollWidth>innerWidth)o.push('pagina schuift');
+              if(document.documentElement.scrollWidth>innerWidth)o.push('pagina schuift opzij');const f=document.getElementById('foot').getBoundingClientRect(),groot=innerWidth>700&&innerHeight>=650;
+              if(!f.height||(groot?f.bottom>innerHeight+1:f.top<innerHeight-1))o.push('voettekst staat verkeerd');if(document.getElementById('play').offsetWidth)o.push('pauzeknop nog in beeld');
               for(const q of ['#libback','#libf','#svg','.info','#libgrid']){const r=document.querySelector(q).getBoundingClientRect();if(r.width<60||r.height<30||r.left<0||r.top<0||r.right>innerWidth+1||r.bottom>innerHeight+1)o.push(q+' niet in beeld')}
               document.getElementById('libback').click();return o}""", l)
             bad += [f"{naam} {l}: {x}" for x in r]
@@ -144,6 +145,24 @@ with sync_playwright() as p:
           for(const e of document.querySelectorAll('#wend h2,#wend p,#wend button')){if(!e.offsetWidth)continue;const r=e.getBoundingClientRect(),t=document.querySelector('.stage').getBoundingClientRect();if(r.top<t.top||r.bottom>t.bottom+1||r.right>t.right+1)o.push(l+' '+(e.id||e.tagName)+' valt weg')}}return o}""")]
         g.close()
     check("workout in volledig scherm valt nergens buiten beeld", bad)
+
+    # tv: pijltjes kiezen enkel een knop, OK drukt erop
+    g = page(1280, 720)
+    g.evaluate(open(os.path.join(ROOT, "tv-app/assets/tv.js")).read())
+    g.wait_for_timeout(100)
+    bad = g.evaluate("""async()=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n)),f=()=>[...document.querySelectorAll('.wf')].map(e=>e.id).join(),z=(v,t)=>{if(!v)o.push(t+' ('+f()+', deel '+W.i+')')};
+      LTV.key('ok');await w(60);z(W.on&&f()==='fplay','start');for(const k of ['right','right','right','right','up','down','left','left','left','left','left'])LTV.key(k);
+      z(W.i===0&&!W.mute&&W.so.j&&playing&&f()==='fprev','pijltjes doen meer dan kiezen');LTV.key('right');LTV.key('ok');z(!playing,'pauze');LTV.key('ok');z(playing,'verder');LTV.key('right');LTV.key('ok');z(W.i===1,'volgende');
+      LTV.key('right');LTV.key('ok');z(W.mute,'dempen');LTV.key('ok');z(!W.mute,'geluid terug');LTV.key('right');LTV.key('ok');await w(60);z(!W.on&&!document.getElementById('wend').hidden,'stoppen');
+      LTV.back();await w(60);LTV.key('ok');await w(60);z(W.on&&f()==='fplay','tweede start');LTV.key('right');LTV.back();z(W.on&&!playing&&f()==='fplay','terug pauzeert');LTV.back();z(!W.on,'terug stopt');return o}""")
+    check("tv: pijltjes kiezen een knop, OK drukt erop", bad)
+    g.close()
+
+    # Claire heeft plakband op de mond als ze niets mag zeggen
+    g = page()
+    check("plakband bij gedempt en bij enkel pieptonen", g.evaluate("""()=>{const o=[];for(let m=0;m<16;m++){const w={a:!!(m&1),t:!!(m&2),j:!!(m&4),b:!!(m&8)};sndSet(w);shotUi();faceUpdate(.1);const wil=!(w.a||w.t||w.j);danceOn(true);const bye=DN.bye;danceOn(false);
+      if(FACE.tape!==wil||bye!==wil||document.getElementById('shot').innerHTML.includes('#c9ced6')!==wil)o.push(JSON.stringify(w))}return o}"""))
+    g.close()
 
     # 6. geluid: standaard alles aan, elke schakelaar regelt enkel zijn eigen geluid, en de keuze blijft bewaard
     c = b.new_context()

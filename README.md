@@ -25,6 +25,7 @@ Live: https://lab160-workout.pages.dev
 - **Ronde knoppen naast de startknop:** hartslag koppelen (groen met je hartslag, rood als ze wegvalt), Strava koppelen (vinkje als het gekoppeld is) en geluid. Bij geluid zet je aankondigingen, techniektips, grapjes en pieptonen apart aan of uit. Standaard staat alles aan, je keuze wordt onthouden.
 - **Oefeningen (rechtsboven):** de bibliotheek met filters, animatie en uitleg.
 - Toetsen: spatie pauze, pijlen vooruit en terug, M geluid, F volledig scherm, V grapjes.
+- Op tv: met de pijltjes kies je een knop, OK drukt erop. Terug pauzeert, nog eens Terug stopt de workout.
 - Na afloop: FIT-bestand of upload naar Strava (alleen voor jezelf zolang de Strava-app in Single Player Mode staat).
 - Hartslag koppelen werkt in Chrome of Edge (Web Bluetooth), bijvoorbeeld met HeartCast voor een Apple Watch.
 
