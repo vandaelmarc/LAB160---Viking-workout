@@ -1321,26 +1321,38 @@ function vSay(kind,txt,exk){if(!sOn("a"))return;const m=vM();if(exk)exk=bs(exk);
  else if(kind==="next"||kind==="first")vPlay([vPick(vG(kind)),m.name[exk]],2);
  else vPlay([vPick(vG(kind))],2)}
 // verteller (voorrang 1): grapjes, fluiten, chants en fouttips, enkel als de verteller aan staat
-function vRun(){W.tipDone={};W.bag={};W.vlast={};W.ev=[];W.sg=wzOn()}
-function vBag(g){const m=vM();if(!m||!m[g]||!m[g].length)return null;W.bag=W.bag||{};if(!W.bag[g]||!W.bag[g].length)W.bag[g]=vShuffle(m[g].filter(vOk));return W.bag[g].pop()}
+function vRun(){W.tipDone={};W.bag={};W.vlast={};W.ev=[];W.lk="";W.heard=[];W.sg=wzOn()}
+// zittend komen er eigen grapjes bij, in een aangepaste workout ook rustige aanmoediging
+function vBag(g){const m=vM();if(!m)return null;W.bag=W.bag||{};
+ if(!W.bag[g]||!W.bag[g].length)W.bag[g]=vShuffle([g,g==="jokes"&&CFG.pos!=="st"?"zit":"",g==="cheer"&&adapted()?"kalm":""].flatMap(k=>m[k]||[]).filter(vOk));
+ // wat Claire pas nog zei, slaat ze over (de rustige zinnen zitten in twee zakken)
+ const H=W.heard=W.heard||[];let f=W.bag[g].pop();while(f&&H.includes(f)&&W.bag[g].length)f=W.bag[g].pop();
+ if(!f||H.includes(f))return null;H.push(f);if(H.length>10)H.shift();return f}
+// soort opmerking: nooit twee keer na elkaar dezelfde soort
+function vKind(o){o=o.filter(k=>k!==W.lk);return W.lk=o[Math.floor(Math.random()*o.length)]}
 // vrije momenten: na de naam, weg van "halverwege" en van de laatste tien seconden
 function vSlots(d){const h=d/2;return[[7,h-5],[h+4,d-14]].filter(w=>w[1]-w[0]>=1)}
 function vPlan(s){W.ev=[];const m=vM();if(!m)return;const d=s.dur,ev=W.ev;let sl=vSlots(d);
- if(s.type==="rest"){if(W.narr&&!W.sg&&d>=15&&Math.random()<.35)ev.push({at:7+Math.random()*(d-12),k:Math.random()<.5?"cheer":"fun"});return}
+ if(s.type==="rest"){if(!W.narr||W.sg||d<15)return;
+  // lange rust: twee momenten, met stilte ertussen
+  if(d>=40){ev.push({at:8+Math.random()*4,k:vKind(adapted()?["rust","compl","kalm"]:["rust","compl"])});if(Math.random()<.5)ev.push({at:d*.55+Math.random()*4,k:vKind(CFG.pos!=="st"?["jokes","zit","rust","compl"]:["jokes","rust","compl"])})}
+  else if(Math.random()<.5)ev.push({at:7+Math.random()*Math.max(0,d-15),k:vKind(d>=20?["rust","rust","compl","jokes","jokes","fun"]:["rust","rust","compl","fun"])});
+  return}
  if(s.type!=="work")return;
  if(W.sg){// Waanzin: de drillsergeant roept en maakt grapjes
   if(!W.narr)return;
   for(const w of sl){const n=w[1]-w[0]>14?2:1;for(let k=0;k<n;k++)ev.push({at:w[0]+(w[1]-w[0])*(k+Math.random()*.8)/n,k:"sg_shout"})}
   if(ev.length&&Math.random()<.6)ev[Math.floor(Math.random()*ev.length)].k="sg_jokes";
   return}
- // de techniektip: de eerste keer per oefening
- if(sOn("t")&&m.tips[bs(s.ex)]&&!W.tipDone[s.ex]){ev.push({at:5+Math.random()*2,k:"tip"});sl=sl.map(w=>[Math.max(w[0],15),w[1]]).filter(w=>w[1]-w[0]>=1)}
+ // de techniektip: twee per oefening, in wisselende volgorde, elk een keer per workout
+ if(sOn("t")&&vTip(s.ex,true)){ev.push({at:5+Math.random()*2,k:"tip"});sl=sl.map(w=>[Math.max(w[0],15),w[1]]).filter(w=>w[1]-w[0]>=1)}
  if(!W.narr)return;
- for(const w of sl){const r=Math.random();if(r<.85)ev.push({at:w[0]+Math.random()*(w[1]-w[0]),k:r<.4?"cheer":r<.7?"jokes":"fun"})}}
+ for(const w of sl){if(Math.random()<.85)ev.push({at:w[0]+Math.random()*(w[1]-w[0]),k:vKind(["cheer","cheer","compl","jokes","jokes","fun"])})}}
+function vTip(e,kijk){const m=vM(),b=bs(e);let q=W.tipDone[e];if(!q)q=W.tipDone[e]=vShuffle([m.tips[b],(m.tips2||{})[b]].filter(Boolean));return kijk?q.length:q.pop()}
 function vNarr(s){if(!W.ev||!W.ev.length)return;const m=vM();if(!m)return;
  for(const e of W.ev){if(e.done||W.el<e.at)continue;e.done=1;
   if(e.k==="tip"?!sOn("t"):!W.narr)continue;
-  let f;if(e.k==="tip"){f=m.tips[bs(s.ex)];W.tipDone[s.ex]=1}else f=vBag(e.k);
+  let f;if(e.k==="tip")f=vTip(s.ex);else f=vBag(e.k);
   vPlay([f],1);break}}
 // geluid: vier schakelaars, standaard alles aan; de keuze wordt onthouden
 const SNT={nl:{l:"Wat wil je horen?",a:"Aankondigingen",t:"Techniektips",j:"Grapjes en aanmoediging",b:"Pieptonen",on:"Alles aan",off:"Alles uit",h:"Geluid kiezen"},

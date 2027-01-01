@@ -74,10 +74,16 @@ with sync_playwright() as p:
     mis += [f"tv/{d}/{e}.mp4" for d in "nw" for e in alle + ["stand", "stand-stoel", "stand-rol"] + [n + (str(i + 1) if i else "") for n, m in zip(("dance", "bye"), g.evaluate("[DANCES.length,EXITS.length]")) for i in range(m)] if not os.path.exists(f"{PUB}/tv/{d}/{e}.mp4")]
     check("foto's en tv-filmpjes aanwezig", mis)
     man = json.load(open(f"{PUB}/audio/manifest.json"))["langs"]
-    check("stemclip voor naam en tip van elke staande oefening", [f"{l}: {k} {e}" for l in LANGS for k in ("name", "tips") for e in ids if e not in man[l][k] and not e.startswith("z")])
-    nog = sorted({e for l in LANGS for k in ("name", "tips") for e in ids if e not in man[l][k]})
-    if nog:
-        print(f"let op  {len(nog)} zittende oefeningen missen nog een naam of tip van Claire in een van de talen, een ontbrekende naam spreekt het toestel uit. Maken: node voice/make.mjs")
+    check("stemclip voor naam en twee tips van elke oefening", [f"{l}: {k} {e}" for l in LANGS for k in ("name", "tips", "tips2") for e in ids if e not in man[l][k]])
+    check("elke stemclip in de inhoudstafel bestaat, in de vier talen evenveel", [f"{l}/{f}" for l in LANGS for v in man[l].values() for f in (v if isinstance(v, list) else v.values()) if not os.path.exists(f"{PUB}/audio/{l}/{f}")]
+          + [f"{l}: {k}" for l in LANGS for k in man["nl"] if len(man[l].get(k, [])) != len(man["nl"][k])])
+    check("Claire wisselt af: tips, grapjes en complimenten", g.evaluate("""()=>{const o=[],was=W.so;W.so={a:true,t:true,j:true,b:true};W.narr=true;W.mute=false;const oud=vPlay;let L=[];vPlay=f=>{L.push(f[0])};
+      for(const [pos,arm,slow,lvl] of [['st','',false,1],['st','',false,2],['s','',false,1],['w','l',true,1]]){Object.assign(CFG,{pos,arm,leg:'',slow,lvl,min:30,prog:'mix',mode:'int',eq:[]});let som=0;
+        for(let n=0;n<20;n++){vRun();L=[];let vorig='',dubbel=0;for(const s of buildSegs()){if(s.type==='ready')continue;vPlan(s);for(const e of W.ev){if(e.at>s.dur-4)o.push(pos+': te laat '+e.k+' '+e.at.toFixed(0)+'/'+s.dur);if(e.k!=='tip'){if(e.k===vorig)dubbel++;vorig=e.k}W.el=e.at+.1;vNarr(s)}}
+          if(dubbel)o.push(pos+': twee keer na elkaar dezelfde soort');if(L.filter(f=>!f).length>2)o.push(pos+': te vaak niets te zeggen');L=L.filter(f=>f);L.forEach((f,i)=>{const j=L.indexOf(f,i+1);if(j>0&&j-i<10)o.push(pos+': te snel herhaald '+f)});
+          if(L.some(f=>!vOk(f)))o.push(pos+': ongepaste zin');if(pos==='st'&&L.some(f=>/^(zit|kalm)_/.test(f)))o.push('zittende zin bij staan');som+=L.filter(f=>!f.startsWith('tip')).length}
+        som/=20;if(som<8||som>70)o.push(pos+' niveau '+lvl+': gemiddeld '+som+' opmerkingen in 30 min')}
+      vPlay=oud;W.so=was;W.ev=[];adSet({pos:'st',arm:'',leg:'',slow:false});return [...new Set(o)]}"""))
 
     # 4. elk programma levert een workout, zonder twee keer dezelfde oefening na elkaar
     check("programma's op elk niveau", g.evaluate("""()=>{const o=[];for(const lvl of [0,1,2,3])for(const pr of Object.keys(PROG)){CFG.lvl=lvl;CFG.prog=pr;CFG.eq=[];CFG.mode='int';wStart();
