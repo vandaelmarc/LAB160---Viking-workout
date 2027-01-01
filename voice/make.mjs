@@ -3,6 +3,7 @@
 //                    (alles wat ontbreekt of gewijzigd is)
 //          node voice/make.mjs --lang nl  (alleen één taal)
 //          node voice/make.mjs --dry      (enkel tellen, niets aanmaken)
+//          node voice/make.mjs --max 1300 (stop voor dit aantal tekens, namen van oefeningen gaan voor)
 // De API-sleutel komt uit .env (ELEVENLABS_API_KEY) en wordt nooit getoond.
 import fs from "node:fs";
 import path from "node:path";
@@ -85,13 +86,19 @@ const dry = args.includes("--dry");
 loadEnv();
 const { clips, manifest } = clipList();
 const cache = fs.existsSync(CACHE) ? JSON.parse(fs.readFileSync(CACHE, "utf8")) : {};
-const todo = clips.filter((c) => {
+let todo = clips.filter((c) => {
   if (only && c.lang !== only) return false;
   const h = crypto.createHash("sha1").update(VOICE_ID + MODEL + c.text).digest("hex");
   c.hash = h;
   const key = `${c.lang}/${c.file}`;
   return cache[key] !== h || !fs.existsSync(path.join(OUT, c.lang, c.file));
 });
+const max = args.includes("--max") ? +args[args.indexOf("--max") + 1] : Infinity;
+{
+  let n = 0;
+  todo.sort((a, b) => b.file.startsWith("name_") - a.file.startsWith("name_"));
+  todo = todo.filter((c) => n + c.text.length <= max && (n += c.text.length));
+}
 const chars = todo.reduce((a, c) => a + c.text.length, 0);
 console.log(`${clips.length} clips in totaal, ${todo.length} te maken (${chars} tekens).`);
 if (dry) process.exit(0);
@@ -111,6 +118,10 @@ async function worker() {
         done++;
         break;
       } catch (e) {
+        if (/quota_exceeded|insufficient/i.test(e.message)) {
+          if (queue.length) console.error("Tegoed op, gestopt. " + e.message);
+          queue.length = 0; failed++; break;
+        }
         if (attempt === 3) { failed++; console.error(`Mislukt: ${c.lang}/${c.file}: ${e.message}`); }
         else await new Promise((r) => setTimeout(r, 2000 * attempt));
       }
@@ -121,5 +132,10 @@ async function worker() {
 await Promise.all([worker(), worker(), worker()]);
 fs.writeFileSync(CACHE, JSON.stringify(cache, null, 1));
 fs.mkdirSync(OUT, { recursive: true });
+// enkel clips die echt bestaan in de inhoudstafel, anders blijft de app stil in plaats van de stem van het toestel te nemen
+for (const l of LANGS) for (const [g, v] of Object.entries(manifest.langs[l])) {
+  const has = (f) => fs.existsSync(path.join(OUT, l, f));
+  manifest.langs[l][g] = Array.isArray(v) ? v.filter(has) : Object.fromEntries(Object.entries(v).filter(([, f]) => has(f)));
+}
 fs.writeFileSync(path.join(OUT, "manifest.json"), JSON.stringify(manifest, null, 1));
 console.log(`Klaar: ${done} gemaakt, ${failed} mislukt.`);

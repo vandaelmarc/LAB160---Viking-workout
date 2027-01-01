@@ -77,7 +77,7 @@ with sync_playwright() as p:
     check("stemclip voor naam en tip van elke staande oefening", [f"{l}: {k} {e}" for l in LANGS for k in ("name", "tips") for e in ids if e not in man[l][k] and not e.startswith("z")])
     nog = sorted({e for l in LANGS for k in ("name", "tips") for e in ids if e not in man[l][k]})
     if nog:
-        print(f"let op  {len(nog)} zittende oefeningen hebben nog geen stemclip, het toestel spreekt de naam zelf uit. Maken: node voice/make.mjs")
+        print(f"let op  {len(nog)} zittende oefeningen missen nog een naam of tip van Claire in een van de talen, een ontbrekende naam spreekt het toestel uit. Maken: node voice/make.mjs")
 
     # 4. elk programma levert een workout, zonder twee keer dezelfde oefening na elkaar
     check("programma's op elk niveau", g.evaluate("""()=>{const o=[];for(const lvl of [0,1,2,3])for(const pr of Object.keys(PROG)){CFG.lvl=lvl;CFG.prog=pr;CFG.eq=[];CFG.mode='int';wStart();
