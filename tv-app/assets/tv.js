@@ -85,6 +85,7 @@ function put(buf,secs){
    n++;try{sb.appendBuffer(buf)}catch(e){try{ms.endOfStream()}catch(x){}}}
   sb.addEventListener("updateend",more);more()},{once:true})}
 function release(){vid.pause();vid.removeAttribute("src");vid.load();if(mu){URL.revokeObjectURL(mu);mu=""}shown=""}
+function rest(){return window.restId?restId():"stand"}
 var clips={},order=[],shown="",live=false;
 function clip(k){
  if(!clips[k]){order.push(k);
@@ -93,11 +94,11 @@ function clip(k){
  return clips[k]}
 vid.addEventListener("loadeddata",function(){try{var c=document.createElement("canvas");c.width=c.height=1;var x=c.getContext("2d");x.drawImage(vid,4,4,1,1,0,0,1,1);var d=x.getImageData(0,0,1,1).data;if(d[3])document.documentElement.style.setProperty("--tvbg","rgb("+d[0]+","+d[1]+","+d[2]+")")}catch(e){}});
 function show(){
- var seg=W.on?W.segs[W.i]:null,e=DN.on?(DN.bye?"bye":"dance")+(DN.v?DN.v+1:""):seg?(seg.type!=="work"?"stand":ex):cl.contains("lb")?ex:"",d=wzOn()?"w/":"n/";
+ var seg=W.on?W.segs[W.i]:null,e=DN.on?(DN.bye?"bye":"dance")+(DN.v?DN.v+1:""):seg?(seg.type!=="work"?rest():ex):cl.contains("lb")?ex:"",d=wzOn()?"w/":"n/";
  if(held)return;if(!e){if(shown)release();live=false;return}
  var k=d+e;
- if(k!==shown){shown=k;clip(k).then(function(u){if(shown!==k)return;live=!u;cl.toggle("tvv",!!u);if(u){vid.loop=e!=="stand";put(u,e==="stand"?0:DN.on?30:75);rate();if(playing||DN.on)vid.play().catch(function(){})}});
-  if(seg){var nx=seg.type!=="work"?ex:(W.segs[W.i+1]||{}).ex;if(nx)clip(d+nx);clip(d+"stand")}}
+ if(k!==shown){shown=k;clip(k).then(function(u){if(shown!==k)return;live=!u;cl.toggle("tvv",!!u);if(u){var z=e.indexOf("stand")===0;vid.loop=!z;put(u,z?0:DN.on?30:75);rate();if(playing||DN.on)vid.play().catch(function(){})}});
+  if(seg){var nx=seg.type!=="work"?ex:(W.segs[W.i+1]||{}).ex;if(nx)clip(d+nx);clip(d+rest())}}
  rate();
  var go=playing||DN.on;if(go&&vid.paused&&!vid.ended&&vid.readyState>1)vid.play().catch(function(){});else if(!go&&!vid.paused)vid.pause();
  function rate(){var r=PER[e]?PER[e]/period:1;r=Math.max(.5,Math.min(2,r));if(Math.abs(vid.playbackRate-r)>.01)vid.playbackRate=r}}
@@ -106,7 +107,7 @@ var L=performance.now();
 window.tick=function(){var now=performance.now(),dt=Math.min(1,(now-L)/1000);L=now;
  try{if(playing){if(W.on){wStep(dt);hrTick(dt)}t=(t+dt/period)%1}
   show();
-  if(live){faceUpdate(dt);var g=W.on?W.segs[W.i]:null;if(DN.on)DN.t+=dt;draw(DN.on?dancePose(DN.t):g&&g.type!=="work"?clone(STAND):pose(ex,t),dt)}
+  if(live){faceUpdate(dt);var g=W.on?W.segs[W.i]:null;if(DN.on)DN.t+=dt;draw(DN.on?dancePose(DN.t):g&&g.type!=="work"?(window.restPose?restPose():clone(STAND)):pose(ex,t),dt)}
  }catch(e){console.log("LAB160TV fout "+e)}
  setTimeout(window.tick,live?50:100)};
 // Dezelfde afbeelding niet telkens opnieuw laden.

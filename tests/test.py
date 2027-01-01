@@ -55,31 +55,42 @@ with sync_playwright() as p:
         return g
 
     g = page()
-    ids = g.evaluate("IDS")
+    ids, alle = g.evaluate("[IDS,ALLX]")
 
     # 2. elke oefening is volledig
-    check(f"{len(ids)} oefeningen hebben naam, uitleg, tempo en spieren in 4 talen", g.evaluate("""L=>{const o=[];for(const e of IDS){
+    check(f"{len(alle)} oefeningen hebben naam, uitleg, tempo en spieren in 4 talen", g.evaluate("""L=>{const o=[];for(const e of ALLX){
       if(!(PER[e]>0))o.push(e+': geen tempo');if(!(EX[e].m||[]).length)o.push(e+': geen spieren');
       for(const l of L){if(!TEXT[l].ex[e])o.push(e+': naam '+l);if(!TEXT[l].cue[e])o.push(e+': korte tip '+l);
         const i=INFO[e]&&INFO[e][l];if(!i||!i.how||(i.err||[]).length<3)o.push(e+': uitleg '+l)}}return o}""", LANGS))
-    check("elke beweging tekent zonder fouten", g.evaluate("""()=>{const o=[];for(const e of IDS)for(let i=0;i<30;i++){ex=e;
+    check("elke beweging tekent zonder fouten", g.evaluate("""()=>{const o=[];for(const e of ALLX)for(let i=0;i<30;i++){ex=e;
       try{draw(pose(e,i/30),.03);if(/NaN|undefined|Infinity/.test(fig.innerHTML))throw Error('ongeldige waarde')}catch(x){o.push(e+' '+i+': '+x.message);break}}return o}"""))
 
     check("elk dansje en elke boze aftocht tekent zonder fouten", g.evaluate("""()=>{const o=[];ex='squat';for(const [b,L] of [[false,DANCES],[true,EXITS]])for(let v=0;v<L.length;v++)for(let T=0;T<6;T+=.1){DN.on=true;DN.bye=b;DN.v=v;
       try{draw(dancePose(T),.03);if(/NaN|undefined|Infinity/.test(fig.innerHTML))throw Error('ongeldige waarde')}catch(x){o.push((b?'aftocht ':'dansje ')+v+' '+T.toFixed(1)+': '+x.message);break}}DN.on=false;return o}"""))
-    check("elke oefening speelt in de bibliotheek op haar eigen tempo", g.evaluate("""()=>IDS.filter(e=>{document.querySelector('#exsel [data-e="'+e+'"]').onclick();return Math.abs(period-PER[e])>.01}).map(e=>e+': '+period+' s in plaats van '+PER[e]+' s')"""))
+    check("elke oefening speelt in de bibliotheek op haar eigen tempo", g.evaluate("""()=>ALLX.filter(e=>{document.querySelector('#exsel [data-e="'+e+'"]').onclick();return Math.abs(period-PER[e])>.01}).map(e=>e+': '+period+' s in plaats van '+PER[e]+' s')"""))
 
     # 3. bestanden die bij een oefening horen
-    mis = [f"img/{e}.jpg" for e in ids if not os.path.exists(f"{PUB}/img/{e}.jpg")]
-    mis += [f"tv/{d}/{e}.mp4" for d in "nw" for e in ids + ["stand"] + [n + (str(i + 1) if i else "") for n in ("dance", "bye") for i in range(5)] if not os.path.exists(f"{PUB}/tv/{d}/{e}.mp4")]
+    mis = [f"img/{e}.jpg" for e in sorted({x.replace("-been", "") for x in alle}) if not os.path.exists(f"{PUB}/img/{e}.jpg")]
+    mis += [f"tv/{d}/{e}.mp4" for d in "nw" for e in alle + ["stand", "stand-stoel", "stand-rol"] + [n + (str(i + 1) if i else "") for n, m in zip(("dance", "bye"), g.evaluate("[DANCES.length,EXITS.length]")) for i in range(m)] if not os.path.exists(f"{PUB}/tv/{d}/{e}.mp4")]
     check("foto's en tv-filmpjes aanwezig", mis)
     man = json.load(open(f"{PUB}/audio/manifest.json"))["langs"]
-    check("stemclip voor naam en tip van elke oefening", [f"{l}: {k} {e}" for l in LANGS for k in ("name", "tips") for e in ids if e not in man[l][k]])
+    check("stemclip voor naam en tip van elke staande oefening", [f"{l}: {k} {e}" for l in LANGS for k in ("name", "tips") for e in ids if e not in man[l][k] and not e.startswith("z")])
+    nog = sorted({e for l in LANGS for k in ("name", "tips") for e in ids if e not in man[l][k]})
+    if nog:
+        print(f"let op  {len(nog)} zittende oefeningen hebben nog geen stemclip, het toestel spreekt de naam zelf uit. Maken: node voice/make.mjs")
 
     # 4. elk programma levert een workout, zonder twee keer dezelfde oefening na elkaar
     check("programma's op elk niveau", g.evaluate("""()=>{const o=[];for(const lvl of [0,1,2,3])for(const pr of Object.keys(PROG)){CFG.lvl=lvl;CFG.prog=pr;CFG.eq=[];CFG.mode='int';wStart();
       const w=W.segs.filter(s=>s.type==='work').map(s=>s.ex);if(w.length<5)o.push(pr+' niveau '+lvl+': '+w.length+' oefeningen');if(w.some(e=>!IDS.includes(e)))o.push(pr+': onbekende oefening');
       for(let i=1;i<w.length;i++)if(w[i]===w[i-1]){o.push(pr+' niveau '+lvl+': '+w[i]+' twee keer na elkaar');break}}return o}"""))
+    # elke aanpassing (houding, arm, been, rustig tempo) geeft een volledige workout met enkel oefeningen die passen
+    check("aanpassingen geven altijd een passende workout", g.evaluate("""()=>{const o=new Set(),no=JUMPX.concat('pike','plankup');for(const pos of ['st','s','w'])for(const arm of ['','l','r'])for(const leg of pos==='s'?['','l','r']:[''])for(const slow of [false,true])
+      for(const mode of ['int','z2'])for(const lvl of slow||mode==='z2'?[1]:[0,1,2,3])for(const prog of Object.keys(PROG))for(const eq of [[],['db'],['db','kb','band']]){Object.assign(CFG,{pos,arm,leg,slow,mode,lvl,prog,eq,min:20});wStart();
+        const n=[pos,arm||'2',leg||'2',slow?'rustig':'niveau '+lvl,mode,prog,eq.length].join(' '),w=W.segs.filter(s=>s.type==='work').map(s=>s.ex),F=(c,t)=>{if(c)o.add(n+': '+t)};
+        F(w.length<5,w.length+' oefeningen');F(new Set(w).size<(mode==='z2'?4:5),'te weinig variatie: '+new Set(w).size);F(w.some((e,i)=>e===w[i-1]),'twee keer na elkaar');F(slow&&wzOn(),'waanzin');const mn=plan().total/60;F(pos+arm+leg!=='st'&&Math.abs(mn-20)>3.2,'duurt '+mn.toFixed(1)+' min');
+        for(const e of new Set(w)){const E=EX[e],b=bs(e);F(pos==='st'?E.seat:pos==='w'?E.seat!=='w':E.seat!=='s',e+' past niet bij de houding');F(arm&&E.one!=='arm'&&!LEG1.includes(b),e+' vraagt twee armen');F(leg&&LEG1.includes(b)&&E.one!=='leg',e+' vraagt twee benen');
+          F(E.one==='arm'&&!arm||E.one==='leg'&&!leg,e+' voor niets aangepast');F((slow||(mode==='int'&&!lvl))&&no.includes(b),e+' is te zwaar');F(slow&&FLOORX.includes(b),e+' is op de vloer');ex=e;F(mirOn()!==(E.one==='arm'&&arm==='l'||E.one==='leg'&&leg==='l'),e+' verkeerde kant')}}
+      Object.assign(CFG,{pos:'st',arm:'',leg:'',slow:false,mode:'int',lvl:1,prog:'mix',eq:[]});W.on=false;return [...o]}"""))
     g.close()
 
     # 5. icoonknoppen altijd in beeld
@@ -102,8 +113,8 @@ with sync_playwright() as p:
             bad += [f"{naam} {l}: {x}" for x in g.evaluate("""()=>{window.LTV={touch:true,key(){},back(){}};hrUi();appUpdate('ready','9.9');const o=[],c=document.getElementById('wstartfs');if(c.scrollWidth>c.clientWidth)o.push('tekst startknop past niet');
               HR.dev={gatt:{}};hrSet(188);hrUi();const h=document.getElementById('qhr');if(!h.classList.contains('ok')||h.textContent!=='188')o.push('hartknop toont geen hartslag');
               HR.cur=null;hrUi();if(!h.classList.contains('bad'))o.push('weggevallen hartslag is niet rood');hrStop0();hrUi();if(h.classList.contains('bad')||h.classList.contains('ok'))o.push('hartknop niet neutraal');
-              for(const k of ['snd','hr','st','up']){document.getElementById('hrmsg').textContent=HT[lang].fail;SV.msg=ST[lang].noperm;sUi();qpOpen(k);const r=document.getElementById('qp').getBoundingClientRect();if(r.top<0||r.left<0||r.right>innerWidth||r.bottom>innerHeight)o.push('venster '+k+' valt buiten beeld');qpClose()}
-              SV.msg='';sUi();if(!document.getElementById('upd').offsetWidth)o.push('updateknop niet in beeld');appUpdate('ready','');if(document.getElementById('upd').offsetWidth)o.push('updateknop zonder update');if(!h.offsetWidth)o.push('hartknop niet in beeld');return o}""".replace("hrStop0()", "HR.dev=null;HR.seen=false"))]
+              for(const k of ['snd','hr','st','up','ad']){if(k==='ad')adSet({pos:'s',arm:'l',leg:'r',slow:true});document.getElementById('hrmsg').textContent=HT[lang].fail;SV.msg=ST[lang].noperm;sUi();qpOpen(k);const r=document.getElementById('qp').getBoundingClientRect();if(r.top<0||r.left<0||r.right>innerWidth||r.bottom>innerHeight)o.push('venster '+k+' valt buiten beeld');qpClose()}
+              const ab=document.getElementById('adb').getBoundingClientRect();if(ab.right>innerWidth-10||ab.width<60)o.push('knop Aanpassen past niet');adSet({pos:'st',arm:'',leg:'',slow:false});SV.msg='';sUi();if(!document.getElementById('upd').offsetWidth)o.push('updateknop niet in beeld');appUpdate('ready','');if(document.getElementById('upd').offsetWidth)o.push('updateknop zonder update');if(!h.offsetWidth)o.push('hartknop niet in beeld');return o}""".replace("hrStop0()", "HR.dev=null;HR.seen=false"))]
             if any(x[0] < 0 or x[1] > w or x[2] > h for x in r):
                 bad.append(f"{naam} {l}: {[[round(v) for v in x] for x in r]}")
         g.close()
@@ -116,6 +127,8 @@ with sync_playwright() as p:
         if(mode==='z2'&&(lvl||prog!=='mix'||eq.length))continue;Object.assign(CFG,{mode,min,lvl,prog,eq});shotUi();const h=document.getElementById('shot').innerHTML;n++;for(const m of h.matchAll(/href="([^"]+)"/g))window.imgs=(window.imgs||new Set()).add(m[1]);seen.add(h);
         if(/NaN|undefined|Infinity/.test(h))o.push('ongeldige waarde bij '+[mode,min,lvl,prog,eq]);if(ex!==e0)o.push('oefening niet teruggezet')}
       if(seen.size!==n)o.push((n-seen.size)+' keuzes geven hetzelfde beeld');return [...new Set(o)].slice(0,5)}"""))
+    check("beginbeeld volgt de aanpassingen", g.evaluate("""()=>{const o=[];for(const pos of ['st','s','w'])for(const arm of ['','l','r'])for(const prog in PROG){if(pos==='w'&&prog==='legs')continue;Object.assign(CFG,{pos,arm,prog,eq:['db'],mode:'int',lvl:3,min:60});shotUi();const h=document.getElementById('shot').innerHTML;
+      for(const m of h.matchAll(/href="([^"]+)"/g))imgs.add(m[1]);if(/NaN|undefined/.test(h))o.push([pos,arm,prog].join(' '));if(pos!=='st'&&!h.includes('/'+(arm&&prog!=='legs'?'a':'')+pos+'-'))o.push('verkeerde houding '+[pos,arm,prog].join(' '))}Object.assign(CFG,{pos:'st',arm:''});return o}"""))
     check("foto's van het beginbeeld aanwezig", [f for f in g.evaluate("[...imgs]") if not os.path.exists(os.path.join(ROOT, "public", f))])
     g.close()
 
@@ -156,6 +169,12 @@ with sync_playwright() as p:
       LTV.key('right');LTV.key('ok');z(W.mute,'dempen');LTV.key('ok');z(!W.mute,'geluid terug');LTV.key('right');LTV.key('ok');await w(60);z(!W.on&&!document.getElementById('wend').hidden,'stoppen');
       LTV.back();await w(60);LTV.key('ok');await w(60);z(W.on&&f()==='fplay','tweede start');LTV.key('right');LTV.back();z(W.on&&!playing&&f()==='fplay','terug pauzeert');LTV.back();z(!W.on,'terug stopt');return o}""")
     check("tv: pijltjes kiezen een knop, OK drukt erop", bad)
+    check("tv: Aanpassen werkt met de afstandsbediening", g.evaluate("""async()=>{const o=[],w=n=>new Promise(r=>setTimeout(r,n)),q=i=>document.getElementById(i),f=()=>document.querySelector('.tvf');LTV.back();LTV.back();await w(60);
+      const ga=async(t,ks)=>{for(const k of ks){if(f()===t())return;LTV.key(k);await w(10)}if(f()!==t())o.push('niet bereikt: '+(t()||{}).textContent+', wel '+(f()||{}).textContent)};
+      for(let i=0;i<8;i++)LTV.key('up');for(let i=0;i<12&&!(f()&&f().closest('#segmode'));i++)LTV.key('down');await ga(()=>q('adb'),Array(4).fill('right'));LTV.key('ok');await w(80);if(QP!=='ad')o.push('venster opent niet');
+      for(let i=0;i<9&&!(f()&&f().closest('#adpos'));i++){LTV.key(i<5?'up':'down');await w(10)}await ga(()=>q('adpos').children[2],['right','right','right']);LTV.key('ok');await w(80);if(CFG.pos!=='w')o.push('rolstoel niet gekozen');
+      LTV.key('down');await w(20);await ga(()=>q('adarm').children[1],['left','left','right','right']);LTV.key('ok');await w(80);if(CFG.arm!=='l')o.push('arm niet gekozen: '+CFG.arm);LTV.key('down');await w(20);if(f()!==q('adslow'))LTV.key('down');LTV.key('ok');await w(80);if(!CFG.slow)o.push('rustig tempo niet gekozen');
+      if(!f()||!q('qp').contains(f()))o.push('keuze verlaat het venster');LTV.back();await w(60);if(QP)o.push('terug sluit het venster niet');adSet({pos:'st',arm:'',slow:false});return o}"""))
     g.close()
 
     # Claire heeft plakband op de mond als ze niets mag zeggen

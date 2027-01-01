@@ -21,6 +21,7 @@ Live: https://lab160-workout.pages.dev
 ## Gebruik
 
 - **Kies je workout:** duur (10 tot 60 min), niveau (rustig, gemiddeld, stevig, waanzin), programma (hele lichaam, benen, armen, buik en core, cardio), materiaal (halters, kettlebell, elastiek) en soort (intervallen of Zone 2 met hartslag).
+- **Aanpassen:** staand, op een stoel of in een rolstoel, met beide armen of een arm, met beide benen of een been (enkel op de stoel, dat is veiliger), en een rustig tempo met langere rust (30 s werk, 45 s rust, geen sprongen, geen vloeroefeningen). De oefeningen, Claire, de foto's, de filmpjes en het einde volgen die keuze.
 - **Start workout** gaat meteen naar volledig scherm. Op iPhone is dat een eigen schermvullende weergave met knoppen onderaan.
 - **Ronde knoppen naast de startknop:** hartslag koppelen (groen met je hartslag, rood als ze wegvalt), Strava koppelen (vinkje als het gekoppeld is) en geluid. Bij geluid zet je aankondigingen, techniektips, grapjes en pieptonen apart aan of uit. Standaard staat alles aan, je keuze wordt onthouden.
 - **Oefeningen (rechtsboven):** de bibliotheek met filters, animatie en uitleg.
@@ -30,6 +31,10 @@ Live: https://lab160-workout.pages.dev
 - Hartslag koppelen werkt in Chrome of Edge (Web Bluetooth), bijvoorbeeld met HeartCast voor een Apple Watch.
 
 Talen: NL, EN, FR, DE. Alle teksten staan in `public/index.html` (`TEXT`, `UI`, `INFO` e.a.).
+
+## Zittend en met een arm of been
+
+Zittende oefeningen heten `z...`. Een versie krijgt een achtervoegsel: `-rol` (rolstoel), `-arm` (een arm), `-been` (een been), bijvoorbeeld `zbox-rol-arm`. Claire is getekend met rechts; kies je links, dan spiegelt de app haar, de foto en het filmpje. `vr()` kiest de versie die past, `PSIT` zijn de programma's voor wie zit.
 
 ## Strava-oefentypes
 
